@@ -82,7 +82,7 @@ let missed = new Set(store.get('gkt-missed', []));
 const saveMissed = () => store.set('gkt-missed', [...missed]);
 
 /* ---------- EN toggle ---------- */
-function setEn(on) { document.body.classList.toggle('no-en', !on); $('#enBtn').setAttribute('aria-pressed', on); $('#enBtn').style.opacity = on ? 1 : .6; store.set('gkt-en', on); }
+function setEn(on) { document.body.classList.toggle('no-en', !on); $('#enBtn').setAttribute('aria-pressed', on); store.set('gkt-en', on); }
 $('#enBtn').onclick = () => setEn(document.body.classList.contains('no-en'));
 setEn(store.get('gkt-en', true));
 
@@ -91,25 +91,33 @@ function show(v) {
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   store.set('gkt-view', v); window.scrollTo(0, 0);
-  if (v === 'explore') renderExplore();
+  if (v === 'explore') { openPage(null); renderExplore(); }
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
 
 /* ---------- explore ---------- */
 function renderExplore() {
-  const p = Math.round(known.size / Q.length * 100);
-  $('#progressCard').innerHTML = `<b>Dein Fortschritt</b><span class="en">Your progress</span>
-    <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0"><span class="big" style="font-size:40px">${known.size}</span><span class="muted">/ ${Q.length} gewusst · ${p}%</span></div>
-    <div class="bar"><i style="width:${p}%"></i></div>
-    ${missed.size ? `<p class="muted" style="margin:8px 0 0">${missed.size} Fragen zum Wiederholen im Quiz.<span class="en">${missed.size} missed questions saved for review.</span></p>` : ''}`;
+  const p = known.size / Q.length, C = 2 * Math.PI * 54;
+  $('#ring').innerHTML = `<svg viewBox="0 0 132 132" aria-hidden="true"><circle class="tr" cx="66" cy="66" r="54"/><circle class="pr" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b>${Math.round(p * 100)}%</b><small>gewusst</small></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('#ring .pr'); if (c) c.style.strokeDashoffset = C * (1 - Math.max(p, known.size ? .01 : 0)); }));
+  $('#heroTxt').innerHTML = known.size
+    ? `${known.size} von ${Q.length} Fragen sitzen.${missed.size ? ` ${missed.size} zum Wiederholen.` : ''}<span class="en">${known.size} of ${Q.length} questions known.</span>`
+    : `350 Fragen. Fang mit den Karten an.<span class="en">350 questions. Start with the cards.</span>`;
   $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
     const ids = byTopic(k), kn = ids.filter(i => known.has(i)).length;
-    const lv = [...'bkg'].map(l => { const n = byTopic(k + l).length; return n ? `<span class="pill lv-${l}">${LEVELS[l][0]} ${n}</span>` : ''; }).join(' ');
-    return `<div class="topic"><div class="ic">${t.ic}</div><div class="tx"><b>${t.de}</b><span class="en">${t.en}</span>
-      <div class="muted">«${t.gossip}»</div><div style="margin:4px 0">${lv}</div><div class="bar"><i style="width:${kn / ids.length * 100}%"></i></div></div>
-      <div class="ct">${ids.length}</div></div>`;
+    return `<div class="trow"><div class="ic">${t.ic}</div><div><b>${t.de}</b><span class="en">${t.en}</span></div><div class="ct">${kn}/${ids.length}</div><div class="bar"><i style="width:${kn / ids.length * 100}%"></i></div></div>`;
   }).join('');
 }
+function openPage(id) {
+  $('#home').hidden = !!id; $('#pages').hidden = !id;
+  document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPage(b.dataset.p));
+$('#pgBack').onclick = () => openPage(null);
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+  if (b.dataset.go === 'exam') { show('quiz'); setMode('exam'); startQuiz('exam'); } else show(b.dataset.go);
+});
 
 /* ---------- acronyms ---------- */
 const ACR = [
@@ -129,7 +137,7 @@ const ACR = [
 ];
 function renderAcr() {
   const test = $('#acrTest').checked;
-  $('#acrList').innerHTML = ACR.map(([a, t, w], i) => `<div class="card"><b>${a}</b> · <span class="muted">${t}</span>
+  $('#acrList').innerHTML = ACR.map(([a, t, w], i) => `<div class="card"><b style="font:700 18px/1.2 var(--head)">${a}</b> <span class="muted">${t}</span>
     <div class="acr ${test ? 'test' : ''}">${[...a].map((c, j) => `<div style="text-align:center"><button class="lt" data-i="${i}-${j}">${c}</button><div class="acr-w" id="aw${i}-${j}">${esc(w[j])}</div></div>`).join('')}</div></div>`).join('');
 }
 $('#acrList').onclick = e => { const b = e.target.closest('.lt'); if (b) $('#aw' + b.dataset.i).classList.toggle('show'); };
@@ -158,7 +166,7 @@ $('#match').onclick = e => {
   const a = MT.sel; a.classList.remove('sel'); MT.sel = null;
   if (a.dataset.i === b.dataset.i) { a.classList.add('done'); b.classList.add('done'); MT.done++; }
   else { MT.miss++; [a, b].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); }
-  if (MT.done === MT.set.length) $('#matchMsg').innerHTML = `${MT.miss ? `Geschafft mit ${MT.miss} Fehlgriff${MT.miss > 1 ? 'en' : ''}.` : 'Perfekt! Du kennst den ganzen Klatsch. 💅'} <button class="btn alt" style="min-height:36px;padding:4px 12px;font-size:14px" onclick="matchNew()">Neue Runde</button>`;
+  if (MT.done === MT.set.length) $('#matchMsg').innerHTML = `${MT.miss ? `Geschafft mit ${MT.miss} Fehlgriff${MT.miss > 1 ? 'en' : ''}.` : 'Perfekt! Du kennst den ganzen Klatsch. 💅'} <button class="btn alt sm" onclick="matchNew()">Neue Runde</button>`;
 };
 window.matchNew = matchNew;
 matchNew();
@@ -204,11 +212,18 @@ renderLadder(store.get('gkt-best', null));
 topicOptions($('#qTopic'));
 
 const MODE_INFO = {
-  exam: '50 Fragen, gewichtet nach Themen wie im offiziellen Pool. Bestanden ab 30 richtigen (Angabe aus Drittquellen – bitte bei der Gemeinde bestätigen). Feedback erst am Schluss.',
-  normal: 'Sofortiges Feedback mit 🍵 Tea-Fact nach jeder Antwort.',
-  blitz: 'So viele richtige Antworten wie möglich in 60 Sekunden. 20 richtige = Bundesrat!'
+  exam: 'Bestanden ab 30 richtigen (laut Drittquellen).',
+  normal: '',
+  blitz: '20 richtige = Bundesrat.'
 };
-function syncMode() { const m = $('#qMode').value; $('#qNormalOpts').hidden = m !== 'normal'; $('#qModeInfo').textContent = MODE_INFO[m]; }
+const MODE_UI = { exam: ['📋', 'Probeprüfung', '50 Fragen, Auswertung am Schluss'], normal: ['🎯', 'Üben', 'Thema wählen, sofort Feedback'], blitz: ['⚡', 'Blitz', '60 Sekunden'], missed: ['↺', 'Meine Fehler', 'Falsch Beantwortetes wiederholen'] };
+function renderModes() {
+  const m = $('#qMode').value;
+  $('#qModes').innerHTML = [...$('#qMode').options].map(o => { const u = MODE_UI[o.value]; return `<button class="mode" data-m="${o.value}" aria-pressed="${o.value === m}"><i>${u[0]}</i><b>${u[1]}${o.value === 'missed' ? ` (${missed.size})` : ''}</b><span>${u[2]}</span></button>`; }).join('');
+}
+function setMode(m) { $('#qMode').value = m; syncMode(); }
+function syncMode() { const m = $('#qMode').value; $('#qNormalOpts').hidden = m !== 'normal'; $('#qModeInfo').textContent = MODE_INFO[m]; renderModes(); }
+$('#qModes').onclick = e => { const b = e.target.closest('.mode'); if (b) setMode(b.dataset.m); };
 $('#qMode').onchange = syncMode; syncMode();
 
 let QZ = null;
@@ -299,9 +314,10 @@ function addMissedOption() {
   const sel = $('#qMode'); const ex = sel.querySelector('[value=missed]');
   if (missed.size && !ex) sel.insertAdjacentHTML('beforeend', `<option value="missed">↺ Meine Fehler wiederholen</option>`);
   if (ex) ex.textContent = `↺ Meine Fehler wiederholen (${missed.size})`;
-  if (!missed.size && ex) ex.remove();
+  if (!missed.size && ex) { if (sel.value === 'missed') sel.value = 'exam'; ex.remove(); }
+  syncMode();
 }
-MODE_INFO.missed = 'Alle Fragen, die du bisher falsch beantwortet hast.';
+MODE_INFO.missed = '';
 const origStart = $('#qStart').onclick;
 $('#qStart').onclick = () => $('#qMode').value === 'missed' ? (missed.size ? startQuiz('normal', [...missed]) : null) : origStart();
 addMissedOption();

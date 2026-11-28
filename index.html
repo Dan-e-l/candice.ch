@@ -5,415 +5,500 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grundkenntnistest Zürich</title>
 <meta name="description" content="Lern-App für den Grundkenntnistest im Einbürgerungsverfahren des Kantons Zürich – mit allen 350 offiziellen Fragen.">
-<meta name="theme-color" content="#d52b1e">
+<meta name="theme-color" content="#faf5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#172022" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GKT Zürich">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#d52b1e;--red-soft:#fbe9e7;
-  --blue:#1d64c8;--blue-soft:#e6effb;
-  --teal:#0b8577;--teal-soft:#e2f3f1;
-  --amber:#b7790b;--amber-soft:#fbf1de;
-  --green:#1f7a4d;--green-soft:#e3f2ea;
-  --en:#3c5a8a;
-  --bg:#f6f4f1;--card:#ffffff;--ink:#141414;--mute:#5d5d5d;--line:#e3e0db;
-  --head:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
-  --body:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --rose:#ad5a69;--rose-2:#d69aa3;--rose-soft:#f6e5e7;
+  --teal:#1d6461;--teal-2:#5f9e97;--teal-soft:#deede9;
+  --sand:#a77a3f;--sand-soft:#f4eadc;
+  --ok:#1d6461;--ok-soft:#deede9;--bad:#ad5a69;--bad-soft:#f6e5e7;
+  --en:#6d6390;
+  --bg:#faf5f4;--card:#ffffff;--ink:#2b2a33;--mute:#716b74;--line:#eddfdd;
+  --head:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Figtree","Avenir Next",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --red:#ff5a4c;--red-soft:#3a1a17;--blue:#6ea4f5;--blue-soft:#17253b;--teal:#4fc9b8;--teal-soft:#13302c;
-  --amber:#f0b84a;--amber-soft:#35290f;--green:#5cc58f;--green-soft:#15301f;--en:#9db7e4;
-  --bg:#111111;--card:#1c1c1c;--ink:#f2f2f2;--mute:#a3a3a3;--line:#2e2e2e;}}
+  --rose:#e3a1ab;--rose-2:#b9737f;--rose-soft:#3a2a2e;--teal:#86c8bf;--teal-2:#4c8b84;--teal-soft:#1f3634;
+  --sand:#dcb27a;--sand-soft:#382e22;--ok:#86c8bf;--ok-soft:#1f3634;--bad:#e3a1ab;--bad-soft:#3a2a2e;--en:#b3a9d6;
+  --bg:#172022;--card:#1f2a2c;--ink:#f1ecec;--mute:#a4a3a6;--line:#2d3a3c;}}
 :root[data-theme="dark"]{
-  --red:#ff5a4c;--red-soft:#3a1a17;--blue:#6ea4f5;--blue-soft:#17253b;--teal:#4fc9b8;--teal-soft:#13302c;
-  --amber:#f0b84a;--amber-soft:#35290f;--green:#5cc58f;--green-soft:#15301f;--en:#9db7e4;
-  --bg:#111111;--card:#1c1c1c;--ink:#f2f2f2;--mute:#a3a3a3;--line:#2e2e2e;}
+  --rose:#e3a1ab;--rose-2:#b9737f;--rose-soft:#3a2a2e;--teal:#86c8bf;--teal-2:#4c8b84;--teal-soft:#1f3634;
+  --sand:#dcb27a;--sand-soft:#382e22;--ok:#86c8bf;--ok-soft:#1f3634;--bad:#e3a1ab;--bad-soft:#3a2a2e;--en:#b3a9d6;
+  --bg:#172022;--card:#1f2a2c;--ink:#f1ecec;--mute:#a4a3a6;--line:#2d3a3c;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
-  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+  padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15;font-weight:700;letter-spacing:-.015em}
 button{font:inherit;color:inherit;cursor:pointer}
-.en{display:block;color:var(--en);font-size:.88em;font-weight:400}
+:focus-visible{outline:3px solid var(--teal-2);outline-offset:2px}
+.en{display:block;color:var(--en);font-size:.86em;font-weight:400;font-family:var(--body);letter-spacing:0}
 body.no-en .en{display:none}
-header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;
-  display:flex;align-items:center;gap:12px}
-.cross{width:34px;height:34px;flex:none}
-header h1{font-size:17px;font-weight:800;letter-spacing:-.01em}
-header small{display:block;font-size:12px;opacity:.85;font-family:var(--body)}
-.hbtn{margin-left:auto;background:rgba(255,255,255,.18);border:0;border-radius:8px;color:#fff;
-  padding:6px 10px;font-weight:700;font-size:13px;min-height:36px}
-main{max-width:760px;margin:0 auto;padding:16px;overflow-wrap:break-word}
+a{color:var(--teal)}
+
+/* header */
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.cross{width:30px;height:30px;flex:none}
+header h1{font-size:17px;font-weight:700}
+header small{display:block;font-size:13px;color:var(--mute);font-family:var(--body)}
+.hbtn{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-weight:600;font-size:13px;min-height:36px;color:var(--mute)}
+.hbtn[aria-pressed="true"]{background:var(--en);border-color:var(--en);color:#fff}
+main{max-width:760px;margin:0 auto;padding:8px 16px 16px;overflow-wrap:break-word}
+
+/* tabs */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);
   display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;border:0;background:none;padding:8px 4px 10px;font-size:12px;color:var(--mute);
-  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
-nav.tabs button b{font-size:20px;line-height:1.1}
-nav.tabs button[aria-selected="true"]{color:var(--red);font-weight:600}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 4px 9px;font-size:12px;font-weight:500;color:var(--mute);
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected="true"]{color:var(--teal);font-weight:700}
+nav.tabs button[aria-selected="true"] svg{stroke-width:2.2}
+
 .view{display:none}.view.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.sec-t{font-size:22px;font-weight:800;margin:22px 0 4px}
-.sec-t .en{font-family:var(--body);font-size:14px}
-.lead{color:var(--mute);margin:0 0 12px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.tile .n{font-family:var(--head);font-weight:800;font-size:30px;color:var(--red);line-height:1}
-.tile p{margin:6px 0 0;font-size:14px}
-.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
-.lv-b{background:var(--red-soft);color:var(--red)}.lv-k{background:var(--blue-soft);color:var(--blue)}.lv-g{background:var(--teal-soft);color:var(--teal)}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
-.btn{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;padding:13px 16px;min-height:48px;font-family:var(--head);font-size:16px}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.green{background:var(--green)}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.sec-t{font-size:24px;margin:26px 0 12px}
+.sec-t .en{font-size:14px;margin-top:2px}
+.muted{color:var(--mute);font-size:14px}
+.lead{color:var(--mute);margin:0 0 14px}
+
+/* buttons & form */
+.btn{border:0;border-radius:99px;background:var(--teal);color:#fff;font-weight:700;padding:13px 20px;min-height:50px;font-family:var(--body);font-size:16px}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.green{background:var(--teal)}
+.btn.rose{background:var(--rose)}
+.btn .en{color:inherit;opacity:.75;font-size:12px}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 140px}
-select,input[type=search]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
-.chk input{width:20px;height:20px;accent-color:var(--red)}
-/* topics */
-.topic{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.topic:first-child{border-top:0}
-.topic .ic{font-size:26px;width:38px;text-align:center}
-.topic .tx{flex:1;min-width:0}
-.topic .tx b{font-family:var(--head)}
-.topic .ct{font-family:var(--head);font-weight:800;font-size:20px}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;width:100%}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+label.f .en{display:inline;margin-left:6px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.chk .en{display:inline}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.lv-b{background:var(--rose-soft);color:var(--rose)}.lv-k{background:var(--teal-soft);color:var(--teal)}.lv-g{background:var(--sand-soft);color:var(--sand)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal-2);border-radius:99px;transition:width .3s}
+
+/* home */
+.hero{display:flex;align-items:center;gap:20px;padding:10px 0 4px}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .tr{stroke:var(--teal-soft)}
+.ring .pr{stroke:var(--rose);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring b{font:800 34px/1 var(--head);letter-spacing:-.03em}
+.ring small{font-size:12px;color:var(--mute);margin-top:4px}
+.hero h2{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.go{margin:18px 0 6px}
+.topics{display:grid;gap:4px}
+.trow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:4px 12px;padding:10px 0}
+.trow .ic{font-size:22px;grid-row:span 2}
+.trow b{font-weight:600}
+.trow .ct{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.trow .bar{grid-column:2 / 4}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile-b{border:0;text-align:left;border-radius:20px;padding:16px 14px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tile-b i{font-style:normal;font-size:26px;line-height:1}
+.tile-b b{font:700 17px/1.2 var(--head);letter-spacing:-.01em}
+.tile-b .en{font-size:13px;margin-top:2px}
+.t-rose{background:var(--rose-soft)}.t-rose b{color:var(--rose)}
+.t-teal{background:var(--teal-soft)}.t-teal b{color:var(--teal)}
+.t-sand{background:var(--sand-soft)}.t-sand b{color:var(--sand)}
+.foot{margin-top:28px;font-size:13px;color:var(--mute)}
+
+/* sub pages */
+.back{border:0;background:none;color:var(--teal);font-weight:600;padding:8px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.pg h2.ttl{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:4px 0 16px}
+.pg h2.ttl .en{font-size:15px;font-weight:400;margin-top:4px}
+.pg h3{font-size:17px;margin:20px 0 8px}
+.pg h3 .en{font-size:13px}
+
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.tile{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.tile .n{font:800 32px/1 var(--head);color:var(--rose);letter-spacing:-.03em}
+.tile p{margin:8px 0 0;font-size:14px;line-height:1.35}
+.tile .en{font-size:12px}
+
 /* flashcard */
-.fc{perspective:1200px;min-height:300px;margin-bottom:14px}
-.fc-in{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.fc{perspective:1200px;min-height:320px;margin-bottom:14px}
+.fc-in{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);
-  border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}
-.fc-b{transform:rotateY(180deg);background:var(--green-soft);border-color:var(--green)}
-.fc-q{font-family:var(--head);font-size:21px;font-weight:700}
-.fc-a{font-family:var(--head);font-size:22px;font-weight:800;color:var(--green)}
+  border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;box-shadow:0 2px 0 var(--line)}
+.fc-b{transform:rotateY(180deg);background:var(--teal-soft)}
+.fc-q{font:600 22px/1.3 var(--head);letter-spacing:-.01em}
+.fc-a{font:800 24px/1.25 var(--head);color:var(--teal)}
 .hint{font-size:13px;color:var(--mute)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;color:var(--mute)}
+details.opts-d{margin-bottom:14px}
+details.opts-d summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0;min-height:40px;list-style:none;display:flex;align-items:center;gap:6px}
+details.opts-d summary::-webkit-details-marker{display:none}
+
 /* quiz */
-.qh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px;gap:8px}
-.streak{color:var(--amber);font-weight:700}
-.qq{font-family:var(--head);font-size:20px;font-weight:700;margin:6px 0 14px}
+.modes{display:grid;gap:10px}
+.mode{border:0;text-align:left;border-radius:20px;padding:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center}
+.mode i{font-style:normal;font-size:26px;grid-row:span 2;text-align:center}
+.mode b{font:700 18px/1.2 var(--head)}
+.mode span{font-size:14px;color:var(--mute)}
+.mode[aria-pressed="true"]{background:var(--teal-soft);box-shadow:inset 0 0 0 2px var(--teal)}
+.mode[aria-pressed="true"] b{color:var(--teal)}
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px;gap:8px}
+.streak{color:var(--rose);font-weight:700}
+.qq{font:600 22px/1.3 var(--head);letter-spacing:-.01em;margin:18px 0 16px}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;display:flex;gap:10px;align-items:center}
-.opt .k{font-family:var(--head);font-weight:800;color:var(--mute);width:18px;flex:none}
-.opt.ok{border-color:var(--green);background:var(--green-soft)}
-.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt{text-align:left;background:var(--card);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:16px;padding:13px 16px;min-height:54px;display:flex;gap:12px;align-items:center}
+.opt .k{font:700 14px/1 var(--head);color:var(--mute);width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.opt.ok{box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{box-shadow:inset 0 0 0 2px var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
 .opts.img{grid-template-columns:1fr 1fr}
 .opts.img .opt{justify-content:center;min-height:110px}
 .opts.img .opt svg{width:100%;max-width:120px;height:auto}
-.qpic svg{display:block;width:100%;max-width:320px;border-radius:12px;margin:0 0 12px}
-.qq .en,.opt .en{font-family:var(--body);font-weight:400}
-.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600}
-.fb.ok{background:var(--green-soft);color:var(--green)}.fb.bad{background:var(--red-soft);color:var(--red)}
-.tea{margin-top:10px;background:var(--amber-soft);border-radius:12px;padding:10px 14px;font-size:14px}
-.timer{font-family:var(--head);font-weight:800;font-size:22px;color:var(--red)}
-.big{font-family:var(--head);font-weight:800;font-size:56px;line-height:1;color:var(--red)}
-.rank{font-family:var(--head);font-size:24px;font-weight:800}
+.qpic svg{display:block;width:100%;max-width:320px;border-radius:16px;margin:0 0 12px}
+.qq .en,.opt .en{font-weight:400}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-weight:600}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.tea{margin-top:10px;background:var(--sand-soft);border-radius:16px;padding:12px 16px;font-size:14px}
+.timer{font:800 22px/1 var(--head);color:var(--rose)}
+.big{font:800 64px/1 var(--head);color:var(--rose);letter-spacing:-.04em}
+.rank{font:800 26px/1.2 var(--head)}
 .ladder{list-style:none;padding:0;margin:10px 0 0}
-.ladder li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
-.ladder li.me{color:var(--ink);font-weight:700}
+.ladder li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.ladder li:first-child{border-top:0}
+.ladder li.me{color:var(--teal);font-weight:700}
+
 /* study list */
-.sl-item{padding:12px 0;border-top:1px solid var(--line)}
-.sl-item .q{font-weight:600}
-.sl-item .a{color:var(--green);font-weight:600}
-mark{background:var(--amber-soft);color:inherit}
-/* acronyms */
-.acr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.lt{border:0;width:44px;height:52px;border-radius:8px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:24px}
-.acr-w{font-size:14px;color:var(--mute)}
+.sl-item{padding:14px 0;border-top:1px solid var(--line)}
+.sl-item .q{font-weight:600;margin-top:6px}
+.sl-item .a{color:var(--teal);font-weight:600}
+mark{background:var(--sand-soft);color:inherit;border-radius:3px}
+
+/* content blocks */
+.acr{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.lt{border:0;width:44px;height:50px;border-radius:12px;background:var(--rose);color:#fff;font:800 22px/1 var(--head)}
+.acr-w{font-size:13px;color:var(--mute);max-width:64px;text-align:center;line-height:1.2;margin-top:4px}
 .acr.test .acr-w{visibility:hidden}
 .acr.test .acr-w.show{visibility:visible}
-.pwr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;font-size:12px;overflow-wrap:anywhere;hyphens:auto}
-.pwr div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;min-width:0}
-.pwr .h{background:none;border:0;font-weight:700;font-family:var(--head)}
-.pwr .b{border-left:4px solid var(--red)}.pwr .k{border-left:4px solid var(--blue)}.pwr .g{border-left:4px solid var(--teal)}
+.pwr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:13px;overflow-wrap:anywhere;hyphens:auto}
+.pwr div{background:var(--card);border-radius:12px;padding:8px;min-width:0}
+.pwr .h{background:none;font-weight:700;font-family:var(--head);padding:4px}
+.pwr .b{background:var(--rose-soft)}.pwr .k{background:var(--teal-soft)}.pwr .g{background:var(--sand-soft)}
 .notruf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.notruf div{background:var(--red);color:#fff;border-radius:12px;padding:12px}
-.notruf b{font-family:var(--head);font-size:30px;display:block;line-height:1}
-
+.notruf div{background:var(--rose-soft);color:var(--rose);border-radius:18px;padding:14px;font-weight:600}
+.notruf b{font:800 32px/1 var(--head);display:block;margin-bottom:4px}
 .steps{counter-reset:st;list-style:none;padding:0;margin:0}
-.steps li{position:relative;padding:0 0 14px 44px}
-.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:800 15px/30px var(--head);text-align:center}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
-.tl{position:relative;margin:0;padding:0 0 0 18px;list-style:none;border-left:3px solid var(--red)}
-.tl li{position:relative;padding:0 0 12px 12px}
-.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
-.tl li.zh::before{border-color:var(--blue)}
-.tl b{font-family:var(--head);font-size:18px;display:inline-block;min-width:58px}
+.steps li{position:relative;padding:3px 0 18px 46px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--rose);color:#fff;font:800 15px/32px var(--head);text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--rose-2);opacity:.5}
+.steps li b{font-weight:600}
+.tl{position:relative;margin:0;padding:0 0 0 20px;list-style:none;border-left:2px solid var(--rose-2)}
+.tl li{position:relative;padding:0 0 14px 12px}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
+.tl li.zh::before{border-color:var(--teal);background:var(--teal)}
+.tl b{font:800 18px/1.3 var(--head);display:block}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vs .card{margin:0;border-top:5px solid var(--amber)}
-.vs dt{font-weight:700;margin-top:8px;font-size:13px;color:var(--mute)}
-.vs dd{margin:0;font-family:var(--head);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
-.chip{background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600}
-.chip.r{background:var(--red-soft);color:var(--red)}.chip.t{background:var(--teal-soft);color:var(--teal)}
-.lbar{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;color:#fff;margin:6px 0}
+.vs .card{margin:0;padding:16px 14px}
+.vs .card>b{font:700 18px/1.2 var(--head)}
+.vs dl{margin:6px 0 0}
+.vs dt{font-size:13px;color:var(--mute);margin-top:10px}
+.vs dd{margin:0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.chip{background:var(--teal-soft);color:var(--teal);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.chip.r{background:var(--rose-soft);color:var(--rose)}.chip.t{background:var(--sand-soft);color:var(--sand)}
+.lbar{display:flex;height:30px;border-radius:10px;overflow:hidden;font-size:12px;font-weight:700;color:#fff;margin:6px 0}
 .lbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.cal div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
-.cal b{display:block;font-family:var(--head);color:var(--red);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cal div{background:var(--card);border-radius:18px;padding:14px;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.cal b{display:block;font:700 15px/1.2 var(--head);color:var(--rose);margin-bottom:4px}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
-.pillar{background:var(--card);border:1px solid var(--line);border-radius:10px 10px 4px 4px;padding:10px 8px;text-align:center;font-size:13px}
-.pillar .n{font:800 34px/1 var(--head);color:var(--red)}
-.pillar b{display:block;font-family:var(--head);font-size:15px;margin:4px 0}
+.pillar{background:var(--teal-soft);border-radius:18px 18px 6px 6px;padding:12px 8px;text-align:center;font-size:13px}
+.pillar .n{font:800 36px/1 var(--head);color:var(--teal)}
+.pillar b{display:block;font:700 15px/1.2 var(--head);margin:6px 0 2px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.match button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:52px;text-align:left;font-size:14px}
-.match button.sel{border-color:var(--amber);background:var(--amber-soft)}
-.match button.done{border-color:var(--green);background:var(--green-soft);opacity:.6}
+.match button{background:var(--card);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:14px;padding:10px 12px;min-height:54px;text-align:left;font-size:14px}
+.match button[data-s="l"]{font-weight:700}
+.match button.sel{box-shadow:inset 0 0 0 2px var(--rose);background:var(--rose-soft)}
+.match button.done{box-shadow:none;background:var(--teal-soft);color:var(--teal);opacity:.75}
 .match button.no{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.install{border-left:4px solid var(--blue)}
-.muted{color:var(--mute);font-size:13px}
-a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#fff"/><rect x="6" y="6" width="20" height="20" fill="#d52b1e"/><path d="M13 9h6v4h4v6h-4v4h-6v-4H9v-6h4z" fill="#fff"/></svg>
-  <div><h1>Grundkenntnistest Kanton Zürich</h1><small>350 offizielle Fragen · Stand Mai 2025</small></div>
-  <button class="hbtn" id="enBtn" aria-pressed="true">EN</button>
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ad5a69"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+  <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
+  <button class="hbtn" id="enBtn" aria-pressed="true" aria-label="Englische Hilfe ein/aus">EN</button>
 </header>
 
 <main>
 <!-- EXPLORE -->
 <section class="view" id="v-explore">
-  <h2 class="sec-t">🍵 Grüezi! Spill the tea.<span class="en">Hello! Let's get you ready for the test.</span></h2>
-  <p class="lead">Alle Fragen in dieser App stammen 1:1 aus der offiziellen Fragenliste des Kantons Zürich.<span class="en">Every question here is taken word for word from the canton's official question list.</span></p>
-
-  <div class="card" id="progressCard"></div>
-
-  <h2 class="sec-t">Der Test<span class="en">The test</span></h2>
-  <div class="grid">
-    <div class="tile"><div class="n">350</div><p>Fragen im offiziellen Pool<span class="en">questions in the official pool</span></p></div>
-    <div class="tile"><div class="n">4</div><p>Antworten, genau 1 richtig<span class="en">options, exactly one is correct</span></p></div>
-    <div class="tile"><div class="n">5</div><p>Themen × Bund / Kanton / Gemeinde<span class="en">topics × federal / canton / municipality</span></p></div>
-    <div class="tile"><div class="n">0.–</div><p>Lernmaterial ist gratis<span class="en">learning material is free</span></p></div>
+ <div id="home">
+  <div class="hero">
+    <div class="ring" id="ring"></div>
+    <div><h2>Grüezi!</h2><p id="heroTxt"></p></div>
   </div>
-  <p class="muted">Anzahl Prüfungsfragen und Bestehensgrenze nennt zh.ch nicht. Drittquellen sprechen von 50 Fragen und 30 richtigen zum Bestehen – bei der Gemeinde nachfragen.<span class="en">zh.ch doesn't state the exam length or pass mark. Third-party sites say 50 questions, 30 correct to pass – confirm with your municipality.</span></p>
+  <div class="row go"><button class="btn" data-go="cards">Karten lernen<span class="en">Study cards</span></button><button class="btn rose" data-go="exam">Probeprüfung<span class="en">Mock exam</span></button></div>
 
+  <h2 class="sec-t">Deine Themen<span class="en">Your topics</span></h2>
+  <div class="card topics" id="topicList"></div>
 
-  <h2 class="sec-t">Der Weg zum roten Pass<span class="en">The road to the red passport</span></h2>
-  <div class="card"><ol class="steps">
-    <li><b>Voraussetzungen</b><span class="en">Requirements</span><span class="muted">Niederlassungsbewilligung C und 10 Jahre in der Schweiz (Bund); Wohnsitzfristen in Kanton und Gemeinde.</span></li>
-    <li><b>Gesuch bei der Gemeinde</b><span class="en">Apply at your municipality</span></li>
-    <li><b>Deutschtest (KDE)</b><span class="en">German test – oral B1, written A2</span><span class="muted">Mündlich B1, schriftlich A2.</span></li>
-    <li><b>Grundkenntnistest</b><span class="en">Basic knowledge test – this app</span><span class="muted">Fragen aus dem offiziellen Pool von 350.</span></li>
-    <li><b>Gespräch &amp; Prüfung</b><span class="en">Interview &amp; checks (integration, finances, record)</span></li>
-    <li><b>Gemeinde, Kanton und Bund (SEM) entscheiden</b><span class="en">Municipality, canton and federal government decide</span><span class="muted">Danach: Bürgerrecht von Gemeinde, Kanton und Bund. 🇨🇭</span></li>
-  </ol><p class="muted" style="margin:0">Details zu Fristen und Gebühren: bei deiner Gemeinde nachfragen.<span class="en">Ask your municipality for exact residence periods and fees.</span></p></div>
-
-  <h2 class="sec-t">Zahlen, die man kennen muss<span class="en">Numbers to know</span></h2>
-  <div class="grid">
-    <div class="tile"><div class="n">26</div><p>Kantone<span class="en">cantons (20 + 6 half)</span></p></div>
-    <div class="tile"><div class="n">7</div><p>Bundesrat – und 7 im Zürcher Regierungsrat<span class="en">Federal Council members – also 7 in Zurich's government</span></p></div>
-    <div class="tile"><div class="n">246</div><p>Bundesversammlung = 200 Nationalrat + 46 Ständerat<span class="en">federal parliament seats</span></p></div>
-    <div class="tile"><div class="n">2</div><p>Ständeräte pro Kanton (Zürich auch!)<span class="en">Council of States seats per canton</span></p></div>
-    <div class="tile"><div class="n">4</div><p>Jahre Legislatur (Bund &amp; Kanton)<span class="en">years between elections</span></p></div>
-    <div class="tile"><div class="n">18</div><p>Stimm- und Wahlrechtsalter<span class="en">voting age</span></p></div>
-    <div class="tile"><div class="n">100k</div><p>Unterschriften für eine Volksinitiative<span class="en">signatures for a popular initiative</span></p></div>
-    <div class="tile"><div class="n">4×</div><p>Abstimmungssonntage pro Jahr<span class="en">federal voting Sundays a year</span></p></div>
-    <div class="tile"><div class="n">180</div><p>Sitze im Kantonsrat Zürich<span class="en">seats in Zurich's cantonal parliament</span></p></div>
-    <div class="tile"><div class="n">12</div><p>Bezirke im Kanton Zürich<span class="en">districts in the canton</span></p></div>
-    <div class="tile"><div class="n">~160</div><p>Gemeinden im Kanton Zürich<span class="en">municipalities in the canton</span></p></div>
-    <div class="tile"><div class="n">65</div><p>Rentenalter, Frauen &amp; Männer<span class="en">retirement age, women &amp; men</span></p></div>
-    <div class="tile"><div class="n">11</div><p>Jahre obligatorische Schule<span class="en">years of compulsory school</span></p></div>
-    <div class="tile"><div class="n">8.6 Mio</div><p>Einwohner/innen Schweiz (2020), 25 % Ausländer/innen<span class="en">residents, a quarter foreign</span></p></div>
-    <div class="tile"><div class="n">1.5 Mio</div><p>Einwohner/innen Kanton Zürich (2020)<span class="en">canton residents</span></p></div>
-    <div class="tile"><div class="n">~2200</div><p>Gemeinden in der Schweiz<span class="en">municipalities in Switzerland</span></p></div>
-  </div>
-  <h2 class="sec-t">Die 5 Themen<span class="en">The 5 topics</span></h2>
-  <div class="card" id="topicList"></div>
-
-  <h2 class="sec-t">Wer macht was?<span class="en">Who does what? (separation of powers)</span></h2>
-  <div class="pwr">
-    <div class="h"></div><div class="h">Legislative<span class="en">makes laws</span></div><div class="h">Exekutive<span class="en">governs</span></div><div class="h">Judikative<span class="en">judges</span></div>
-    <div class="h">Bund</div><div class="b">Bundesversammlung (Nationalrat 200 + Ständerat 46)</div><div class="b">Bundesrat (7)</div><div class="b">Bundesgericht (Lausanne)</div>
-    <div class="h">Kanton</div><div class="k">Kantonsrat (180)</div><div class="k">Regierungsrat (7)</div><div class="k">Obergericht</div>
-    <div class="h">Stadt</div><div class="g">Gemeinderat (125)</div><div class="g">Stadtrat (9)</div><div class="g">Bezirksgericht</div>
-  </div>
-  <p class="muted">⚠️ Plot-Twist: In der Stadt Zürich ist der «Gemeinderat» das Parlament – in vielen anderen Gemeinden heisst so die Regierung!<span class="en">Plot twist: in the City of Zurich the "Gemeinderat" is the parliament – in many other municipalities that name means the executive.</span></p>
-
-
-  <h2 class="sec-t">Initiative vs. Referendum<span class="en">Two tools of direct democracy</span></h2>
-  <div class="vs">
-    <div class="card"><b>🚀 Volksinitiative</b><span class="en">Popular initiative</span>
-      <dl><dt>Ziel<span class="en">Goal</span></dt><dd>Etwas Neues in die Verfassung bringen</dd><span class="en">Add something new to the constitution</span>
-      <dt>Unterschriften</dt><dd>100 000 in 18 Monaten</dd>
-      <dt>Angenommen wenn</dt><dd>Volksmehr + Ständemehr</dd><span class="en">majority of voters AND of cantons</span></dl></div>
-    <div class="card"><b>✋ Referendum</b><span class="en">Referendum</span>
-      <dl><dt>Ziel<span class="en">Goal</span></dt><dd>Ein neues Gesetz des Parlaments stoppen</dd><span class="en">Stop a new law passed by parliament</span>
-      <dt>Unterschriften</dt><dd>50 000 in 100 Tagen</dd>
-      <dt>Angenommen wenn</dt><dd>Volksmehr</dd><span class="en">majority of voters (optional referendum)</span></dl></div>
-  </div>
-  <p class="muted">Ohne Schweizer Pass? Eine <b>Petition</b> darf jede Person einreichen.<span class="en">No Swiss passport? Anyone may submit a petition.</span></p>
-
-  <h2 class="sec-t">Zeitstrahl<span class="en">Timeline – <span style="color:var(--blue)">blue = Zurich</span></span></h2>
-  <div class="card"><ul class="tl">
-    <li class="zh"><b>−5000</b> Pfahlbauten am Zürichsee<span class="en">Pile dwellings on Lake Zurich</span></li>
-    <li class="zh"><b>Römer</b> Zürich heisst <i>Turicum</i>; Helvetier im Land, Bäder &amp; Amphitheater (Avenches)<span class="en">Romans: Zurich = Turicum, bathing culture</span></li>
-    <li><b>1291</b> Bund der Urkantone Uri, Schwyz, Unterwalden (Rütli) – Sage von Wilhelm Tell<span class="en">Founding alliance; legend of William Tell</span></li>
-    <li class="zh"><b>1351</b> Zürich tritt der Eidgenossenschaft bei<span class="en">Zurich joins the Confederation</span></li>
-    <li><b>1515</b> Niederlage bei Marignano → keine Eroberungen mehr<span class="en">Defeat at Marignano → no more conquests</span></li>
-    <li class="zh"><b>1519</b> Zwingli: Reformation in Zürich → reformiert vs. katholisch<span class="en">Zwingli's Reformation in Zurich</span></li>
-    <li class="zh"><b>1611–35</b> Pest: fast die Hälfte der Zürcher stirbt<span class="en">Plague kills nearly half of Zurich</span></li>
-    <li><b>1798</b> Franzosen marschieren ein; Napoleon macht einen Zentralstaat (Helvetik)<span class="en">French invasion, centralised state</span></li>
-    <li class="zh"><b>1803</b> Kanton Zürich im heutigen Sinn<span class="en">Modern Canton of Zurich</span></li>
-    <li><b>1815</b> Wiener Kongress: Neutralität<span class="en">Congress of Vienna: neutrality</span></li>
-    <li><b>1847</b> Sonderbundskrieg: Katholiken vs. Liberale<span class="en">Civil war: Catholics vs Liberals</span></li>
-    <li><b>1848</b> Bundesverfassung → moderner Bundesstaat<span class="en">Federal Constitution → modern federal state</span></li>
-    <li><b>1863</b> Henry Dunant gründet das IKRK in Genf<span class="en">Red Cross founded in Geneva</span></li>
-    <li><b>1877</b> Verbot der Kinderarbeit in Fabriken<span class="en">Factory child labour banned</span></li>
-    <li><b>1918</b> Landesstreik → 48-Stunden-Woche<span class="en">General strike → 48-hour week</span></li>
-    <li><b>1948</b> AHV eingeführt<span class="en">Old-age pension (AHV) introduced</span></li>
-    <li><b>1950er</b> Arbeitskräfte aus Italien; ab 1960 steigt der Lebensstandard<span class="en">Workers from Italy; living standards rise in the 1960s</span></li>
-    <li><b>1970</b> Schwarzenbach-Initiative (abgelehnt)<span class="en">Initiative to cap foreigners (rejected)</span></li>
-    <li><b>1971</b> Frauenstimmrecht auf Bundesebene<span class="en">Women's right to vote</span></li>
-    <li><b>1979</b> Kanton Jura entsteht<span class="en">Canton of Jura founded</span></li>
-    <li><b>1981</b> Gleichberechtigung in der Verfassung<span class="en">Equal rights in the constitution</span></li>
-    <li><b>1984</b> Elisabeth Kopp: erste Bundesrätin<span class="en">First female Federal Councillor</span></li>
-    <li><b>1990er</b> Flüchtlinge aus dem Krieg in Ex-Jugoslawien<span class="en">Refugees from the Yugoslav wars</span></li>
-    <li><b>1992</b> Nein zum EWR · <b style="min-width:0">2000</b> Ja zu den Bilateralen I<span class="en">No to EEA, yes to Bilateral Agreements</span></li>
-    <li><b>2002</b> Beitritt zur UNO · Fristenlösung (Abtreibung)<span class="en">Joins the UN; abortion time limit</span></li>
-    <li><b>2016</b> Gotthard-Basistunnel: längster Bahntunnel der Welt<span class="en">World's longest rail tunnel</span></li>
-  </ul></div>
-
-  <h2 class="sec-t">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
-  <div class="card">
-    <b>Landschaften</b><span class="en">Regions</span>
-    <div class="lbar"><span style="width:60%;background:#6e7f91">Alpen 60%</span><span style="width:30%;background:#7fa86a">Mittelland 30%</span><span style="width:10%;background:#b7790b">Jura</span></div>
-    <p class="muted" style="margin:0">Die meisten Menschen leben im Mittelland.<span class="en">Most people live on the Plateau.</span></p>
-    <b style="display:block;margin-top:12px">Landessprachen</b><span class="en">National languages (approx. share)</span>
-    <div class="lbar"><span style="width:62%;background:var(--red)">Deutsch</span><span style="width:23%;background:var(--blue)">Franz.</span><span style="width:8%;background:var(--teal)">It.</span><span style="width:7%;background:#999">…</span></div>
-    <p class="muted" style="margin:0">Deutsch ~62 %, Französisch ~23 %, Italienisch ~8 %, Rätoromanisch ~0.5 %, Rest andere Sprachen. Romandie = Welschland · Tessin italienisch · Rätoromanisch in Graubünden · zweisprachig: Freiburg, Bern, Wallis · «Röstigraben» = Deutsch/Französisch-Grenze<span class="en">Röstigraben = the German/French cultural divide</span></p>
-    <b style="display:block;margin-top:12px">Nachbarn</b><span class="en">Neighbours</span>
-    <div class="chips"><span class="chip r">N: Deutschland</span><span class="chip r">O: Österreich, Liechtenstein</span><span class="chip r">S: Italien</span><span class="chip r">W: Frankreich</span></div>
-    <b style="display:block;margin-top:12px">Rekorde</b><span class="en">Records</span>
-    <div class="chips"><span class="chip">⛰️ Dufourspitze (höchster Gipfel)</span><span class="chip">🏔️ Graubünden (grösster Kanton)</span><span class="chip">👥 Zürich (meiste Einwohner)</span><span class="chip">🏙️ Zürich (grösste Stadt)</span><span class="chip">🏛️ Bern (Bundesstadt)</span></div>
-    <b style="display:block;margin-top:12px">Flüsse &amp; Wirtschaft</b><span class="en">Rivers &amp; economy</span>
-    <div class="chips"><span class="chip t">Rhein → Nordsee</span><span class="chip t">Rhone → Mittelmeer</span><span class="chip t">💧 Wasserkraft</span><span class="chip t">⌚ Uhren (Jura)</span><span class="chip t">💊 Pharma (Basel)</span><span class="chip t">🇪🇺 EU = wichtigster Handelspartner</span><span class="chip t">🌬️ Föhn = warmer Südwind</span></div>
-    <p class="muted" style="margin:8px 0 0">Ausdehnung: 220 km Nord–Süd, 350 km Ost–West. Binnenland mit dem dichtesten Bahnnetz der Welt.<span class="en">220 km N–S, 350 km E–W; landlocked, densest rail network in the world.</span></p>
+  <h2 class="sec-t">Entdecken<span class="en">Explore</span></h2>
+  <div class="tiles">
+    <button class="tile-b t-rose" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><span class="en">How it works</span></span></button>
+    <button class="tile-b t-rose" data-p="zahlen"><i>🔢</i><span><b>Zahlen</b><span class="en">Key numbers</span></span></button>
+    <button class="tile-b t-rose" data-p="macht"><i>🏛️</i><span><b>Wer macht was?</b><span class="en">Who does what</span></span></button>
+    <button class="tile-b t-rose" data-p="direkt"><i>✋</i><span><b>Initiative &amp; Referendum</b><span class="en">Direct democracy</span></span></button>
+    <button class="tile-b t-teal" data-p="schweiz"><i>🏔️</i><span><b>Die Schweiz</b><span class="en">The country</span></span></button>
+    <button class="tile-b t-teal" data-p="zuerich"><i>🌊</i><span><b>Kanton Zürich</b><span class="en">The canton</span></span></button>
+    <button class="tile-b t-teal" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
+    <button class="tile-b t-teal" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
+    <button class="tile-b t-sand" data-p="vorsorge"><i>🏦</i><span><b>3 Säulen</b><span class="en">Pensions</span></span></button>
+    <button class="tile-b t-sand" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
+    <button class="tile-b t-sand" data-p="wer"><i>🎭</i><span><b>Wer ist wer?</b><span class="en">Matching game</span></span></button>
+    <button class="tile-b t-sand" data-p="notruf"><i>🚑</i><span><b>Notruf</b><span class="en">Emergency</span></span></button>
   </div>
 
-  <h2 class="sec-t">Kanton Zürich<span class="en">Canton of Zurich</span></h2>
-  <div class="card" style="border-top:5px solid var(--blue)">
-    <p style="margin-top:0">Liegt im <b>Nordosten</b>, im <b>Mittelland</b>, grenzt an <b>6 Kantone</b> (SH, TG, SG, SZ, ZG, AG) und an Deutschland. Hauptort: Zürich.<span class="en">North-east, on the Plateau, borders 6 cantons and Germany.</span></p>
-    <b>Seen</b> <span class="muted">(Zürichsee › Greifensee › Pfäffikersee)</span><div class="chips"><span class="chip">Zürichsee</span><span class="chip">Greifensee (2.)</span><span class="chip">Pfäffikersee</span></div>
-    <b>Flüsse</b><div class="chips"><span class="chip t">Limmat (aus dem Zürichsee)</span><span class="chip t">Sihl → mündet in Zürich in die Limmat</span><span class="chip t">Töss (Winterthur)</span><span class="chip t">Rhein (Grenze)</span></div>
-    <b>Hügel um den Zürichsee</b><div class="chips"><span class="chip">Uetliberg</span><span class="chip">Albis</span><span class="chip">Pfannenstiel</span></div>
-    <b>Städte &amp; Orte</b><div class="chips"><span class="chip r">1. Zürich</span><span class="chip r">2. Winterthur</span><span class="chip r">3. Uster</span><span class="chip">✈️ Flughafen in Kloten</span><span class="chip">🏰 Schloss Kyburg</span><span class="chip">🧪 Technorama (Winterthur)</span><span class="chip">🌴 Masoala-Halle (Zoo)</span></div>
-    <p class="muted" style="margin:8px 0 0">41 % Landwirtschaftsfläche · Zürich ist auch Sitz der FIFA.<span class="en">41% farmland; FIFA is based in Zurich.</span></p>
+  <div class="foot">
+    <p><b>Als App installieren:</b> iPhone: Safari → Teilen → «Zum Home-Bildschirm». Mac: Safari → Ablage → «Zum Dock hinzufügen».<span class="en">Install: Safari → Share → Add to Home Screen (iPhone), or File → Add to Dock (Mac). Works offline.</span></p>
+    <p>Fragen 1:1 aus der offiziellen <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">Fragenliste des Kantons Zürich</a> (Stand 15.05.2025). Inoffizielle Lernhilfe.<span class="en">Questions taken word for word from the canton's official list. Unofficial study aid.</span></p>
   </div>
+ </div>
 
-  <h2 class="sec-t">3 Säulen der Vorsorge<span class="en">The 3 pillars of retirement provision</span></h2>
-  <div class="pillars">
-    <div class="pillar" style="min-height:150px"><div class="n">1</div><b>AHV / IV</b>staatlich, obligatorisch<span class="en">state, compulsory – basic needs</span></div>
-    <div class="pillar" style="min-height:130px"><div class="n">2</div><b>Pensions&shy;kasse</b>beruflich (BVG)<span class="en">occupational pension</span></div>
-    <div class="pillar" style="min-height:110px"><div class="n">3</div><b>Privat</b>freiwillig sparen<span class="en">private savings</span></div>
-  </div>
-  <p class="muted">Dazu: ALV (Arbeitslosen­versicherung, vom Lohn abgezogen), Krankenkasse (obligatorisch, frei wählbar, Baby bis 3 Monate nach Geburt), Familienzulagen, Ergänzungs­leistungen, Sozialhilfe der Gemeinde. Rentenalter 65.<span class="en">Plus unemployment insurance, mandatory health insurance, family allowances, supplementary benefits, municipal social assistance.</span></p>
+ <div id="pages" hidden>
+  <button class="back" id="pgBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Übersicht</button>
 
-  <h2 class="sec-t">Festkalender<span class="en">Calendar of traditions</span></h2>
-  <div class="cal">
-    <div><b>Februar/März</b>Fasnacht: Maskenumzüge; Basel: «Morgestraich» um 4 Uhr<span class="en">Carnival – masked parades</span></div>
-    <div><b>April</b>Sechseläuten: Zünfte ziehen durch Zürich, der Böögg brennt 🔥<span class="en">Guild parade, the Böögg burns</span></div>
-    <div><b>Frühling</b>Ostern · Auffahrt · Pfingsten<span class="en">Easter, Ascension, Pentecost</span></div>
-    <div><b>1. August</b>Nationalfeiertag – einziger nationaler Feiertag per Gesetz<span class="en">National Day</span></div>
-    <div><b>August</b>Street Parade (Liebe, Friede, Toleranz) · Theater Spektakel<span class="en">Techno parade &amp; world theatre festival</span></div>
-    <div><b>Spätsommer</b>Weltklasse Zürich (Leichtathletik) · Schwingfeste<span class="en">Athletics meeting · Swiss wrestling</span></div>
-    <div><b>Herbst</b>Chilbi (Jahrmarkt mit Achterbahn) · Knabenschiessen<span class="en">Funfair · youth shooting contest</span></div>
-    <div><b>Dezember</b>Samichlaus (6.12.) · Weihnachten<span class="en">St Nicholas · Christmas</span></div>
-    <div><b>Winter</b>Skifahren ⛷️ · Jassen mit der Familie 🃏<span class="en">Skiing · the card game Jass</span></div>
-  </div>
+  <article class="pg" id="p-weg" hidden>
+    <h2 class="ttl">Weg zum Pass<span class="en">The road to the red passport</span></h2>
+    <div class="card"><ol class="steps">
+      <li><b>Voraussetzungen</b><span class="en">C permit + 10 years in Switzerland</span></li>
+      <li><b>Gesuch bei der Gemeinde</b><span class="en">Apply at your municipality</span></li>
+      <li><b>Deutschtest</b> <span class="muted">B1 mündlich, A2 schriftlich</span><span class="en">German test</span></li>
+      <li><b>Grundkenntnistest</b> <span class="muted">← diese App</span><span class="en">Basic knowledge test – this app</span></li>
+      <li><b>Gespräch</b><span class="en">Interview</span></li>
+      <li><b>Entscheid</b> <span class="muted">Gemeinde, Kanton, Bund</span><span class="en">Decision 🇨🇭</span></li>
+    </ol></div>
+    <h3>Der Test<span class="en">The test</span></h3>
+    <div class="grid">
+      <div class="tile"><div class="n">350</div><p>Fragen im Pool<span class="en">questions in the pool</span></p></div>
+      <div class="tile"><div class="n">4</div><p>Antworten, 1 richtig<span class="en">options, one correct</span></p></div>
+    </div>
+    <p class="muted">Länge und Bestehensgrenze nennt der Kanton nicht. Drittquellen: 50 Fragen, 30 richtig. Bei der Gemeinde nachfragen.<span class="en">The canton doesn't publish length or pass mark. Others say 50 questions, 30 to pass – check with your municipality.</span></p>
+  </article>
 
-  <h2 class="sec-t">Wer ist wer?<span class="en">Matching game – tap a person, then what they're known for</span></h2>
-  <div class="card"><div class="match" id="match"></div><p class="muted" id="matchMsg" style="margin:10px 0 0"></p></div>
-  <h2 class="sec-t">Eselsbrücken<span class="en">Memory hooks – tap a letter</span></h2>
-  <label class="chk"><input type="checkbox" id="acrTest"> Testmodus (Wörter verstecken)<span class="en">&nbsp;test mode</span></label>
-  <div id="acrList"></div>
+  <article class="pg" id="p-zahlen" hidden>
+    <h2 class="ttl">Zahlen<span class="en">Numbers to know</span></h2>
+    <div class="grid">
+      <div class="tile"><div class="n">26</div><p>Kantone<span class="en">cantons</span></p></div>
+      <div class="tile"><div class="n">7</div><p>Bundesrat und Regierungsrat ZH<span class="en">federal &amp; Zurich government</span></p></div>
+      <div class="tile"><div class="n">200</div><p>Nationalrat<span class="en">National Council</span></p></div>
+      <div class="tile"><div class="n">46</div><p>Ständerat, 2 pro Kanton<span class="en">Council of States</span></p></div>
+      <div class="tile"><div class="n">4</div><p>Jahre Legislatur<span class="en">years between elections</span></p></div>
+      <div class="tile"><div class="n">18</div><p>Stimmrechtsalter<span class="en">voting age</span></p></div>
+      <div class="tile"><div class="n">100k</div><p>Unterschriften Initiative<span class="en">for an initiative</span></p></div>
+      <div class="tile"><div class="n">180</div><p>Kantonsrat Zürich<span class="en">Zurich parliament</span></p></div>
+      <div class="tile"><div class="n">12</div><p>Bezirke ZH<span class="en">districts</span></p></div>
+      <div class="tile"><div class="n">~160</div><p>Gemeinden ZH<span class="en">municipalities</span></p></div>
+      <div class="tile"><div class="n">65</div><p>Rentenalter<span class="en">retirement age</span></p></div>
+      <div class="tile"><div class="n">11</div><p>Jahre Schulpflicht<span class="en">years of school</span></p></div>
+    </div>
+  </article>
 
-  <h2 class="sec-t">Notruf<span class="en">Emergency numbers</span></h2>
-  <div class="notruf">
-    <div><b>112</b>Europ. Notruf</div><div><b>117</b>Polizei</div><div><b>118</b>Feuerwehr</div><div><b>144</b>Ambulanz</div><div><b>145</b>Tox Info</div><div><b>1414</b>Rega</div>
-  </div>
+  <article class="pg" id="p-macht" hidden>
+    <h2 class="ttl">Wer macht was?<span class="en">Separation of powers</span></h2>
+    <div class="pwr">
+      <div class="h"></div><div class="h">Gesetze<span class="en">laws</span></div><div class="h">Regierung<span class="en">governs</span></div><div class="h">Gericht<span class="en">courts</span></div>
+      <div class="h">Bund</div><div class="b">Bundes&shy;versammlung (200 + 46)</div><div class="b">Bundesrat (7)</div><div class="b">Bundes&shy;gericht</div>
+      <div class="h">Kanton</div><div class="k">Kantonsrat (180)</div><div class="k">Regierungs&shy;rat (7)</div><div class="k">Ober&shy;gericht</div>
+      <div class="h">Stadt</div><div class="g">Gemeinderat (125)</div><div class="g">Stadtrat (9)</div><div class="g">Bezirks&shy;gericht</div>
+    </div>
+    <div class="card" style="margin-top:16px;background:var(--sand-soft)">⚠️ In der Stadt Zürich ist der <b>Gemeinderat</b> das Parlament. Anderswo ist er oft die Regierung.<span class="en">In Zurich city the "Gemeinderat" is the parliament; elsewhere it's often the executive.</span></div>
+  </article>
 
-  <h2 class="sec-t">Als App installieren<span class="en">Install as an app</span></h2>
-  <div class="card install">
-    <p><b>iPhone / iPad:</b> In Safari öffnen → Teilen <span aria-hidden="true">⎋</span> → «Zum Home-Bildschirm».<span class="en">Open in Safari → Share → "Add to Home Screen".</span></p>
-    <p><b>Mac:</b> In Safari öffnen → Ablage → «Zum Dock hinzufügen».<span class="en">Open in Safari → File → "Add to Dock".</span></p>
-    <p class="muted" style="margin:0">Funktioniert danach auch offline.<span class="en">Works offline afterwards.</span></p>
-  </div>
-  <p class="muted">Quelle: <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">zh.ch – Grundkenntnistest</a> · Fragenliste Gemeindeamt Kanton Zürich, Stand 15.05.2025. Inoffizielle Lernhilfe.<span class="en">Unofficial study aid.</span></p>
+  <article class="pg" id="p-direkt" hidden>
+    <h2 class="ttl">Initiative &amp; Referendum<span class="en">Two tools of direct democracy</span></h2>
+    <div class="vs">
+      <div class="card" style="background:var(--rose-soft)"><b>Initiative</b><span class="en">Propose something new</span>
+        <dl><dt>Unterschriften</dt><dd>100 000</dd><dt>Zeit</dt><dd>18 Monate</dd><dt>Ja braucht</dt><dd>Volk + Kantone</dd></dl></div>
+      <div class="card" style="background:var(--teal-soft)"><b>Referendum</b><span class="en">Stop a new law</span>
+        <dl><dt>Unterschriften</dt><dd>50 000</dd><dt>Zeit</dt><dd>100 Tage</dd><dt>Ja braucht</dt><dd>Volk</dd></dl></div>
+    </div>
+    <p class="muted">Ohne Schweizer Pass? Eine <b>Petition</b> darf jede Person einreichen.<span class="en">Anyone may submit a petition.</span></p>
+  </article>
+
+  <article class="pg" id="p-schweiz" hidden>
+    <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
+    <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
+    <div class="lbar"><span style="width:60%;background:#5f9e97">Alpen 60%</span><span style="width:30%;background:#c58a93">Mittelland 30%</span><span style="width:10%;background:#b89160">Jura</span></div>
+    <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
+    <div class="lbar"><span style="width:62%;background:#ad5a69">Deutsch</span><span style="width:23%;background:#1d6461">Franz.</span><span style="width:8%;background:#b89160">It.</span><span style="width:7%;background:#a8a2a8"></span></div>
+    <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
+    <h3>Nachbarn<span class="en">Neighbours</span></h3>
+    <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
+    <h3>Rekorde<span class="en">Records</span></h3>
+    <div class="chips"><span class="chip">⛰️ Dufourspitze</span><span class="chip">🏔️ Graubünden grösster Kanton</span><span class="chip">🏙️ Zürich grösste Stadt</span><span class="chip">🏛️ Bern Bundesstadt</span></div>
+    <h3>Flüsse &amp; Wirtschaft<span class="en">Rivers &amp; economy</span></h3>
+    <div class="chips"><span class="chip t">Rhein → Nordsee</span><span class="chip t">Rhone → Mittelmeer</span><span class="chip t">⌚ Uhren</span><span class="chip t">💊 Pharma</span><span class="chip t">🇪🇺 EU = Handelspartner Nr. 1</span></div>
+  </article>
+
+  <article class="pg" id="p-zuerich" hidden>
+    <h2 class="ttl">Kanton Zürich<span class="en">North-east, on the Plateau, borders 6 cantons and Germany</span></h2>
+    <h3>Seen<span class="en">Lakes, largest first</span></h3>
+    <div class="chips"><span class="chip">1. Zürichsee</span><span class="chip">2. Greifensee</span><span class="chip">3. Pfäffikersee</span></div>
+    <h3>Flüsse<span class="en">Rivers</span></h3>
+    <div class="chips"><span class="chip t">Limmat</span><span class="chip t">Sihl</span><span class="chip t">Töss</span><span class="chip t">Rhein</span></div>
+    <h3>Hügel<span class="en">Hills</span></h3>
+    <div class="chips"><span class="chip">Uetliberg</span><span class="chip">Albis</span><span class="chip">Pfannenstiel</span></div>
+    <h3>Städte<span class="en">Largest towns</span></h3>
+    <div class="chips"><span class="chip r">1. Zürich</span><span class="chip r">2. Winterthur</span><span class="chip r">3. Uster</span></div>
+    <h3>Bekannt für<span class="en">Known for</span></h3>
+    <div class="chips"><span class="chip t">✈️ Flughafen Kloten</span><span class="chip t">🏰 Schloss Kyburg</span><span class="chip t">🧪 Technorama</span><span class="chip t">⚽ FIFA</span></div>
+  </article>
+
+  <article class="pg" id="p-zeit" hidden>
+    <h2 class="ttl">Zeitstrahl<span class="en">Timeline – filled dot = Zurich</span></h2>
+    <ul class="tl">
+      <li class="zh"><b>−5000</b>Pfahlbauten am Zürichsee<span class="en">Pile dwellings</span></li>
+      <li class="zh"><b>Römer</b>Zürich heisst Turicum<span class="en">Romans: Zurich = Turicum</span></li>
+      <li><b>1291</b>Rütli: Uri, Schwyz, Unterwalden<span class="en">Founding alliance, William Tell</span></li>
+      <li class="zh"><b>1351</b>Zürich wird eidgenössisch<span class="en">Zurich joins</span></li>
+      <li><b>1515</b>Marignano: keine Eroberungen mehr<span class="en">End of conquests</span></li>
+      <li class="zh"><b>1519</b>Zwingli: Reformation<span class="en">Reformation in Zurich</span></li>
+      <li><b>1798</b>Napoleon: Helvetik<span class="en">French invasion, central state</span></li>
+      <li class="zh"><b>1803</b>Heutiger Kanton Zürich<span class="en">Modern canton</span></li>
+      <li><b>1815</b>Wiener Kongress: Neutralität<span class="en">Neutrality</span></li>
+      <li><b>1847</b>Sonderbundskrieg<span class="en">Civil war</span></li>
+      <li><b>1848</b>Bundesverfassung<span class="en">Modern federal state</span></li>
+      <li><b>1863</b>Dunant: Rotes Kreuz<span class="en">Red Cross</span></li>
+      <li><b>1918</b>Landesstreik<span class="en">General strike → 48-hour week</span></li>
+      <li><b>1948</b>AHV<span class="en">Old-age pension</span></li>
+      <li><b>1971</b>Frauenstimmrecht<span class="en">Women's vote</span></li>
+      <li><b>1979</b>Kanton Jura<span class="en">Canton of Jura</span></li>
+      <li><b>1984</b>Elisabeth Kopp, erste Bundesrätin<span class="en">First female Federal Councillor</span></li>
+      <li><b>1992</b>Nein zum EWR<span class="en">No to the EEA</span></li>
+      <li><b>2002</b>UNO-Beitritt<span class="en">Joins the UN</span></li>
+      <li><b>2016</b>Gotthard-Basistunnel<span class="en">Longest rail tunnel</span></li>
+    </ul>
+  </article>
+
+  <article class="pg" id="p-esel" hidden>
+    <h2 class="ttl">Eselsbrücken<span class="en">Memory hooks – tap a letter</span></h2>
+    <label class="chk"><input type="checkbox" id="acrTest"> Wörter verstecken<span class="en">test mode</span></label>
+    <div id="acrList" style="margin-top:14px"></div>
+  </article>
+
+  <article class="pg" id="p-vorsorge" hidden>
+    <h2 class="ttl">3 Säulen<span class="en">Retirement provision</span></h2>
+    <div class="pillars">
+      <div class="pillar" style="min-height:170px"><div class="n">1</div><b>AHV</b>Staat<span class="en">state, compulsory</span></div>
+      <div class="pillar" style="min-height:145px"><div class="n">2</div><b>Pensions&shy;kasse</b>Arbeit<span class="en">employer</span></div>
+      <div class="pillar" style="min-height:120px"><div class="n">3</div><b>Privat</b>freiwillig<span class="en">voluntary</span></div>
+    </div>
+    <h3>Ausserdem<span class="en">Also</span></h3>
+    <div class="chips"><span class="chip">Krankenkasse (Pflicht)</span><span class="chip">ALV</span><span class="chip">IV</span><span class="chip">Familienzulagen</span><span class="chip">Sozialhilfe</span></div>
+  </article>
+
+  <article class="pg" id="p-feste" hidden>
+    <h2 class="ttl">Feste<span class="en">Through the year</span></h2>
+    <div class="cal">
+      <div><b>Februar</b>Fasnacht<span class="en">Carnival</span></div>
+      <div><b>April</b>Sechseläuten, der Böögg brennt<span class="en">Guild parade</span></div>
+      <div><b>1. August</b>Nationalfeiertag<span class="en">National Day</span></div>
+      <div><b>August</b>Street Parade<span class="en">Techno parade</span></div>
+      <div><b>September</b>Knabenschiessen<span class="en">Youth shooting</span></div>
+      <div><b>Herbst</b>Chilbi<span class="en">Funfair</span></div>
+      <div><b>6. Dezember</b>Samichlaus<span class="en">St Nicholas</span></div>
+      <div><b>Winter</b>Skifahren, Jassen<span class="en">Skiing, cards</span></div>
+    </div>
+  </article>
+
+  <article class="pg" id="p-wer" hidden>
+    <h2 class="ttl">Wer ist wer?<span class="en">Tap a name, then its match</span></h2>
+    <div class="match" id="match"></div><p class="muted" id="matchMsg" style="margin:12px 0 0"></p>
+  </article>
+
+  <article class="pg" id="p-notruf" hidden>
+    <h2 class="ttl">Notruf<span class="en">Emergency numbers</span></h2>
+    <div class="notruf">
+      <div><b>112</b>Europa</div><div><b>117</b>Polizei</div><div><b>118</b>Feuerwehr</div><div><b>144</b>Ambulanz</div><div><b>145</b>Vergiftung</div><div><b>1414</b>Rega</div>
+    </div>
+  </article>
+ </div>
 </section>
 
 <!-- FLASHCARDS -->
 <section class="view" id="v-cards">
-  <h2 class="sec-t">Karteikarten<span class="en">Flashcards</span></h2>
-  <div class="card">
-    <label class="f" for="fcTopic">Thema<span class="en">Topic</span></label>
-    <select id="fcTopic"></select>
-    <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden<span class="en">&nbsp;hide known</span></label>
-    <div style="margin-top:12px" class="qh"><span id="fcCount"></span><button class="btn alt" id="fcShuffle" style="min-height:36px;padding:6px 12px;font-size:14px">🔀 Mischen</button></div>
-    <div class="bar"><i id="fcBar"></i></div>
-  </div>
+  <div class="fc-top"><span id="fcCount"></span><button class="btn alt sm" id="fcShuffle">Mischen</button></div>
+  <div class="bar" style="margin-bottom:14px"><i id="fcBar"></i></div>
   <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"></div><div class="fc-b"></div></div></div>
-  <div class="row"><button class="btn alt" id="fcAgain">↺ Nochmal<span class="en" style="color:inherit;opacity:.7">again</span></button><button class="btn green" id="fcKnow">✓ Gewusst<span class="en" style="color:#fff;opacity:.8">knew it</span></button></div>
+  <div class="row"><button class="btn alt" id="fcAgain">Nochmal<span class="en">again</span></button><button class="btn" id="fcKnow">Gewusst<span class="en">knew it</span></button></div>
+  <details class="opts-d" style="margin-top:16px"><summary>Thema wählen</summary>
+    <select id="fcTopic" aria-label="Thema"></select>
+    <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden<span class="en">hide known</span></label>
+  </details>
 </section>
 
 <!-- QUIZ -->
 <section class="view" id="v-quiz">
   <div id="qSetup">
-    <h2 class="sec-t">Quiz</h2>
-    <div class="card">
-      <label class="f" for="qMode">Modus<span class="en">Mode</span></label>
-      <select id="qMode">
-        <option value="exam">📋 Probeprüfung – 50 Fragen wie im Test</option>
-        <option value="normal">🎯 Normal – Thema & Anzahl wählen</option>
-        <option value="blitz">⚡ Blitz – 60 Sekunden</option>
-      </select>
-      <div id="qNormalOpts">
-        <label class="f" for="qTopic">Thema<span class="en">Topic</span></label><select id="qTopic"></select>
-        <label class="f" for="qN">Anzahl<span class="en">Number of questions</span></label>
-        <select id="qN"><option>10</option><option selected>20</option><option>50</option><option value="0">Alle</option></select>
-      </div>
-      <p class="muted" id="qModeInfo"></p>
-      <button class="btn" id="qStart" style="width:100%;margin-top:6px">Los geht's →</button>
+    <select id="qMode" hidden aria-hidden="true">
+      <option value="exam">Probeprüfung</option>
+      <option value="normal">Üben</option>
+      <option value="blitz">Blitz</option>
+    </select>
+    <div class="modes" id="qModes"></div>
+    <div id="qNormalOpts" class="card" style="margin-top:12px">
+      <label class="f" for="qTopic" style="margin-top:0">Thema<span class="en">Topic</span></label><select id="qTopic"></select>
+      <label class="f" for="qN">Anzahl<span class="en">Questions</span></label>
+      <select id="qN"><option>10</option><option selected>20</option><option>50</option><option value="0">Alle</option></select>
     </div>
-    <div class="card"><b>Rangliste</b><span class="en">Rank ladder</span><ul class="ladder" id="ladder"></ul></div>
+    <p class="muted" id="qModeInfo"></p>
+    <button class="btn" id="qStart" style="width:100%">Starten</button>
+    <h2 class="sec-t">Ränge<span class="en">Ranks</span></h2>
+    <div class="card"><ul class="ladder" id="ladder" style="margin:0"></ul></div>
   </div>
   <div id="qRun" hidden>
-    <div class="qh"><span id="qPos"></span><span class="streak" id="qStreak"></span><span class="timer" id="qTimer"></span><button class="btn alt" id="qQuit" style="min-height:34px;padding:4px 10px;font-size:13px">Beenden</button></div>
-    <div class="bar"><i id="qBar" style="background:var(--red)"></i></div>
+    <div class="qh"><span id="qPos"></span><span class="streak" id="qStreak"></span><span class="timer" id="qTimer"></span><button class="btn alt sm" id="qQuit">Beenden</button></div>
+    <div class="bar"><i id="qBar" style="background:var(--rose)"></i></div>
     <div class="qq" id="qQ"></div>
     <div class="opts" id="qOpts"></div>
     <div id="qFb"></div>
-    <button class="btn" id="qNext" style="width:100%;margin-top:14px" hidden>Weiter →</button>
+    <button class="btn" id="qNext" style="width:100%;margin-top:14px" hidden>Weiter</button>
   </div>
   <div id="qRes" hidden></div>
 </section>
 
 <!-- STUDY LIST -->
 <section class="view" id="v-list">
-  <h2 class="sec-t">Lernliste<span class="en">Study list – all questions with answers</span></h2>
-  <input type="search" id="slQ" placeholder="Suchen / search … (z. B. Ständerat, AHV, 1848)" aria-label="Suchen">
-  <label class="f" for="slTopic">Thema<span class="en">Topic</span></label><select id="slTopic"></select>
+  <input type="search" id="slQ" placeholder="Suchen, z. B. Ständerat, AHV, 1848" aria-label="Suchen">
+  <div style="margin-top:10px"><select id="slTopic" aria-label="Thema"></select></div>
   <p class="muted" id="slCount"></p>
   <div id="sl"></div>
 </section>
 </main>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" data-v="explore"><b>🧭</b>Entdecken</button>
-  <button role="tab" data-v="cards"><b>🃏</b>Karten</button>
-  <button role="tab" data-v="quiz"><b>🎯</b>Quiz</button>
-  <button role="tab" data-v="list"><b>📚</b>Lernliste</button>
+  <button role="tab" data-v="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Start</button>
+  <button role="tab" data-v="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Karten</button>
+  <button role="tab" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Quiz</button>
+  <button role="tab" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suchen</button>
 </nav>
 
 <script src="questions.js"></script>
