@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grundkenntnistest Zürich</title>
 <meta name="description" content="Lern-App für den Grundkenntnistest im Einbürgerungsverfahren des Kantons Zürich – mit allen 350 offiziellen Fragen.">
-<meta name="theme-color" content="#faf5f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#172022" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2425" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,24 +19,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --rose:#ad5a69;--rose-2:#d69aa3;--rose-soft:#f6e5e7;
-  --teal:#1d6461;--teal-2:#5f9e97;--teal-soft:#deede9;
-  --sand:#a77a3f;--sand-soft:#f4eadc;
-  --ok:#1d6461;--ok-soft:#deede9;--bad:#ad5a69;--bad-soft:#f6e5e7;
-  --en:#6d6390;
-  --bg:#faf5f4;--card:#ffffff;--ink:#2b2a33;--mute:#716b74;--line:#eddfdd;
+  /* palette: Veranda Blue #6aaea8, Sky Cloud #a8c0c1, Lychee #f3efdc, Melon #efb0ab, Cupid Pink #e57b92 */
+  --rose:#a33f59;--rose-2:#e57b92;--rose-soft:#f9dde3;
+  --teal:#2b6f69;--teal-2:#6aaea8;--teal-soft:#d9ece9;
+  --sand:#9c4d47;--sand-2:#efb0ab;--sand-soft:#f9e0dc;
+  --sky:#46646a;--sky-2:#a8c0c1;--sky-soft:#e2ebea;
+  --ok:#2b6f69;--ok-soft:#d9ece9;--bad:#a33f59;--bad-soft:#f9dde3;
+  --en:#4a6873;
+  --bg:#f5f1e1;--card:#fffdf7;--ink:#2a2c2b;--mute:#6b6860;--line:#e6dfcb;
   --head:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
   --body:"Figtree","Avenir Next",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rose:#e3a1ab;--rose-2:#b9737f;--rose-soft:#3a2a2e;--teal:#86c8bf;--teal-2:#4c8b84;--teal-soft:#1f3634;
-  --sand:#dcb27a;--sand-soft:#382e22;--ok:#86c8bf;--ok-soft:#1f3634;--bad:#e3a1ab;--bad-soft:#3a2a2e;--en:#b3a9d6;
-  --bg:#172022;--card:#1f2a2c;--ink:#f1ecec;--mute:#a4a3a6;--line:#2d3a3c;}}
+  --rose:#f2a3b4;--rose-2:#e57b92;--rose-soft:#3d2a30;--teal:#97d3cd;--teal-2:#6aaea8;--teal-soft:#20393a;
+  --sand:#f3c0bb;--sand-2:#c98d88;--sand-soft:#3b2d2b;--sky:#c3d6d7;--sky-2:#7e9a9b;--sky-soft:#283536;
+  --ok:#97d3cd;--ok-soft:#20393a;--bad:#f2a3b4;--bad-soft:#3d2a30;--en:#b4ccd2;
+  --bg:#1a2425;--card:#223031;--ink:#f3efe2;--mute:#a9aca5;--line:#304142;}}
 :root[data-theme="dark"]{
-  --rose:#e3a1ab;--rose-2:#b9737f;--rose-soft:#3a2a2e;--teal:#86c8bf;--teal-2:#4c8b84;--teal-soft:#1f3634;
-  --sand:#dcb27a;--sand-soft:#382e22;--ok:#86c8bf;--ok-soft:#1f3634;--bad:#e3a1ab;--bad-soft:#3a2a2e;--en:#b3a9d6;
-  --bg:#172022;--card:#1f2a2c;--ink:#f1ecec;--mute:#a4a3a6;--line:#2d3a3c;}
+  --rose:#f2a3b4;--rose-2:#e57b92;--rose-soft:#3d2a30;--teal:#97d3cd;--teal-2:#6aaea8;--teal-soft:#20393a;
+  --sand:#f3c0bb;--sand-2:#c98d88;--sand-soft:#3b2d2b;--sky:#c3d6d7;--sky-2:#7e9a9b;--sky-soft:#283536;
+  --ok:#97d3cd;--ok-soft:#20393a;--bad:#f2a3b4;--bad-soft:#3d2a30;--en:#b4ccd2;
+  --bg:#1a2425;--card:#223031;--ink:#f3efe2;--mute:#a9aca5;--line:#304142;}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
   padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -52,8 +57,8 @@ header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;display:flex;align
 .cross{width:30px;height:30px;flex:none}
 header h1{font-size:17px;font-weight:700}
 header small{display:block;font-size:13px;color:var(--mute);font-family:var(--body)}
-.hbtn{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-weight:600;font-size:13px;min-height:36px;color:var(--mute)}
-.hbtn[aria-pressed="true"]{background:var(--en);border-color:var(--en);color:#fff}
+.hbtn{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 15px;font-weight:600;font-size:14px;min-height:44px;min-width:52px;color:var(--mute)}
+.hbtn[aria-pressed="true"]{background:var(--en);border-color:var(--en);color:var(--card)}
 main{max-width:760px;margin:0 auto;padding:8px 16px 16px;overflow-wrap:break-word}
 
 /* tabs */
@@ -73,7 +78,7 @@ nav.tabs button[aria-selected="true"] svg{stroke-width:2.2}
 .lead{color:var(--mute);margin:0 0 14px}
 
 /* buttons & form */
-.btn{border:0;border-radius:99px;background:var(--teal);color:#fff;font-weight:700;padding:13px 20px;min-height:50px;font-family:var(--body);font-size:16px}
+.btn{border:0;border-radius:99px;background:var(--teal);color:var(--card);font-weight:700;padding:13px 20px;min-height:50px;font-family:var(--body);font-size:16px}
 .btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.green{background:var(--teal)}
 .btn.rose{background:var(--rose)}
@@ -87,8 +92,8 @@ label.f .en{display:inline;margin-left:6px}
 .chk .en{display:inline}
 .chk input{width:20px;height:20px;accent-color:var(--teal)}
 .pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
-.lv-b{background:var(--rose-soft);color:var(--rose)}.lv-k{background:var(--teal-soft);color:var(--teal)}.lv-g{background:var(--sand-soft);color:var(--sand)}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.lv-b{background:var(--rose-soft);color:var(--rose)}.lv-k{background:var(--teal-soft);color:var(--teal)}.lv-g{background:var(--sky-soft);color:var(--sky)}
+.bar{height:8px;background:var(--sky-soft);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--teal-2);border-radius:99px;transition:width .3s}
 
 /* home */
@@ -96,8 +101,8 @@ label.f .en{display:inline;margin-left:6px}
 .ring{width:132px;height:132px;flex:none;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:12}
-.ring .tr{stroke:var(--teal-soft)}
-.ring .pr{stroke:var(--rose);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1)}
+.ring .tr{stroke:var(--sky-soft)}
+.ring .pr{stroke:var(--rose-2);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1)}
 .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .ring b{font:800 34px/1 var(--head);letter-spacing:-.03em}
 .ring small{font-size:12px;color:var(--mute);margin-top:4px}
@@ -163,9 +168,9 @@ details.opts-d summary::-webkit-details-marker{display:none}
 .opt{text-align:left;background:var(--card);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:16px;padding:13px 16px;min-height:54px;display:flex;gap:12px;align-items:center}
 .opt .k{font:700 14px/1 var(--head);color:var(--mute);width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
 .opt.ok{box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok-soft)}
-.opt.ok .k{background:var(--ok);color:#fff}
+.opt.ok .k{background:var(--ok);color:var(--card)}
 .opt.bad{box-shadow:inset 0 0 0 2px var(--bad);background:var(--bad-soft)}
-.opt.bad .k{background:var(--bad);color:#fff}
+.opt.bad .k{background:var(--bad);color:var(--card)}
 .opt:disabled{cursor:default}
 .opts.img{grid-template-columns:1fr 1fr}
 .opts.img .opt{justify-content:center;min-height:110px}
@@ -191,26 +196,26 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 
 /* content blocks */
 .acr{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-.lt{border:0;width:44px;height:50px;border-radius:12px;background:var(--rose);color:#fff;font:800 22px/1 var(--head)}
+.lt{border:0;width:44px;height:50px;border-radius:12px;background:var(--rose-2);color:#fff;font:800 22px/1 var(--head)}
 .acr-w{font-size:13px;color:var(--mute);max-width:64px;text-align:center;line-height:1.2;margin-top:4px}
 .acr.test .acr-w{visibility:hidden}
 .acr.test .acr-w.show{visibility:visible}
 .pwr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:13px;overflow-wrap:anywhere;hyphens:auto}
 .pwr div{background:var(--card);border-radius:12px;padding:8px;min-width:0}
 .pwr .h{background:none;font-weight:700;font-family:var(--head);padding:4px}
-.pwr .b{background:var(--rose-soft)}.pwr .k{background:var(--teal-soft)}.pwr .g{background:var(--sand-soft)}
+.pwr .b{background:var(--rose-soft)}.pwr .k{background:var(--teal-soft)}.pwr .g{background:var(--sky-soft)}
 .notruf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .notruf div{background:var(--rose-soft);color:var(--rose);border-radius:18px;padding:14px;font-weight:600}
 .notruf b{font:800 32px/1 var(--head);display:block;margin-bottom:4px}
 .steps{counter-reset:st;list-style:none;padding:0;margin:0}
 .steps li{position:relative;padding:3px 0 18px 46px}
-.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--rose);color:#fff;font:800 15px/32px var(--head);text-align:center}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--rose-2);color:#fff;font:800 15px/32px var(--head);text-align:center}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--rose-2);opacity:.5}
 .steps li b{font-weight:600}
 .tl{position:relative;margin:0;padding:0 0 0 20px;list-style:none;border-left:2px solid var(--rose-2)}
 .tl li{position:relative;padding:0 0 14px 12px}
-.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
-.tl li.zh::before{border-color:var(--teal);background:var(--teal)}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rose-2)}
+.tl li.zh::before{border-color:var(--teal-2);background:var(--teal-2)}
 .tl b{font:800 18px/1.3 var(--head);display:block}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vs .card{margin:0;padding:16px 14px}
@@ -227,7 +232,7 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 .cal div{background:var(--card);border-radius:18px;padding:14px;font-size:14px;box-shadow:0 1px 0 var(--line)}
 .cal b{display:block;font:700 15px/1.2 var(--head);color:var(--rose);margin-bottom:4px}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
-.pillar{background:var(--teal-soft);border-radius:18px 18px 6px 6px;padding:12px 8px;text-align:center;font-size:13px}
+.pillar{background:var(--sky-soft);border-radius:18px 18px 6px 6px;padding:12px 8px;text-align:center;font-size:13px}
 .pillar .n{font:800 36px/1 var(--head);color:var(--teal)}
 .pillar b{display:block;font:700 15px/1.2 var(--head);margin:6px 0 2px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -237,12 +242,31 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 .match button.done{box-shadow:none;background:var(--teal-soft);color:var(--teal);opacity:.75}
 .match button.no{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* quiz answer bar */
+.nextbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:9;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(42,44,43,.06)}
+.nextbar>div{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.nextbar .msg{flex:1;font-weight:700;line-height:1.25;min-width:0}
+.nextbar .msg .en{font-weight:400}
+.nextbar.ok .msg{color:var(--ok)}.nextbar.bad .msg{color:var(--bad)}
+.nextbar .btn{flex:none;min-width:120px}
+body.has-next{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.trow{cursor:pointer;border:0;background:none;text-align:left;width:100%;border-radius:12px}
+.trow .go-ar{color:var(--mute);font-size:18px}
+.intro{text-align:center;padding:26px 18px}
+.intro h2{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.facts div{background:var(--sky-soft);border-radius:16px;padding:12px 8px}
+.facts b{display:block;font:800 26px/1 var(--head);color:var(--sky)}
+.facts span{font-size:13px;color:var(--mute)}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.empty b{display:block;font:700 20px/1.2 var(--head);color:var(--ink);margin-bottom:6px}
+.fc-reveal{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ad5a69"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e57b92"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
   <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
   <button class="hbtn" id="enBtn" aria-pressed="true" aria-label="Englische Hilfe ein/aus">EN</button>
 </header>
@@ -346,9 +370,9 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
   <article class="pg" id="p-schweiz" hidden>
     <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
     <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
-    <div class="lbar"><span style="width:60%;background:#5f9e97">Alpen 60%</span><span style="width:30%;background:#c58a93">Mittelland 30%</span><span style="width:10%;background:#b89160">Jura</span></div>
+    <div class="lbar"><span style="width:60%;background:#6aaea8">Alpen 60%</span><span style="width:30%;background:#e57b92">Mittelland 30%</span><span style="width:10%;background:#a8c0c1;color:#2a2c2b">Jura</span></div>
     <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
-    <div class="lbar"><span style="width:62%;background:#ad5a69">Deutsch</span><span style="width:23%;background:#1d6461">Franz.</span><span style="width:8%;background:#b89160">It.</span><span style="width:7%;background:#a8a2a8"></span></div>
+    <div class="lbar"><span style="width:62%;background:#e57b92">Deutsch</span><span style="width:23%;background:#6aaea8">Franz.</span><span style="width:8%;background:#efb0ab;color:#2a2c2b">It.</span><span style="width:7%;background:#a8c0c1"></span></div>
     <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
     <h3>Nachbarn<span class="en">Neighbours</span></h3>
     <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
@@ -448,7 +472,8 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
   <div class="fc-top"><span id="fcCount"></span><button class="btn alt sm" id="fcShuffle">Mischen</button></div>
   <div class="bar" style="margin-bottom:14px"><i id="fcBar"></i></div>
   <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"></div><div class="fc-b"></div></div></div>
-  <div class="row"><button class="btn alt" id="fcAgain">Nochmal<span class="en">again</span></button><button class="btn" id="fcKnow">Gewusst<span class="en">knew it</span></button></div>
+  <button class="btn fc-reveal" id="fcShow">Antwort zeigen<span class="en">Show answer</span></button>
+  <div class="row" id="fcRate" hidden><button class="btn alt" id="fcAgain">Nochmal<span class="en">again</span></button><button class="btn" id="fcKnow">Gewusst<span class="en">knew it</span></button></div>
   <details class="opts-d" style="margin-top:16px"><summary>Thema wählen</summary>
     <select id="fcTopic" aria-label="Thema"></select>
     <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden<span class="en">hide known</span></label>
@@ -480,7 +505,22 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
     <div class="qq" id="qQ"></div>
     <div class="opts" id="qOpts"></div>
     <div id="qFb"></div>
-    <button class="btn" id="qNext" style="width:100%;margin-top:14px" hidden>Weiter</button>
+    <div class="nextbar" id="qBarNext" hidden><div><div class="msg" id="qMsg"></div><button class="btn" id="qNext">Weiter</button></div></div>
+  </div>
+  <div id="qIntro" hidden>
+    <div class="card intro">
+      <div style="font-size:40px">📋</div>
+      <h2>Probeprüfung<span class="en">Mock exam</span></h2>
+      <div class="facts">
+        <div><b>50</b><span>Fragen</span></div>
+        <div><b>~20</b><span>Minuten</span></div>
+        <div><b>30</b><span>zum Bestehen*</span></div>
+        <div><b>0</b><span>Hilfe bis zum Schluss</span></div>
+      </div>
+      <button class="btn" id="qIntroGo" style="width:100%">Prüfung starten<span class="en">Start exam</span></button>
+      <button class="back" id="qIntroBack" style="margin-top:8px">Zurück</button>
+      <p class="muted" style="margin:10px 0 0">* laut Drittquellen, bei der Gemeinde bestätigen<span class="en">per third-party sources</span></p>
+    </div>
   </div>
   <div id="qRes" hidden></div>
 </section>
