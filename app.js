@@ -1,0 +1,285 @@
+'use strict';
+/* Grundkenntnistest Kanton Zürich – Lern-App
+   Question IDs are array positions in Q (questions.js). Only ever APPEND new questions. */
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- topics ---------- */
+const TOPICS = {
+  D: { ic: '🏛️', de: 'Demokratie & Föderalismus', en: 'Democracy & federalism', gossip: 'Wer hat hier eigentlich das Sagen?' },
+  S: { ic: '🤝', de: 'Sozialstaat & Zivilgesellschaft', en: 'Welfare state & civil society', gossip: 'Rechte, Pflichten und wer die Rechnung zahlt' },
+  H: { ic: '⚔️', de: 'Geschichte', en: 'History', gossip: 'Legenden, Kriege und Skandale' },
+  G: { ic: '🏔️', de: 'Geografie', en: 'Geography', gossip: 'Seen, Berge und wer neben wem wohnt' },
+  K: { ic: '🎭', de: 'Kultur & Alltagskultur', en: 'Culture & everyday life', gossip: 'Käse, Böögg und Promi-Klatsch' }
+};
+const LEVELS = { b: ['Bund', 'federal'], k: ['Kanton', 'canton'], g: ['Gemeinde', 'municipality'] };
+const ALL = Q.map((_, i) => i);
+const byTopic = t => !t ? ALL : ALL.filter(i => t.length === 1 ? Q[i][0][0] === t : Q[i][0] === t);
+
+function topicOptions(sel) {
+  let h = '<option value="">Alle Themen (350)</option>';
+  for (const [k, t] of Object.entries(TOPICS)) {
+    h += `<option value="${k}">${t.ic} ${t.de} (${byTopic(k).length})</option>`;
+    for (const l of 'bkg') { const n = byTopic(k + l).length; if (n) h += `<option value="${k + l}">&nbsp;&nbsp;&nbsp;↳ ${LEVELS[l][0]} (${n})</option>`; }
+  }
+  sel.innerHTML = h;
+}
+
+/* ---------- picture answers ---------- */
+const SH = 'M4 2h52v34c0 14-12 22-26 26C16 58 4 50 4 36z';
+const IMG = {
+  'flag-dk': '<svg viewBox="0 0 74 56"><rect width="74" height="56" fill="#c8102e"/><rect x="22" width="9" height="56" fill="#fff"/><rect y="23" width="74" height="9" fill="#fff"/></svg>',
+  'flag-rk': '<svg viewBox="0 0 56 56"><rect width="56" height="56" fill="#fff" stroke="#ddd"/><path d="M20 8h16v12h12v16H36v12H20V36H8V20h12z" fill="#d00"/></svg>',
+  'flag-ch': '<svg viewBox="0 0 56 56"><rect width="56" height="56" fill="#ff0000"/><path d="M23 11h10v12h12v10H33v12H23V33H11V23h12z" fill="#fff"/></svg>',
+  'flag-wappen': `<svg viewBox="0 0 60 64"><path d="${SH}" fill="#e8413c"/><path d="M42 8h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="#fff"/></svg>`,
+  'w-a': `<svg viewBox="0 0 60 64"><clipPath id="ca"><path d="${SH}"/></clipPath><g clip-path="url(#ca)"><rect width="60" height="64" fill="#fff"/><rect width="30" height="64" fill="#2a86cf"/></g><path d="${SH}" fill="none" stroke="#bbb"/></svg>`,
+  'w-b': `<svg viewBox="0 0 60 64"><clipPath id="cb"><path d="${SH}"/></clipPath><g clip-path="url(#cb)"><rect width="60" height="64" fill="#fff"/><rect y="20" width="60" height="16" fill="#2a86cf"/></g><path d="${SH}" fill="none" stroke="#bbb"/></svg>`,
+  'w-zh': `<svg viewBox="0 0 60 64"><clipPath id="cz"><path d="${SH}"/></clipPath><g clip-path="url(#cz)"><rect width="60" height="64" fill="#fff"/><path d="M0 0h4L60 60v4H0z" fill="#2a86cf"/></g><path d="${SH}" fill="none" stroke="#bbb"/></svg>`,
+  'w-d': `<svg viewBox="0 0 60 64"><clipPath id="cd"><path d="${SH}"/></clipPath><g clip-path="url(#cd)"><rect width="30" height="64" fill="#e8413c"/><rect x="30" width="30" height="64" fill="#2a86cf"/></g></svg>`
+};
+const CH = 'M8 52 L20 40 L30 38 L40 28 L58 20 L78 14 L100 12 L118 18 L132 22 L136 34 L124 44 L118 60 L106 64 L96 58 L84 66 L70 78 L56 74 L46 80 L34 78 L22 68 Z';
+const mapSvg = (d, hl) => `<svg viewBox="0 0 140 90"><path d="${CH}" fill="var(--card)" stroke="var(--mute)" stroke-width="1.5"/><path d="${d}" fill="${hl}" stroke="var(--ink)" stroke-width="1"/></svg>`;
+Object.assign(IMG, {
+  'map-w': mapSvg('M22 46 L34 40 L40 46 L36 58 L26 60 Z', '#999'),
+  'map-zh': mapSvg('M82 14 L96 14 L100 24 L94 34 L84 32 L80 22 Z', '#999'),
+  'map-c': mapSvg('M78 40 L86 38 L88 46 L80 48 Z', '#999'),
+  'map-sw': mapSvg('M34 70 L46 62 L64 60 L76 66 L70 78 L56 74 L46 80 Z', '#999')
+});
+const isImg = o => o.startsWith('img:');
+const optHtml = o => isImg(o) ? IMG[o.slice(4)] : esc(o);
+const answerText = q => { const o = q[2][q[3]]; return isImg(o) ? ({ 'img:flag-ch': 'Rotes Quadrat mit weissem Kreuz', 'img:w-zh': 'Weiss-blau, schräg geteilt', 'img:map-zh': 'Im Nordosten, an der Grenze zu Deutschland' }[o] || '') : o; };
+
+/* ---------- tea facts (spilled per topic) ---------- */
+const TEA = {
+  D: ['Der Bundesrat hat kein Oberhaupt – der Bundespräsident wechselt jedes Jahr. Chef für 12 Monate. 💅', 'Für eine Volksinitiative braucht es 100 000 Unterschriften in 18 Monaten, für ein Referendum 50 000 in 100 Tagen.', 'Zürich schickt 2 Leute in den Ständerat – genau wie der kleine Kanton Uri. Fair? Föderalismus!', 'Nationalrat: 200 Sitze. Zürich hat am meisten, weil am meisten Leute da wohnen.'],
+  S: ['AHV = 1. Säule, Pensionskasse = 2., private Vorsorge = 3. Die Schweiz liebt ihre Säulen. 🏛️', 'Rentenalter: 65 – für Frauen und Männer.', 'Die Krankenkasse ist obligatorisch, aber du wählst sie selbst aus.', 'Schulpflicht: 11 Jahre (inkl. 2 Jahre Kindergarten).'],
+  H: ['1291: Uri, Schwyz und Unterwalden schwören auf dem Rütli. Ob\'s genau so war? Spill the tea… 🍵', '1848: Die moderne Schweiz wird Bundesstaat mit Bundesverfassung.', '1971 durften Frauen erstmals national abstimmen. Appenzell Innerrhoden erst 1990 – und nur, weil das Bundesgericht es befahl. 👀', 'Zwingli hat Zürich ab 1519 reformiert – Fasten-Wurstessen inklusive. 🌭'],
+  G: ['Die Schweiz: ca. 60 % Alpen, 30 % Mittelland, 10 % Jura.', 'Vier Landessprachen: Deutsch, Französisch, Italienisch, Rätoromanisch.', 'Die Limmat fliesst aus dem Zürichsee, trifft die Sihl und mündet in die Aare.', 'Nachbarn: Frankreich, Italien, Deutschland, Österreich, Liechtenstein.'],
+  K: ['Am Sechseläuten verbrennt der Böögg – je schneller sein Kopf explodiert, desto schöner der Sommer. 🔥', 'Gottfried Keller war Schriftsteller UND Zürcher Staatsschreiber. Multitasking!', 'Dada wurde 1916 im Cabaret Voltaire in Zürich erfunden.', 'Die Zünfte sind die Stars am Sechseläuten.']
+};
+const OK = ['Richtig! Sie kennen den Tee. 💅', 'Treffer! Wie Tell mit dem Apfel. 🍎', 'Exakt. Der Bundesrat nickt anerkennend.', 'Bravo – präzise wie ein Schweizer Uhrwerk. ⌚'];
+const BAD = ['Autsch! Der Bundesrat wäre enttäuscht. 👀', 'Fast! Aber der Böögg hat den Kopf verloren.', 'Nope. Das wäre ein Skandal im Tagblatt.', 'Leider falsch – nächstes Mal! 🍵'];
+const pick = a => a[Math.random() * a.length | 0];
+
+/* ---------- state ---------- */
+let known = new Set(store.get('gkt-known', []));
+const saveKnown = () => store.set('gkt-known', [...known]);
+let missed = new Set(store.get('gkt-missed', []));
+const saveMissed = () => store.set('gkt-missed', [...missed]);
+
+/* ---------- EN toggle ---------- */
+function setEn(on) { document.body.classList.toggle('no-en', !on); $('#enBtn').setAttribute('aria-pressed', on); $('#enBtn').style.opacity = on ? 1 : .6; store.set('gkt-en', on); }
+$('#enBtn').onclick = () => setEn(document.body.classList.contains('no-en'));
+setEn(store.get('gkt-en', true));
+
+/* ---------- tabs ---------- */
+function show(v) {
+  document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  store.set('gkt-view', v); window.scrollTo(0, 0);
+  if (v === 'explore') renderExplore();
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
+
+/* ---------- explore ---------- */
+function renderExplore() {
+  const p = Math.round(known.size / Q.length * 100);
+  $('#progressCard').innerHTML = `<b>Dein Fortschritt</b><span class="en">Your progress</span>
+    <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0"><span class="big" style="font-size:40px">${known.size}</span><span class="muted">/ ${Q.length} gewusst · ${p}%</span></div>
+    <div class="bar"><i style="width:${p}%"></i></div>
+    ${missed.size ? `<p class="muted" style="margin:8px 0 0">${missed.size} Fragen zum Wiederholen im Quiz.<span class="en">${missed.size} missed questions saved for review.</span></p>` : ''}`;
+  $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
+    const ids = byTopic(k), kn = ids.filter(i => known.has(i)).length;
+    const lv = [...'bkg'].map(l => { const n = byTopic(k + l).length; return n ? `<span class="pill lv-${l}">${LEVELS[l][0]} ${n}</span>` : ''; }).join(' ');
+    return `<div class="topic"><div class="ic">${t.ic}</div><div class="tx"><b>${t.de}</b><span class="en">${t.en}</span>
+      <div class="muted">«${t.gossip}»</div><div style="margin:4px 0">${lv}</div><div class="bar"><i style="width:${kn / ids.length * 100}%"></i></div></div>
+      <div class="ct">${ids.length}</div></div>`;
+  }).join('');
+}
+
+/* ---------- acronyms ---------- */
+const ACR = [
+  ['FIDÖL', 'Nachbarländer', ['Frankreich', 'Italien', 'Deutschland', 'Österreich', 'Liechtenstein']],
+  ['DFIR', 'Landessprachen', ['Deutsch', 'Französisch', 'Italienisch', 'Rätoromanisch']],
+  ['USU', 'Rütli-Kantone 1291', ['Uri', 'Schwyz', 'Unterwalden']],
+  ['AMJ', 'Landschaften', ['Alpen 60%', 'Mittelland 30%', 'Jura 10%']],
+  ['LEJ', 'Gewaltenteilung', ['Legislative', 'Exekutive', 'Judikative']],
+  ['BKG', 'Staatsebenen', ['Bund', 'Kanton', 'Gemeinde']],
+  ['WSIRP', 'Politische Rechte', ['Wahlrecht', 'Stimmrecht', 'Initiative', 'Referendum', 'Petition']],
+  ['ABP', '3 Säulen Vorsorge', ['AHV', 'Beruf (BVG)', 'Privat']],
+  ['PFAT', 'Notruf 117–145', ['Polizei 117', 'Feuerwehr 118', 'Ambulanz 144', 'Tox 145']],
+  ['ZGP', 'Seen im Kanton ZH', ['Zürichsee', 'Greifensee', 'Pfäffikersee']],
+  ['SLA', 'Flüsse', ['Sihl', 'Limmat', 'Aare']],
+  ['ZWU', 'Grösste Städte ZH', ['Zürich', 'Winterthur', 'Uster']],
+  ['GEA', 'Käse', ['Gruyère', 'Emmentaler', 'Appenzeller']]
+];
+function renderAcr() {
+  const test = $('#acrTest').checked;
+  $('#acrList').innerHTML = ACR.map(([a, t, w], i) => `<div class="card"><b>${a}</b> · <span class="muted">${t}</span>
+    <div class="acr ${test ? 'test' : ''}">${[...a].map((c, j) => `<div style="text-align:center"><button class="lt" data-i="${i}-${j}">${c}</button><div class="acr-w" id="aw${i}-${j}">${esc(w[j])}</div></div>`).join('')}</div></div>`).join('');
+}
+$('#acrList').onclick = e => { const b = e.target.closest('.lt'); if (b) $('#aw' + b.dataset.i).classList.toggle('show'); };
+$('#acrTest').onchange = renderAcr;
+renderAcr();
+
+/* ---------- flashcards ---------- */
+let fcDeck = [], fcPos = 0;
+topicOptions($('#fcTopic'));
+function fcBuild(shuf) {
+  const ids = byTopic($('#fcTopic').value);
+  fcDeck = ids.filter(i => !$('#fcHide').checked || !known.has(i));
+  if (shuf) fcDeck = shuffle(fcDeck);
+  fcPos = 0; fcRender();
+}
+function fcRender() {
+  const ids = byTopic($('#fcTopic').value), kn = ids.filter(i => known.has(i)).length;
+  $('#fcBar').style.width = (kn / ids.length * 100) + '%';
+  $('#fcCount').textContent = `${kn}/${ids.length} gewusst · ${Math.max(fcDeck.length - fcPos, 0)} übrig`;
+  const fc = $('#fc'); fc.classList.remove('flip');
+  const f = fc.querySelector('.fc-f'), b = fc.querySelector('.fc-b');
+  if (fcPos >= fcDeck.length) {
+    f.innerHTML = `<div class="fc-q">🎉 Fertig!</div><div>Alle Karten in diesem Stapel durch.<span class="en">You've gone through this deck.</span></div><button class="btn" onclick="fcBuild(true)">Nochmal mischen</button>`;
+    b.innerHTML = ''; return;
+  }
+  const q = Q[fcDeck[fcPos]], t = TOPICS[q[0][0]];
+  const img = isImg(q[2][0]);
+  f.innerHTML = `<div><span class="pill lv-${q[0][1]}">${t.ic} ${t.de} · ${LEVELS[q[0][1]][0]}</span></div><div class="fc-q">${esc(q[1])}</div><div class="hint">Antippen zum Umdrehen<span class="en">Tap to flip</span></div>`;
+  b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}</div>`;
+}
+window.fcBuild = fcBuild;
+$('#fc').onclick = e => { if (!e.target.closest('button')) $('#fc').classList.toggle('flip'); };
+$('#fcKnow').onclick = () => { if (fcPos < fcDeck.length) { known.add(fcDeck[fcPos]); missed.delete(fcDeck[fcPos]); saveKnown(); saveMissed(); fcPos++; fcRender(); } };
+$('#fcAgain').onclick = () => { if (fcPos < fcDeck.length) { const id = fcDeck.splice(fcPos, 1)[0]; known.delete(id); saveKnown(); fcDeck.splice(Math.min(fcPos + 5, fcDeck.length), 0, id); fcRender(); } };
+$('#fcShuffle').onclick = () => fcBuild(true);
+$('#fcTopic').onchange = $('#fcHide').onchange = () => fcBuild(true);
+fcBuild(true);
+
+/* ---------- quiz ---------- */
+const RANKS = [[0, 'Tourist/in 🧳'], [50, 'Neuzuzüger/in 📦'], [70, 'Gemeinderat/-rätin 🏘️'], [85, 'Regierungsrat/-rätin 🏛️'], [100, 'Bundesrat/-rätin 🇨🇭']];
+const rankOf = p => RANKS.filter(r => p >= r[0]).pop();
+function renderLadder(p) { $('#ladder').innerHTML = RANKS.slice().reverse().map(r => `<li class="${p != null && rankOf(p) === r ? 'me' : ''}"><span>${r[1]}</span><span>${r[0]}%</span></li>`).join(''); }
+renderLadder(store.get('gkt-best', null));
+topicOptions($('#qTopic'));
+
+const MODE_INFO = {
+  exam: '50 Fragen, gewichtet nach Themen wie im offiziellen Pool. Bestanden ab 30 richtigen (Angabe aus Drittquellen – bitte bei der Gemeinde bestätigen). Feedback erst am Schluss.',
+  normal: 'Sofortiges Feedback mit 🍵 Tea-Fact nach jeder Antwort.',
+  blitz: 'So viele richtige Antworten wie möglich in 60 Sekunden. 20 richtige = Bundesrat!'
+};
+function syncMode() { const m = $('#qMode').value; $('#qNormalOpts').hidden = m !== 'normal'; $('#qModeInfo').textContent = MODE_INFO[m]; }
+$('#qMode').onchange = syncMode; syncMode();
+
+let QZ = null;
+function examDeck() {
+  // stratified by topic+level so the mix mirrors the 350-question pool
+  const groups = {}; ALL.forEach(i => (groups[Q[i][0]] ||= []).push(i));
+  const keys = Object.keys(groups); let deck = [];
+  const quota = keys.map(k => ({ k, exact: groups[k].length / Q.length * 50 }));
+  quota.forEach(o => o.n = Math.floor(o.exact));
+  let rest = 50 - quota.reduce((s, o) => s + o.n, 0);
+  quota.sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).forEach(o => { if (rest > 0) { o.n++; rest--; } });
+  quota.forEach(o => deck.push(...shuffle(groups[o.k]).slice(0, o.n)));
+  return shuffle(deck);
+}
+function startQuiz(mode, ids) {
+  let deck;
+  if (ids) deck = shuffle(ids);
+  else if (mode === 'exam') deck = examDeck();
+  else if (mode === 'blitz') deck = shuffle(ALL);
+  else { deck = shuffle(byTopic($('#qTopic').value)); const n = +$('#qN').value; if (n) deck = deck.slice(0, n); }
+  QZ = { mode, deck, pos: 0, right: 0, streak: 0, best: 0, wrong: [], answered: 0, end: mode === 'blitz' ? Date.now() + 60000 : 0 };
+  $('#qSetup').hidden = true; $('#qRes').hidden = true; $('#qRun').hidden = false;
+  if (QZ.end) QZ.tick = setInterval(() => { const s = Math.max(0, Math.ceil((QZ.end - Date.now()) / 1000)); $('#qTimer').textContent = '⏱ ' + s; if (!s) finish(); }, 250);
+  else $('#qTimer').textContent = '';
+  renderQ();
+}
+function renderQ() {
+  if (QZ.pos >= QZ.deck.length) { if (QZ.mode === 'blitz') { QZ.deck.push(...shuffle(ALL)); } else return finish(); }
+  const id = QZ.deck[QZ.pos], q = Q[id];
+  QZ.order = shuffle([0, 1, 2, 3]);
+  const total = QZ.mode === 'blitz' ? '' : ' / ' + QZ.deck.length;
+  $('#qPos').textContent = (QZ.mode === 'blitz' ? `✓ ${QZ.right}` : `Frage ${QZ.pos + 1}${total}`);
+  $('#qBar').style.width = QZ.mode === 'blitz' ? '0' : (QZ.pos / QZ.deck.length * 100) + '%';
+  $('#qStreak').textContent = QZ.streak >= 5 ? `🔥 ${QZ.streak} Hopp Schwiiz!` : QZ.streak >= 2 ? `🔥 ${QZ.streak}` : '';
+  $('#qQ').textContent = q[1];
+  const img = isImg(q[2][0]);
+  $('#qOpts').className = 'opts' + (img ? ' img' : '');
+  $('#qOpts').innerHTML = QZ.order.map((o, j) => `<button class="opt" data-o="${o}"><span class="k">${'ABCD'[j]}</span><span>${optHtml(q[2][o])}</span></button>`).join('');
+  $('#qFb').innerHTML = ''; $('#qNext').hidden = true;
+}
+$('#qOpts').onclick = e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const id = QZ.deck[QZ.pos], q = Q[id], ok = +b.dataset.o === q[3];
+  QZ.answered++;
+  if (ok) { QZ.right++; QZ.streak++; QZ.best = Math.max(QZ.best, QZ.streak); missed.delete(id); }
+  else { QZ.streak = 0; QZ.wrong.push(id); missed.add(id); }
+  saveMissed();
+  if (QZ.mode === 'exam') { QZ.pos++; return renderQ(); }
+  document.querySelectorAll('#qOpts .opt').forEach(x => { x.disabled = true; if (+x.dataset.o === q[3]) x.classList.add('ok'); });
+  if (!ok) b.classList.add('bad');
+  if (QZ.mode === 'blitz') { setTimeout(() => { if (QZ && QZ.end) { QZ.pos++; renderQ(); } }, ok ? 350 : 1200); return; }
+  $('#qFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? pick(OK) : pick(BAD) + `<br><span style="font-weight:400">Richtig wäre: ${esc(answerText(q)) || 'siehe grün markiert'}</span>`}</div><div class="tea">🍵 ${pick(TEA[q[0][0]])}</div>`;
+  $('#qNext').hidden = false; $('#qNext').focus({ preventScroll: true });
+};
+$('#qNext').onclick = () => { QZ.pos++; renderQ(); window.scrollTo(0, 0); };
+$('#qQuit').onclick = () => finish(true);
+$('#qStart').onclick = () => startQuiz($('#qMode').value);
+
+function finish(quit) {
+  if (!QZ) return;
+  clearInterval(QZ.tick); const z = QZ; QZ = null;
+  $('#qRun').hidden = true;
+  if (quit && !z.answered) { $('#qSetup').hidden = false; return; }
+  let p, head, sub = '';
+  if (z.mode === 'blitz') {
+    p = Math.min(100, Math.round(z.right / 20 * 100));
+    head = `<div class="big">${z.right}</div><div>richtige in 60 Sekunden<span class="en">correct in 60 seconds</span></div>`;
+  } else {
+    const n = z.mode === 'exam' && !quit ? z.deck.length : z.answered;
+    p = Math.round(z.right / n * 100);
+    head = `<div class="big">${p}%</div><div>${z.right} von ${n} richtig · längste Serie 🔥 ${z.best}</div>`;
+    if (z.mode === 'exam' && !quit) {
+      const pass = z.right >= 30;
+      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben!'}<span class="en" style="color:inherit">${pass ? 'Passed' : 'Not passed yet'} – pass mark per third-party sources.</span></div>`;
+    }
+  }
+  const r = rankOf(p); const best = store.get('gkt-best', 0); if (p > best) store.set('gkt-best', p);
+  renderLadder(Math.max(p, best));
+  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b><span class="en">Missed questions</span>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}</div><div class="a">→ ${esc(answerText(Q[i]))}</div></div>`).join('')}</div>` : '';
+  $('#qRes').innerHTML = `<div class="card" style="text-align:center">${head}${sub}<p style="margin:14px 0 4px">Dein Rang:<span class="en">Your rank:</span></p><div class="rank">${r[1]}</div></div>
+    <div class="row" style="margin-bottom:14px">${z.wrong.length ? `<button class="btn" id="qRetry">↺ Fehler wiederholen (${z.wrong.length})</button>` : ''}<button class="btn alt" id="qBack">Neues Quiz</button></div>${wrongList}`;
+  $('#qRes').hidden = false; window.scrollTo(0, 0);
+  if (z.wrong.length) $('#qRetry').onclick = () => startQuiz('normal', z.wrong);
+  $('#qBack').onclick = () => { $('#qRes').hidden = true; $('#qSetup').hidden = false; addMissedOption(); };
+}
+function addMissedOption() {
+  const sel = $('#qMode'); const ex = sel.querySelector('[value=missed]');
+  if (missed.size && !ex) sel.insertAdjacentHTML('beforeend', `<option value="missed">↺ Meine Fehler wiederholen</option>`);
+  if (ex) ex.textContent = `↺ Meine Fehler wiederholen (${missed.size})`;
+  if (!missed.size && ex) ex.remove();
+}
+MODE_INFO.missed = 'Alle Fragen, die du bisher falsch beantwortet hast.';
+const origStart = $('#qStart').onclick;
+$('#qStart').onclick = () => $('#qMode').value === 'missed' ? (missed.size ? startQuiz('normal', [...missed]) : null) : origStart();
+addMissedOption();
+
+/* ---------- study list ---------- */
+topicOptions($('#slTopic'));
+function renderList() {
+  const term = $('#slQ').value.trim().toLowerCase();
+  const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i])).toLowerCase().includes(term));
+  const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return s.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
+  $('#slCount').textContent = `${ids.length} Fragen`;
+  $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="pill lv-${q[0][1]}">${TOPICS[q[0][0]].ic} ${LEVELS[q[0][1]][0]}</span>${known.has(i) ? ' ✓' : ''}<div class="q">${hl(q[1])}</div><div class="a">→ ${hl(answerText(q))}</div></div>`; }).join('');
+}
+$('#slQ').oninput = renderList; $('#slTopic').onchange = renderList; renderList();
+
+/* ---------- boot ---------- */
+show(store.get('gkt-view', 'explore'));
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grundkenntnistest Zürich</title>
+<meta name="description" content="Lern-App für den Grundkenntnistest im Einbürgerungsverfahren des Kantons Zürich – mit allen 350 offiziellen Fragen.">
+<meta name="theme-color" content="#d52b1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GKT Zürich">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d52b1e;--red-soft:#fbe9e7;
+  --blue:#1d64c8;--blue-soft:#e6effb;
+  --teal:#0b8577;--teal-soft:#e2f3f1;
+  --amber:#b7790b;--amber-soft:#fbf1de;
+  --green:#1f7a4d;--green-soft:#e3f2ea;
+  --en:#3c5a8a;
+  --bg:#f6f4f1;--card:#ffffff;--ink:#141414;--mute:#5d5d5d;--line:#e3e0db;
+  --head:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --red:#ff5a4c;--red-soft:#3a1a17;--blue:#6ea4f5;--blue-soft:#17253b;--teal:#4fc9b8;--teal-soft:#13302c;
+  --amber:#f0b84a;--amber-soft:#35290f;--green:#5cc58f;--green-soft:#15301f;--en:#9db7e4;
+  --bg:#111111;--card:#1c1c1c;--ink:#f2f2f2;--mute:#a3a3a3;--line:#2e2e2e;}}
+:root[data-theme="dark"]{
+  --red:#ff5a4c;--red-soft:#3a1a17;--blue:#6ea4f5;--blue-soft:#17253b;--teal:#4fc9b8;--teal-soft:#13302c;
+  --amber:#f0b84a;--amber-soft:#35290f;--green:#5cc58f;--green-soft:#15301f;--en:#9db7e4;
+  --bg:#111111;--card:#1c1c1c;--ink:#f2f2f2;--mute:#a3a3a3;--line:#2e2e2e;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+.en{display:block;color:var(--en);font-size:.88em;font-weight:400}
+body.no-en .en{display:none}
+header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;
+  display:flex;align-items:center;gap:12px}
+.cross{width:34px;height:34px;flex:none}
+header h1{font-size:17px;font-weight:800;letter-spacing:-.01em}
+header small{display:block;font-size:12px;opacity:.85;font-family:var(--body)}
+.hbtn{margin-left:auto;background:rgba(255,255,255,.18);border:0;border-radius:8px;color:#fff;
+  padding:6px 10px;font-weight:700;font-size:13px;min-height:36px}
+main{max-width:760px;margin:0 auto;padding:16px;overflow-wrap:break-word}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 4px 10px;font-size:12px;color:var(--mute);
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav.tabs button b{font-size:20px;line-height:1.1}
+nav.tabs button[aria-selected="true"]{color:var(--red);font-weight:600}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.sec-t{font-size:22px;font-weight:800;margin:22px 0 4px}
+.sec-t .en{font-family:var(--body);font-size:14px}
+.lead{color:var(--mute);margin:0 0 12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .n{font-family:var(--head);font-weight:800;font-size:30px;color:var(--red);line-height:1}
+.tile p{margin:6px 0 0;font-size:14px}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.lv-b{background:var(--red-soft);color:var(--red)}.lv-k{background:var(--blue-soft);color:var(--blue)}.lv-g{background:var(--teal-soft);color:var(--teal)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.btn{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;padding:13px 16px;min-height:48px;font-family:var(--head);font-size:16px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.green{background:var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 140px}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+/* topics */
+.topic{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.topic:first-child{border-top:0}
+.topic .ic{font-size:26px;width:38px;text-align:center}
+.topic .tx{flex:1;min-width:0}
+.topic .tx b{font-family:var(--head)}
+.topic .ct{font-family:var(--head);font-weight:800;font-size:20px}
+/* flashcard */
+.fc{perspective:1200px;min-height:300px;margin-bottom:14px}
+.fc-in{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}
+.fc-b{transform:rotateY(180deg);background:var(--green-soft);border-color:var(--green)}
+.fc-q{font-family:var(--head);font-size:21px;font-weight:700}
+.fc-a{font-family:var(--head);font-size:22px;font-weight:800;color:var(--green)}
+.hint{font-size:13px;color:var(--mute)}
+/* quiz */
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px;gap:8px}
+.streak{color:var(--amber);font-weight:700}
+.qq{font-family:var(--head);font-size:20px;font-weight:700;margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;display:flex;gap:10px;align-items:center}
+.opt .k{font-family:var(--head);font-weight:800;color:var(--mute);width:18px;flex:none}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt:disabled{cursor:default}
+.opts.img{grid-template-columns:1fr 1fr}
+.opts.img .opt{justify-content:center;min-height:110px}
+.opts.img .opt svg{width:100%;max-width:120px;height:auto}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600}
+.fb.ok{background:var(--green-soft);color:var(--green)}.fb.bad{background:var(--red-soft);color:var(--red)}
+.tea{margin-top:10px;background:var(--amber-soft);border-radius:12px;padding:10px 14px;font-size:14px}
+.timer{font-family:var(--head);font-weight:800;font-size:22px;color:var(--red)}
+.big{font-family:var(--head);font-weight:800;font-size:56px;line-height:1;color:var(--red)}
+.rank{font-family:var(--head);font-size:24px;font-weight:800}
+.ladder{list-style:none;padding:0;margin:10px 0 0}
+.ladder li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.ladder li.me{color:var(--ink);font-weight:700}
+/* study list */
+.sl-item{padding:12px 0;border-top:1px solid var(--line)}
+.sl-item .q{font-weight:600}
+.sl-item .a{color:var(--green);font-weight:600}
+mark{background:var(--amber-soft);color:inherit}
+/* acronyms */
+.acr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lt{border:0;width:44px;height:52px;border-radius:8px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:24px}
+.acr-w{font-size:14px;color:var(--mute)}
+.acr.test .acr-w{visibility:hidden}
+.acr.test .acr-w.show{visibility:visible}
+.pwr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;font-size:12px;overflow-wrap:anywhere;hyphens:auto}
+.pwr div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;min-width:0}
+.pwr .h{background:none;border:0;font-weight:700;font-family:var(--head)}
+.pwr .b{border-left:4px solid var(--red)}.pwr .k{border-left:4px solid var(--blue)}.pwr .g{border-left:4px solid var(--teal)}
+.notruf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.notruf div{background:var(--red);color:#fff;border-radius:12px;padding:12px}
+.notruf b{font-family:var(--head);font-size:30px;display:block;line-height:1}
+.install{border-left:4px solid var(--blue)}
+.muted{color:var(--mute);font-size:13px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#fff"/><rect x="6" y="6" width="20" height="20" fill="#d52b1e"/><path d="M13 9h6v4h4v6h-4v4h-6v-4H9v-6h4z" fill="#fff"/></svg>
+  <div><h1>Grundkenntnistest Kanton Zürich</h1><small>350 offizielle Fragen · Stand Mai 2025</small></div>
+  <button class="hbtn" id="enBtn" aria-pressed="true">EN</button>
+</header>
+
+<main>
+<!-- EXPLORE -->
+<section class="view" id="v-explore">
+  <h2 class="sec-t">🍵 Grüezi! Spill the tea.<span class="en">Hello! Let's get you ready for the test.</span></h2>
+  <p class="lead">Alle Fragen in dieser App stammen 1:1 aus der offiziellen Fragenliste des Kantons Zürich.<span class="en">Every question here is taken word for word from the canton's official question list.</span></p>
+
+  <div class="card" id="progressCard"></div>
+
+  <h2 class="sec-t">Der Test<span class="en">The test</span></h2>
+  <div class="grid">
+    <div class="tile"><div class="n">350</div><p>Fragen im offiziellen Pool<span class="en">questions in the official pool</span></p></div>
+    <div class="tile"><div class="n">4</div><p>Antworten, genau 1 richtig<span class="en">options, exactly one is correct</span></p></div>
+    <div class="tile"><div class="n">5</div><p>Themen × Bund / Kanton / Gemeinde<span class="en">topics × federal / canton / municipality</span></p></div>
+    <div class="tile"><div class="n">0.–</div><p>Lernmaterial ist gratis<span class="en">learning material is free</span></p></div>
+  </div>
+  <p class="muted">Anzahl Prüfungsfragen und Bestehensgrenze nennt zh.ch nicht. Drittquellen sprechen von 50 Fragen und 30 richtigen zum Bestehen – bei der Gemeinde nachfragen.<span class="en">zh.ch doesn't state the exam length or pass mark. Third-party sites say 50 questions, 30 correct to pass – confirm with your municipality.</span></p>
+
+  <h2 class="sec-t">Die 5 Themen<span class="en">The 5 topics</span></h2>
+  <div class="card" id="topicList"></div>
+
+  <h2 class="sec-t">Wer macht was?<span class="en">Who does what? (separation of powers)</span></h2>
+  <div class="pwr">
+    <div class="h"></div><div class="h">Legislative<span class="en">makes laws</span></div><div class="h">Exekutive<span class="en">governs</span></div><div class="h">Judikative<span class="en">judges</span></div>
+    <div class="h">Bund</div><div class="b">Bundesversammlung (Nationalrat 200 + Ständerat 46)</div><div class="b">Bundesrat (7)</div><div class="b">Bundesgericht (Lausanne)</div>
+    <div class="h">Kanton</div><div class="k">Kantonsrat (180)</div><div class="k">Regierungsrat (7)</div><div class="k">Obergericht</div>
+    <div class="h">Stadt</div><div class="g">Gemeinderat (125)</div><div class="g">Stadtrat (9)</div><div class="g">Bezirksgericht</div>
+  </div>
+  <p class="muted">⚠️ Plot-Twist: In der Stadt Zürich ist der «Gemeinderat» das Parlament – in vielen anderen Gemeinden heisst so die Regierung!<span class="en">Plot twist: in the City of Zurich the "Gemeinderat" is the parliament – in many other municipalities that name means the executive.</span></p>
+
+  <h2 class="sec-t">Eselsbrücken<span class="en">Memory hooks – tap a letter</span></h2>
+  <label class="chk"><input type="checkbox" id="acrTest"> Testmodus (Wörter verstecken)<span class="en">&nbsp;test mode</span></label>
+  <div id="acrList"></div>
+
+  <h2 class="sec-t">Notruf<span class="en">Emergency numbers</span></h2>
+  <div class="notruf">
+    <div><b>112</b>Europ. Notruf</div><div><b>117</b>Polizei</div><div><b>118</b>Feuerwehr</div><div><b>144</b>Ambulanz</div><div><b>145</b>Tox Info</div><div><b>1414</b>Rega</div>
+  </div>
+
+  <h2 class="sec-t">Als App installieren<span class="en">Install as an app</span></h2>
+  <div class="card install">
+    <p><b>iPhone / iPad:</b> In Safari öffnen → Teilen <span aria-hidden="true">⎋</span> → «Zum Home-Bildschirm».<span class="en">Open in Safari → Share → "Add to Home Screen".</span></p>
+    <p><b>Mac:</b> In Safari öffnen → Ablage → «Zum Dock hinzufügen».<span class="en">Open in Safari → File → "Add to Dock".</span></p>
+    <p class="muted" style="margin:0">Funktioniert danach auch offline.<span class="en">Works offline afterwards.</span></p>
+  </div>
+  <p class="muted">Quelle: <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">zh.ch – Grundkenntnistest</a> · Fragenliste Gemeindeamt Kanton Zürich, Stand 15.05.2025. Inoffizielle Lernhilfe.<span class="en">Unofficial study aid.</span></p>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="view" id="v-cards">
+  <h2 class="sec-t">Karteikarten<span class="en">Flashcards</span></h2>
+  <div class="card">
+    <label class="f" for="fcTopic">Thema<span class="en">Topic</span></label>
+    <select id="fcTopic"></select>
+    <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden<span class="en">&nbsp;hide known</span></label>
+    <div style="margin-top:12px" class="qh"><span id="fcCount"></span><button class="btn alt" id="fcShuffle" style="min-height:36px;padding:6px 12px;font-size:14px">🔀 Mischen</button></div>
+    <div class="bar"><i id="fcBar"></i></div>
+  </div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"></div><div class="fc-b"></div></div></div>
+  <div class="row"><button class="btn alt" id="fcAgain">↺ Nochmal<span class="en" style="color:inherit;opacity:.7">again</span></button><button class="btn green" id="fcKnow">✓ Gewusst<span class="en" style="color:#fff;opacity:.8">knew it</span></button></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div id="qSetup">
+    <h2 class="sec-t">Quiz</h2>
+    <div class="card">
+      <label class="f" for="qMode">Modus<span class="en">Mode</span></label>
+      <select id="qMode">
+        <option value="exam">📋 Probeprüfung – 50 Fragen wie im Test</option>
+        <option value="normal">🎯 Normal – Thema & Anzahl wählen</option>
+        <option value="blitz">⚡ Blitz – 60 Sekunden</option>
+      </select>
+      <div id="qNormalOpts">
+        <label class="f" for="qTopic">Thema<span class="en">Topic</span></label><select id="qTopic"></select>
+        <label class="f" for="qN">Anzahl<span class="en">Number of questions</span></label>
+        <select id="qN"><option>10</option><option selected>20</option><option>50</option><option value="0">Alle</option></select>
+      </div>
+      <p class="muted" id="qModeInfo"></p>
+      <button class="btn" id="qStart" style="width:100%;margin-top:6px">Los geht's →</button>
+    </div>
+    <div class="card"><b>Rangliste</b><span class="en">Rank ladder</span><ul class="ladder" id="ladder"></ul></div>
+  </div>
+  <div id="qRun" hidden>
+    <div class="qh"><span id="qPos"></span><span class="streak" id="qStreak"></span><span class="timer" id="qTimer"></span><button class="btn alt" id="qQuit" style="min-height:34px;padding:4px 10px;font-size:13px">Beenden</button></div>
+    <div class="bar"><i id="qBar" style="background:var(--red)"></i></div>
+    <div class="qq" id="qQ"></div>
+    <div class="opts" id="qOpts"></div>
+    <div id="qFb"></div>
+    <button class="btn" id="qNext" style="width:100%;margin-top:14px" hidden>Weiter →</button>
+  </div>
+  <div id="qRes" hidden></div>
+</section>
+
+<!-- STUDY LIST -->
+<section class="view" id="v-list">
+  <h2 class="sec-t">Lernliste<span class="en">Study list – all questions with answers</span></h2>
+  <input type="search" id="slQ" placeholder="Suchen … (z. B. Ständerat, AHV, 1848)" aria-label="Suchen">
+  <label class="f" for="slTopic">Thema<span class="en">Topic</span></label><select id="slTopic"></select>
+  <p class="muted" id="slCount"></p>
+  <div id="sl"></div>
+</section>
+</main>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="explore"><b>🧭</b>Entdecken</button>
+  <button role="tab" data-v="cards"><b>🃏</b>Karten</button>
+  <button role="tab" data-v="quiz"><b>🎯</b>Quiz</button>
+  <button role="tab" data-v="list"><b>📚</b>Lernliste</button>
+</nav>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
