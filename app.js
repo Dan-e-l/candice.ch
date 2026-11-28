@@ -51,7 +51,15 @@ Object.assign(IMG, {
   'map-c': mapSvg('M78 40 L86 38 L88 46 L80 48 Z', '#999'),
   'map-sw': mapSvg('M34 70 L46 62 L64 60 L76 66 L70 78 L56 74 L46 80 Z', '#999')
 });
+Object.assign(IMG, {
+  amphi: '<svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#cfe4f5"/><rect y="78" width="200" height="32" fill="#9cc47a"/><ellipse cx="100" cy="80" rx="88" ry="24" fill="#c9b79a"/><ellipse cx="100" cy="80" rx="70" ry="17" fill="#b39d7a"/><ellipse cx="100" cy="82" rx="48" ry="11" fill="#e3d5b8"/><path d="M14 80v-26h28v8h14v-6h22v4h16v-2h20v4h18v-4h18v6h12v-8h24v24" fill="none" stroke="#a08a68" stroke-width="3"/><g fill="#8a7454"><rect x="30" y="54" width="6" height="18"/><rect x="60" y="60" width="6" height="14"/><rect x="132" y="60" width="6" height="14"/><rect x="164" y="54" width="6" height="18"/></g></svg>',
+  matterhorn: '<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#bcd9f2"/><path d="M0 120L40 78 62 90 92 40 100 14 108 22 118 48 140 72 160 66 200 96V120Z" fill="#6e6a66"/><path d="M92 40L100 14 108 22 112 38 104 34 98 46Z" fill="#fff"/><path d="M118 48l10 14-12-4zM62 90l14-12 4 8z" fill="#fff"/><path d="M0 120L30 100 70 110 120 98 160 108 200 100V120Z" fill="#7fa86a"/></svg>'
+});
 const isImg = o => o.startsWith('img:');
+const EN = i => (typeof QE !== 'undefined' && QE[i]) || null;
+const enSpan = t => t ? `<span class="en">${esc(t)}</span>` : '';
+const answerEn = i => { const e = EN(i); return e && e[1] ? e[1][Q[i][3]] : ''; };
+const picHtml = q => q[4] ? `<div class="qpic">${IMG[q[4].slice(4)]}</div>` : '';
 const optHtml = o => isImg(o) ? IMG[o.slice(4)] : esc(o);
 const answerText = q => { const o = q[2][q[3]]; return isImg(o) ? ({ 'img:flag-ch': 'Rotes Quadrat mit weissem Kreuz', 'img:w-zh': 'Weiss-blau, schräg geteilt', 'img:map-zh': 'Im Nordosten, an der Grenze zu Deutschland' }[o] || '') : o; };
 
@@ -128,6 +136,33 @@ $('#acrList').onclick = e => { const b = e.target.closest('.lt'); if (b) $('#aw'
 $('#acrTest').onchange = renderAcr;
 renderAcr();
 
+/* ---------- matching game ---------- */
+const PEOPLE = [
+  ['Ulrich Zwingli', 'Reformator in Zürich'], ['Gottfried Keller', 'Zürcher Schriftsteller'], ['Johanna Spyri', 'erfand «Heidi»'],
+  ['Henry Dunant', 'gründete das Rote Kreuz'], ['Alfred Escher', 'ETH, Eisenbahn, Credit Suisse'], ['Elisabeth Kopp', 'erste Bundesrätin'],
+  ['Emilie Lieberherr', 'kämpfte fürs Frauenstimmrecht'], ['Max Frisch', 'Schriftsteller (wie Dürrenmatt)'], ['Napoleon', 'Zentralstaat 1798'],
+  ['Wilhelm Tell', 'Sagenheld der Innerschweiz'], ['Lindt & Suchard', 'Schokoladefabriken'], ['Roger Federer', 'Tennis-Legende'],
+  ['Pipilotti Rist', 'Künstlerin'], ['Helvetia', 'Frau auf der 2-Franken-Münze']
+];
+let MT = null;
+function matchNew() {
+  const set = shuffle(PEOPLE).slice(0, 6);
+  MT = { set, done: 0, sel: null, miss: 0 };
+  const L = set.map((p, i) => `<button data-s="l" data-i="${i}">${esc(p[0])}</button>`), Rr = shuffle(set.map((p, i) => `<button data-s="r" data-i="${i}">${esc(p[1])}</button>`));
+  $('#match').innerHTML = L.map((l, i) => l + Rr[i]).join('');
+  $('#matchMsg').textContent = '';
+}
+$('#match').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+  if (!MT.sel || MT.sel.dataset.s === b.dataset.s) { if (MT.sel) MT.sel.classList.remove('sel'); MT.sel = b; b.classList.add('sel'); return; }
+  const a = MT.sel; a.classList.remove('sel'); MT.sel = null;
+  if (a.dataset.i === b.dataset.i) { a.classList.add('done'); b.classList.add('done'); MT.done++; }
+  else { MT.miss++; [a, b].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); }
+  if (MT.done === MT.set.length) $('#matchMsg').innerHTML = `${MT.miss ? `Geschafft mit ${MT.miss} Fehlgriff${MT.miss > 1 ? 'en' : ''}.` : 'Perfekt! Du kennst den ganzen Klatsch. 💅'} <button class="btn alt" style="min-height:36px;padding:4px 12px;font-size:14px" onclick="matchNew()">Neue Runde</button>`;
+};
+window.matchNew = matchNew;
+matchNew();
+
 /* ---------- flashcards ---------- */
 let fcDeck = [], fcPos = 0;
 topicOptions($('#fcTopic'));
@@ -149,8 +184,9 @@ function fcRender() {
   }
   const q = Q[fcDeck[fcPos]], t = TOPICS[q[0][0]];
   const img = isImg(q[2][0]);
-  f.innerHTML = `<div><span class="pill lv-${q[0][1]}">${t.ic} ${t.de} · ${LEVELS[q[0][1]][0]}</span></div><div class="fc-q">${esc(q[1])}</div><div class="hint">Antippen zum Umdrehen<span class="en">Tap to flip</span></div>`;
-  b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}</div>`;
+  const id = fcDeck[fcPos], e = EN(id);
+  f.innerHTML = `<div><span class="pill lv-${q[0][1]}">${t.ic} ${t.de} · ${LEVELS[q[0][1]][0]}</span></div>${picHtml(q)}<div class="fc-q">${esc(q[1])}${enSpan(e && e[0])}</div><div class="hint">Antippen zum Umdrehen<span class="en">Tap to flip</span></div>`;
+  b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}${enSpan(answerEn(id))}</div>`;
 }
 window.fcBuild = fcBuild;
 $('#fc').onclick = e => { if (!e.target.closest('button')) $('#fc').classList.toggle('flip'); };
@@ -207,10 +243,11 @@ function renderQ() {
   $('#qPos').textContent = (QZ.mode === 'blitz' ? `✓ ${QZ.right}` : `Frage ${QZ.pos + 1}${total}`);
   $('#qBar').style.width = QZ.mode === 'blitz' ? '0' : (QZ.pos / QZ.deck.length * 100) + '%';
   $('#qStreak').textContent = QZ.streak >= 5 ? `🔥 ${QZ.streak} Hopp Schwiiz!` : QZ.streak >= 2 ? `🔥 ${QZ.streak}` : '';
-  $('#qQ').textContent = q[1];
+  const e = EN(id);
+  $('#qQ').innerHTML = picHtml(q) + esc(q[1]) + enSpan(e && e[0]);
   const img = isImg(q[2][0]);
   $('#qOpts').className = 'opts' + (img ? ' img' : '');
-  $('#qOpts').innerHTML = QZ.order.map((o, j) => `<button class="opt" data-o="${o}"><span class="k">${'ABCD'[j]}</span><span>${optHtml(q[2][o])}</span></button>`).join('');
+  $('#qOpts').innerHTML = QZ.order.map((o, j) => `<button class="opt" data-o="${o}"><span class="k">${'ABCD'[j]}</span><span>${optHtml(q[2][o])}${!img && e && e[1] ? enSpan(e[1][o]) : ''}</span></button>`).join('');
   $('#qFb').innerHTML = ''; $('#qNext').hidden = true;
 }
 $('#qOpts').onclick = e => {
@@ -224,7 +261,7 @@ $('#qOpts').onclick = e => {
   document.querySelectorAll('#qOpts .opt').forEach(x => { x.disabled = true; if (+x.dataset.o === q[3]) x.classList.add('ok'); });
   if (!ok) b.classList.add('bad');
   if (QZ.mode === 'blitz') { setTimeout(() => { if (QZ && QZ.end) { QZ.pos++; renderQ(); } }, ok ? 350 : 1200); return; }
-  $('#qFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? pick(OK) : pick(BAD) + `<br><span style="font-weight:400">Richtig wäre: ${esc(answerText(q)) || 'siehe grün markiert'}</span>`}</div><div class="tea">🍵 ${pick(TEA[q[0][0]])}</div>`;
+  $('#qFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? pick(OK) : pick(BAD) + `<br><span style="font-weight:400">Richtig wäre: ${esc(answerText(q)) || 'siehe grün markiert'}${enSpan(answerEn(id))}</span>`}</div><div class="tea">🍵 ${pick(TEA[q[0][0]])}</div>`;
   $('#qNext').hidden = false; $('#qNext').focus({ preventScroll: true });
 };
 $('#qNext').onclick = () => { QZ.pos++; renderQ(); window.scrollTo(0, 0); };
@@ -251,7 +288,7 @@ function finish(quit) {
   }
   const r = rankOf(p); const best = store.get('gkt-best', 0); if (p > best) store.set('gkt-best', p);
   renderLadder(Math.max(p, best));
-  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b><span class="en">Missed questions</span>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}</div><div class="a">→ ${esc(answerText(Q[i]))}</div></div>`).join('')}</div>` : '';
+  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b><span class="en">Missed questions</span>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}${enSpan(EN(i) && EN(i)[0])}</div><div class="a">→ ${esc(answerText(Q[i]))}${enSpan(answerEn(i))}</div></div>`).join('')}</div>` : '';
   $('#qRes').innerHTML = `<div class="card" style="text-align:center">${head}${sub}<p style="margin:14px 0 4px">Dein Rang:<span class="en">Your rank:</span></p><div class="rank">${r[1]}</div></div>
     <div class="row" style="margin-bottom:14px">${z.wrong.length ? `<button class="btn" id="qRetry">↺ Fehler wiederholen (${z.wrong.length})</button>` : ''}<button class="btn alt" id="qBack">Neues Quiz</button></div>${wrongList}`;
   $('#qRes').hidden = false; window.scrollTo(0, 0);
@@ -273,10 +310,10 @@ addMissedOption();
 topicOptions($('#slTopic'));
 function renderList() {
   const term = $('#slQ').value.trim().toLowerCase();
-  const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i])).toLowerCase().includes(term));
+  const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i]) + ' ' + ((EN(i) || [''])[0]) + ' ' + answerEn(i)).toLowerCase().includes(term));
   const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return s.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
   $('#slCount').textContent = `${ids.length} Fragen`;
-  $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="pill lv-${q[0][1]}">${TOPICS[q[0][0]].ic} ${LEVELS[q[0][1]][0]}</span>${known.has(i) ? ' ✓' : ''}<div class="q">${hl(q[1])}</div><div class="a">→ ${hl(answerText(q))}</div></div>`; }).join('');
+  $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="pill lv-${q[0][1]}">${TOPICS[q[0][0]].ic} ${LEVELS[q[0][1]][0]}</span>${known.has(i) ? ' ✓' : ''}<div class="q">${hl(q[1])}${EN(i) ? `<span class="en">${hl(EN(i)[0])}</span>` : ''}</div><div class="a">→ ${hl(answerText(q))}${answerEn(i) ? `<span class="en">${hl(answerEn(i))}</span>` : ''}</div></div>`; }).join('');
 }
 $('#slQ').oninput = renderList; $('#slTopic').onchange = renderList; renderList();
 

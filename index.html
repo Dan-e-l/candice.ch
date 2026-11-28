@@ -109,6 +109,8 @@ label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10
 .opts.img{grid-template-columns:1fr 1fr}
 .opts.img .opt{justify-content:center;min-height:110px}
 .opts.img .opt svg{width:100%;max-width:120px;height:auto}
+.qpic svg{display:block;width:100%;max-width:320px;border-radius:12px;margin:0 0 12px}
+.qq .en,.opt .en{font-family:var(--body);font-weight:400}
 .fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600}
 .fb.ok{background:var(--green-soft);color:var(--green)}.fb.bad{background:var(--red-soft);color:var(--red)}
 .tea{margin-top:10px;background:var(--amber-soft);border-radius:12px;padding:10px 14px;font-size:14px}
@@ -136,6 +138,38 @@ mark{background:var(--amber-soft);color:inherit}
 .notruf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .notruf div{background:var(--red);color:#fff;border-radius:12px;padding:12px}
 .notruf b{font-family:var(--head);font-size:30px;display:block;line-height:1}
+
+.steps{counter-reset:st;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding:0 0 14px 44px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:800 15px/30px var(--head);text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.tl{position:relative;margin:0;padding:0 0 0 18px;list-style:none;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 12px 12px}
+.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.tl li.zh::before{border-color:var(--blue)}
+.tl b{font-family:var(--head);font-size:18px;display:inline-block;min-width:58px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs .card{margin:0;border-top:5px solid var(--amber)}
+.vs dt{font-weight:700;margin-top:8px;font-size:13px;color:var(--mute)}
+.vs dd{margin:0;font-family:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.chip{background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600}
+.chip.r{background:var(--red-soft);color:var(--red)}.chip.t{background:var(--teal-soft);color:var(--teal)}
+.lbar{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;color:#fff;margin:6px 0}
+.lbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cal div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.cal b{display:block;font-family:var(--head);color:var(--red);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:10px 10px 4px 4px;padding:10px 8px;text-align:center;font-size:13px}
+.pillar .n{font:800 34px/1 var(--head);color:var(--red)}
+.pillar b{display:block;font-family:var(--head);font-size:15px;margin:4px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:52px;text-align:left;font-size:14px}
+.match button.sel{border-color:var(--amber);background:var(--amber-soft)}
+.match button.done{border-color:var(--green);background:var(--green-soft);opacity:.6}
+.match button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .install{border-left:4px solid var(--blue)}
 .muted{color:var(--mute);font-size:13px}
 a{color:var(--blue)}
@@ -165,6 +199,36 @@ a{color:var(--blue)}
   </div>
   <p class="muted">Anzahl Prüfungsfragen und Bestehensgrenze nennt zh.ch nicht. Drittquellen sprechen von 50 Fragen und 30 richtigen zum Bestehen – bei der Gemeinde nachfragen.<span class="en">zh.ch doesn't state the exam length or pass mark. Third-party sites say 50 questions, 30 correct to pass – confirm with your municipality.</span></p>
 
+
+  <h2 class="sec-t">Der Weg zum roten Pass<span class="en">The road to the red passport</span></h2>
+  <div class="card"><ol class="steps">
+    <li><b>Voraussetzungen</b><span class="en">Requirements</span><span class="muted">Niederlassungsbewilligung C und 10 Jahre in der Schweiz (Bund); Wohnsitzfristen in Kanton und Gemeinde.</span></li>
+    <li><b>Gesuch bei der Gemeinde</b><span class="en">Apply at your municipality</span></li>
+    <li><b>Deutschtest (KDE)</b><span class="en">German test – oral B1, written A2</span><span class="muted">Mündlich B1, schriftlich A2.</span></li>
+    <li><b>Grundkenntnistest</b><span class="en">Basic knowledge test – this app</span><span class="muted">Fragen aus dem offiziellen Pool von 350.</span></li>
+    <li><b>Gespräch &amp; Prüfung</b><span class="en">Interview &amp; checks (integration, finances, record)</span></li>
+    <li><b>Gemeinde, Kanton und Bund (SEM) entscheiden</b><span class="en">Municipality, canton and federal government decide</span><span class="muted">Danach: Bürgerrecht von Gemeinde, Kanton und Bund. 🇨🇭</span></li>
+  </ol><p class="muted" style="margin:0">Details zu Fristen und Gebühren: bei deiner Gemeinde nachfragen.<span class="en">Ask your municipality for exact residence periods and fees.</span></p></div>
+
+  <h2 class="sec-t">Zahlen, die man kennen muss<span class="en">Numbers to know</span></h2>
+  <div class="grid">
+    <div class="tile"><div class="n">26</div><p>Kantone<span class="en">cantons (20 + 6 half)</span></p></div>
+    <div class="tile"><div class="n">7</div><p>Bundesrat – und 7 im Zürcher Regierungsrat<span class="en">Federal Council members – also 7 in Zurich's government</span></p></div>
+    <div class="tile"><div class="n">246</div><p>Bundesversammlung = 200 Nationalrat + 46 Ständerat<span class="en">federal parliament seats</span></p></div>
+    <div class="tile"><div class="n">2</div><p>Ständeräte pro Kanton (Zürich auch!)<span class="en">Council of States seats per canton</span></p></div>
+    <div class="tile"><div class="n">4</div><p>Jahre Legislatur (Bund &amp; Kanton)<span class="en">years between elections</span></p></div>
+    <div class="tile"><div class="n">18</div><p>Stimm- und Wahlrechtsalter<span class="en">voting age</span></p></div>
+    <div class="tile"><div class="n">100k</div><p>Unterschriften für eine Volksinitiative<span class="en">signatures for a popular initiative</span></p></div>
+    <div class="tile"><div class="n">4×</div><p>Abstimmungssonntage pro Jahr<span class="en">federal voting Sundays a year</span></p></div>
+    <div class="tile"><div class="n">180</div><p>Sitze im Kantonsrat Zürich<span class="en">seats in Zurich's cantonal parliament</span></p></div>
+    <div class="tile"><div class="n">12</div><p>Bezirke im Kanton Zürich<span class="en">districts in the canton</span></p></div>
+    <div class="tile"><div class="n">~160</div><p>Gemeinden im Kanton Zürich<span class="en">municipalities in the canton</span></p></div>
+    <div class="tile"><div class="n">65</div><p>Rentenalter, Frauen &amp; Männer<span class="en">retirement age, women &amp; men</span></p></div>
+    <div class="tile"><div class="n">11</div><p>Jahre obligatorische Schule<span class="en">years of compulsory school</span></p></div>
+    <div class="tile"><div class="n">8.6 Mio</div><p>Einwohner/innen Schweiz (2020), 25 % Ausländer/innen<span class="en">residents, a quarter foreign</span></p></div>
+    <div class="tile"><div class="n">1.5 Mio</div><p>Einwohner/innen Kanton Zürich (2020)<span class="en">canton residents</span></p></div>
+    <div class="tile"><div class="n">~2200</div><p>Gemeinden in der Schweiz<span class="en">municipalities in Switzerland</span></p></div>
+  </div>
   <h2 class="sec-t">Die 5 Themen<span class="en">The 5 topics</span></h2>
   <div class="card" id="topicList"></div>
 
@@ -177,6 +241,100 @@ a{color:var(--blue)}
   </div>
   <p class="muted">⚠️ Plot-Twist: In der Stadt Zürich ist der «Gemeinderat» das Parlament – in vielen anderen Gemeinden heisst so die Regierung!<span class="en">Plot twist: in the City of Zurich the "Gemeinderat" is the parliament – in many other municipalities that name means the executive.</span></p>
 
+
+  <h2 class="sec-t">Initiative vs. Referendum<span class="en">Two tools of direct democracy</span></h2>
+  <div class="vs">
+    <div class="card"><b>🚀 Volksinitiative</b><span class="en">Popular initiative</span>
+      <dl><dt>Ziel<span class="en">Goal</span></dt><dd>Etwas Neues in die Verfassung bringen</dd><span class="en">Add something new to the constitution</span>
+      <dt>Unterschriften</dt><dd>100 000 in 18 Monaten</dd>
+      <dt>Angenommen wenn</dt><dd>Volksmehr + Ständemehr</dd><span class="en">majority of voters AND of cantons</span></dl></div>
+    <div class="card"><b>✋ Referendum</b><span class="en">Referendum</span>
+      <dl><dt>Ziel<span class="en">Goal</span></dt><dd>Ein neues Gesetz des Parlaments stoppen</dd><span class="en">Stop a new law passed by parliament</span>
+      <dt>Unterschriften</dt><dd>50 000 in 100 Tagen</dd>
+      <dt>Angenommen wenn</dt><dd>Volksmehr</dd><span class="en">majority of voters (optional referendum)</span></dl></div>
+  </div>
+  <p class="muted">Ohne Schweizer Pass? Eine <b>Petition</b> darf jede Person einreichen.<span class="en">No Swiss passport? Anyone may submit a petition.</span></p>
+
+  <h2 class="sec-t">Zeitstrahl<span class="en">Timeline – <span style="color:var(--blue)">blue = Zurich</span></span></h2>
+  <div class="card"><ul class="tl">
+    <li class="zh"><b>−5000</b> Pfahlbauten am Zürichsee<span class="en">Pile dwellings on Lake Zurich</span></li>
+    <li class="zh"><b>Römer</b> Zürich heisst <i>Turicum</i>; Helvetier im Land, Bäder &amp; Amphitheater (Avenches)<span class="en">Romans: Zurich = Turicum, bathing culture</span></li>
+    <li><b>1291</b> Bund der Urkantone Uri, Schwyz, Unterwalden (Rütli) – Sage von Wilhelm Tell<span class="en">Founding alliance; legend of William Tell</span></li>
+    <li class="zh"><b>1351</b> Zürich tritt der Eidgenossenschaft bei<span class="en">Zurich joins the Confederation</span></li>
+    <li><b>1515</b> Niederlage bei Marignano → keine Eroberungen mehr<span class="en">Defeat at Marignano → no more conquests</span></li>
+    <li class="zh"><b>1519</b> Zwingli: Reformation in Zürich → reformiert vs. katholisch<span class="en">Zwingli's Reformation in Zurich</span></li>
+    <li class="zh"><b>1611–35</b> Pest: fast die Hälfte der Zürcher stirbt<span class="en">Plague kills nearly half of Zurich</span></li>
+    <li><b>1798</b> Franzosen marschieren ein; Napoleon macht einen Zentralstaat (Helvetik)<span class="en">French invasion, centralised state</span></li>
+    <li class="zh"><b>1803</b> Kanton Zürich im heutigen Sinn<span class="en">Modern Canton of Zurich</span></li>
+    <li><b>1815</b> Wiener Kongress: Neutralität<span class="en">Congress of Vienna: neutrality</span></li>
+    <li><b>1847</b> Sonderbundskrieg: Katholiken vs. Liberale<span class="en">Civil war: Catholics vs Liberals</span></li>
+    <li><b>1848</b> Bundesverfassung → moderner Bundesstaat<span class="en">Federal Constitution → modern federal state</span></li>
+    <li><b>1863</b> Henry Dunant gründet das IKRK in Genf<span class="en">Red Cross founded in Geneva</span></li>
+    <li><b>1877</b> Verbot der Kinderarbeit in Fabriken<span class="en">Factory child labour banned</span></li>
+    <li><b>1918</b> Landesstreik → 48-Stunden-Woche<span class="en">General strike → 48-hour week</span></li>
+    <li><b>1948</b> AHV eingeführt<span class="en">Old-age pension (AHV) introduced</span></li>
+    <li><b>1950er</b> Arbeitskräfte aus Italien; ab 1960 steigt der Lebensstandard<span class="en">Workers from Italy; living standards rise in the 1960s</span></li>
+    <li><b>1970</b> Schwarzenbach-Initiative (abgelehnt)<span class="en">Initiative to cap foreigners (rejected)</span></li>
+    <li><b>1971</b> Frauenstimmrecht auf Bundesebene<span class="en">Women's right to vote</span></li>
+    <li><b>1979</b> Kanton Jura entsteht<span class="en">Canton of Jura founded</span></li>
+    <li><b>1981</b> Gleichberechtigung in der Verfassung<span class="en">Equal rights in the constitution</span></li>
+    <li><b>1984</b> Elisabeth Kopp: erste Bundesrätin<span class="en">First female Federal Councillor</span></li>
+    <li><b>1990er</b> Flüchtlinge aus dem Krieg in Ex-Jugoslawien<span class="en">Refugees from the Yugoslav wars</span></li>
+    <li><b>1992</b> Nein zum EWR · <b style="min-width:0">2000</b> Ja zu den Bilateralen I<span class="en">No to EEA, yes to Bilateral Agreements</span></li>
+    <li><b>2002</b> Beitritt zur UNO · Fristenlösung (Abtreibung)<span class="en">Joins the UN; abortion time limit</span></li>
+    <li><b>2016</b> Gotthard-Basistunnel: längster Bahntunnel der Welt<span class="en">World's longest rail tunnel</span></li>
+  </ul></div>
+
+  <h2 class="sec-t">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
+  <div class="card">
+    <b>Landschaften</b><span class="en">Regions</span>
+    <div class="lbar"><span style="width:60%;background:#6e7f91">Alpen 60%</span><span style="width:30%;background:#7fa86a">Mittelland 30%</span><span style="width:10%;background:#b7790b">Jura</span></div>
+    <p class="muted" style="margin:0">Die meisten Menschen leben im Mittelland.<span class="en">Most people live on the Plateau.</span></p>
+    <b style="display:block;margin-top:12px">Landessprachen</b><span class="en">National languages (approx. share)</span>
+    <div class="lbar"><span style="width:62%;background:var(--red)">Deutsch</span><span style="width:23%;background:var(--blue)">Franz.</span><span style="width:8%;background:var(--teal)">It.</span><span style="width:7%;background:#999">…</span></div>
+    <p class="muted" style="margin:0">Deutsch ~62 %, Französisch ~23 %, Italienisch ~8 %, Rätoromanisch ~0.5 %, Rest andere Sprachen. Romandie = Welschland · Tessin italienisch · Rätoromanisch in Graubünden · zweisprachig: Freiburg, Bern, Wallis · «Röstigraben» = Deutsch/Französisch-Grenze<span class="en">Röstigraben = the German/French cultural divide</span></p>
+    <b style="display:block;margin-top:12px">Nachbarn</b><span class="en">Neighbours</span>
+    <div class="chips"><span class="chip r">N: Deutschland</span><span class="chip r">O: Österreich, Liechtenstein</span><span class="chip r">S: Italien</span><span class="chip r">W: Frankreich</span></div>
+    <b style="display:block;margin-top:12px">Rekorde</b><span class="en">Records</span>
+    <div class="chips"><span class="chip">⛰️ Dufourspitze (höchster Gipfel)</span><span class="chip">🏔️ Graubünden (grösster Kanton)</span><span class="chip">👥 Zürich (meiste Einwohner)</span><span class="chip">🏙️ Zürich (grösste Stadt)</span><span class="chip">🏛️ Bern (Bundesstadt)</span></div>
+    <b style="display:block;margin-top:12px">Flüsse &amp; Wirtschaft</b><span class="en">Rivers &amp; economy</span>
+    <div class="chips"><span class="chip t">Rhein → Nordsee</span><span class="chip t">Rhone → Mittelmeer</span><span class="chip t">💧 Wasserkraft</span><span class="chip t">⌚ Uhren (Jura)</span><span class="chip t">💊 Pharma (Basel)</span><span class="chip t">🇪🇺 EU = wichtigster Handelspartner</span><span class="chip t">🌬️ Föhn = warmer Südwind</span></div>
+    <p class="muted" style="margin:8px 0 0">Ausdehnung: 220 km Nord–Süd, 350 km Ost–West. Binnenland mit dem dichtesten Bahnnetz der Welt.<span class="en">220 km N–S, 350 km E–W; landlocked, densest rail network in the world.</span></p>
+  </div>
+
+  <h2 class="sec-t">Kanton Zürich<span class="en">Canton of Zurich</span></h2>
+  <div class="card" style="border-top:5px solid var(--blue)">
+    <p style="margin-top:0">Liegt im <b>Nordosten</b>, im <b>Mittelland</b>, grenzt an <b>6 Kantone</b> (SH, TG, SG, SZ, ZG, AG) und an Deutschland. Hauptort: Zürich.<span class="en">North-east, on the Plateau, borders 6 cantons and Germany.</span></p>
+    <b>Seen</b> <span class="muted">(Zürichsee › Greifensee › Pfäffikersee)</span><div class="chips"><span class="chip">Zürichsee</span><span class="chip">Greifensee (2.)</span><span class="chip">Pfäffikersee</span></div>
+    <b>Flüsse</b><div class="chips"><span class="chip t">Limmat (aus dem Zürichsee)</span><span class="chip t">Sihl → mündet in Zürich in die Limmat</span><span class="chip t">Töss (Winterthur)</span><span class="chip t">Rhein (Grenze)</span></div>
+    <b>Hügel um den Zürichsee</b><div class="chips"><span class="chip">Uetliberg</span><span class="chip">Albis</span><span class="chip">Pfannenstiel</span></div>
+    <b>Städte &amp; Orte</b><div class="chips"><span class="chip r">1. Zürich</span><span class="chip r">2. Winterthur</span><span class="chip r">3. Uster</span><span class="chip">✈️ Flughafen in Kloten</span><span class="chip">🏰 Schloss Kyburg</span><span class="chip">🧪 Technorama (Winterthur)</span><span class="chip">🌴 Masoala-Halle (Zoo)</span></div>
+    <p class="muted" style="margin:8px 0 0">41 % Landwirtschaftsfläche · Zürich ist auch Sitz der FIFA.<span class="en">41% farmland; FIFA is based in Zurich.</span></p>
+  </div>
+
+  <h2 class="sec-t">3 Säulen der Vorsorge<span class="en">The 3 pillars of retirement provision</span></h2>
+  <div class="pillars">
+    <div class="pillar" style="min-height:150px"><div class="n">1</div><b>AHV / IV</b>staatlich, obligatorisch<span class="en">state, compulsory – basic needs</span></div>
+    <div class="pillar" style="min-height:130px"><div class="n">2</div><b>Pensions&shy;kasse</b>beruflich (BVG)<span class="en">occupational pension</span></div>
+    <div class="pillar" style="min-height:110px"><div class="n">3</div><b>Privat</b>freiwillig sparen<span class="en">private savings</span></div>
+  </div>
+  <p class="muted">Dazu: ALV (Arbeitslosen­versicherung, vom Lohn abgezogen), Krankenkasse (obligatorisch, frei wählbar, Baby bis 3 Monate nach Geburt), Familienzulagen, Ergänzungs­leistungen, Sozialhilfe der Gemeinde. Rentenalter 65.<span class="en">Plus unemployment insurance, mandatory health insurance, family allowances, supplementary benefits, municipal social assistance.</span></p>
+
+  <h2 class="sec-t">Festkalender<span class="en">Calendar of traditions</span></h2>
+  <div class="cal">
+    <div><b>Februar/März</b>Fasnacht: Maskenumzüge; Basel: «Morgestraich» um 4 Uhr<span class="en">Carnival – masked parades</span></div>
+    <div><b>April</b>Sechseläuten: Zünfte ziehen durch Zürich, der Böögg brennt 🔥<span class="en">Guild parade, the Böögg burns</span></div>
+    <div><b>Frühling</b>Ostern · Auffahrt · Pfingsten<span class="en">Easter, Ascension, Pentecost</span></div>
+    <div><b>1. August</b>Nationalfeiertag – einziger nationaler Feiertag per Gesetz<span class="en">National Day</span></div>
+    <div><b>August</b>Street Parade (Liebe, Friede, Toleranz) · Theater Spektakel<span class="en">Techno parade &amp; world theatre festival</span></div>
+    <div><b>Spätsommer</b>Weltklasse Zürich (Leichtathletik) · Schwingfeste<span class="en">Athletics meeting · Swiss wrestling</span></div>
+    <div><b>Herbst</b>Chilbi (Jahrmarkt mit Achterbahn) · Knabenschiessen<span class="en">Funfair · youth shooting contest</span></div>
+    <div><b>Dezember</b>Samichlaus (6.12.) · Weihnachten<span class="en">St Nicholas · Christmas</span></div>
+    <div><b>Winter</b>Skifahren ⛷️ · Jassen mit der Familie 🃏<span class="en">Skiing · the card game Jass</span></div>
+  </div>
+
+  <h2 class="sec-t">Wer ist wer?<span class="en">Matching game – tap a person, then what they're known for</span></h2>
+  <div class="card"><div class="match" id="match"></div><p class="muted" id="matchMsg" style="margin:10px 0 0"></p></div>
   <h2 class="sec-t">Eselsbrücken<span class="en">Memory hooks – tap a letter</span></h2>
   <label class="chk"><input type="checkbox" id="acrTest"> Testmodus (Wörter verstecken)<span class="en">&nbsp;test mode</span></label>
   <div id="acrList"></div>
@@ -244,7 +402,7 @@ a{color:var(--blue)}
 <!-- STUDY LIST -->
 <section class="view" id="v-list">
   <h2 class="sec-t">Lernliste<span class="en">Study list – all questions with answers</span></h2>
-  <input type="search" id="slQ" placeholder="Suchen … (z. B. Ständerat, AHV, 1848)" aria-label="Suchen">
+  <input type="search" id="slQ" placeholder="Suchen / search … (z. B. Ständerat, AHV, 1848)" aria-label="Suchen">
   <label class="f" for="slTopic">Thema<span class="en">Topic</span></label><select id="slTopic"></select>
   <p class="muted" id="slCount"></p>
   <div id="sl"></div>
@@ -259,6 +417,7 @@ a{color:var(--blue)}
 </nav>
 
 <script src="questions.js"></script>
+<script src="questions-en.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
