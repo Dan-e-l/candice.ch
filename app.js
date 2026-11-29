@@ -159,6 +159,7 @@ function show(v) {
   if (v === 'quiz') renderModes();
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
+$('#homeBtn').onclick = () => show('explore');
 
 /* ---------- start ---------- */
 const lessonMeta = l => `${l.cards.length} Karten, ca. ${Math.ceil(l.cards.length * .6)} Min`;

@@ -305,6 +305,8 @@ header{position:sticky;top:0;z-index:9;max-width:none;background:var(--glass);-w
 header>.hin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;width:100%}
 header .hin>div{flex:1;min-width:0}
 body.scrolled header{border-bottom-color:var(--line)}
+header .brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+header .brand:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:10px}
 .setbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;color:var(--teal)}
 .setbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs{background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
@@ -428,8 +430,8 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </head>
 <body>
 <header><div class="hin">
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#da291c"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
-  <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
+  <button class="brand" id="homeBtn" aria-label="Zum Start"><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#da291c"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+  <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div></button>
   <button class="setbtn" id="setBtn" aria-haspopup="dialog" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </div></header>
 
