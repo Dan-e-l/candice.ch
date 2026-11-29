@@ -395,7 +395,7 @@ renderLadder(store.get('gkt-best', null));
 topicOptions($('#qTopic'));
 
 const MODE_INFO = {
-  exam: 'Bestanden ab 30 richtigen (laut kantonalem Handbuch).',
+  exam: 'Bestanden ab 30 richtigen. Ziel: 40, dann bist du sicher.',
   normal: '', cards: '',
   trick: 'Nach jeder Antwort siehst du, worauf es ankommt.',
   blitz: '20 richtige = Bundesrat.'
@@ -500,8 +500,9 @@ function finish(quit) {
     head = quit ? `<div class="rank">Abgebrochen</div><p style="margin:6px 0 0">${z.right} von ${n} richtig</p>`
       : `<div class="big">${p}%</div><div>${z.right} von ${n} richtig · längste Serie 🔥 ${z.best}</div>`;
     if (z.mode === 'exam' && !quit) {
-      const pass = z.right >= 30;
-      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben! Den echten Test darfst du wiederholen.'}</div>`;
+      sub = z.right >= 40 ? `<div class="fb ok">✅ Sicher bestanden. Du bist bereit.</div>`
+        : z.right >= 30 ? `<div class="fb mid">🟡 Bestanden, aber knapp. Offiziell reichen 30, für den Ernstfall ist 40 ein gutes Polster.</div>`
+        : `<div class="fb bad">❌ Nicht bestanden. Weiterüben, den echten Test darfst du wiederholen.</div>`;
       const wrong = new Set(z.wrong);
       const per = Object.keys(TOPICS).map(k => { const ids = z.deck.filter(i => Q[i][0][0] === k); return { k, n: ids.length, r: ids.filter(i => !wrong.has(i)).length }; }).filter(o => o.n);
       const weak = per.filter(o => o.r < o.n).sort((a, b) => a.r / a.n - b.r / b.n)[0];
