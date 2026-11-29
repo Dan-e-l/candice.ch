@@ -17,9 +17,9 @@
 <style>
 :root{
   --fs:1;
-  /* palette: blue & white – sky blue #4292c6, deeper shade #2b6fa3 for text */
+  /* palette: blue & white – sky blue #248bcc, deeper shade #1a6fa6 for text */
   --rose:#1f4e79;--rose-2:#3a7fb5;--rose-soft:#e6eef7;
-  --teal:#2b6fa3;--teal-2:#4292c6;--teal-soft:#e3f0f9;
+  --teal:#1a6fa6;--teal-2:#248bcc;--teal-soft:#e3f0f9;
   --sand:#2d6596;--sand-2:#8fc0e3;--sand-soft:#eef5fb;
   --sky:#46607a;--sky-2:#a9c4db;--sky-soft:#f0f4f8;
   --ok:#1d7a5a;--ok-soft:#e3f3ec;--bad:#b3261e;--bad-soft:#fbe9e7;
@@ -31,14 +31,14 @@
   --body:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#4292c6;--teal-soft:#15304a;
+  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#248bcc;--teal-soft:#15304a;
   --sand:#a9cdee;--sand-2:#5d93c4;--sand-soft:#152b40;--sky:#c3d3e2;--sky-2:#5d7690;--sky-soft:#16222f;
   --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9c6e0;
   --bg:#0c1722;--card:#132433;--ink:#eef5fb;--mute:#9db0c2;--line:#22384c;
   --sh:0 0 0 1px var(--line);--glass:rgba(12,23,34,.82);}
 }
 :root[data-theme="dark"]{
-  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#4292c6;--teal-soft:#15304a;
+  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#248bcc;--teal-soft:#15304a;
   --sand:#a9cdee;--sand-2:#5d93c4;--sand-soft:#152b40;--sky:#c3d3e2;--sky-2:#5d7690;--sky-soft:#16222f;
   --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9c6e0;
   --bg:#0c1722;--card:#132433;--ink:#eef5fb;--mute:#9db0c2;--line:#22384c;
@@ -337,14 +337,14 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .big-t .en{font-size:calc(15px*var(--fs));font-weight:400;margin-top:4px}
 .sub-t{color:var(--mute);margin:0 0 16px;font-size:calc(15px*var(--fs))}
 /* continue card – the one bold moment */
-.cont{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:#4292c6;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cont{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:#248bcc;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .cont::before{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M0 12h12V0M24 0v12h12V0M48 12H36M0 36h12v12M24 48V36h12v12M48 36H36M12 12v24M36 12v24M12 24h24'/%3E%3C/g%3E%3C/svg%3E")}
 .cont>*{position:relative}
 .cont small{display:block;font-size:calc(13px*var(--fs));font-weight:600}
 .cont b{display:block;font:700 calc(21px*var(--fs))/1.2 var(--head);margin:4px 0 2px}
 .cont .en{color:#fff;font-weight:500}
-.cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#2b6fa3;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
+.cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#1a6fa6;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
 .cring{width:76px;height:76px;position:relative}
 .cring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cring circle{fill:none;stroke-width:7}
@@ -418,7 +418,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 </head>
 <body>
 <header><div class="hin">
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4292c6"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#248bcc"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
   <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
   <button class="setbtn" id="setBtn" aria-haspopup="dialog" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </div></header>
@@ -558,9 +558,9 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   <article class="pg" id="p-schweiz" hidden>
     <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
     <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
-    <div class="lbar"><span style="width:60%;background:#2b6fa3">Alpen 60%</span><span style="width:30%;background:#4292c6">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
+    <div class="lbar"><span style="width:60%;background:#1a6fa6">Alpen 60%</span><span style="width:30%;background:#248bcc">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
     <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
-    <div class="lbar"><span style="width:62%;background:#4292c6">Deutsch</span><span style="width:23%;background:#2b6fa3">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
+    <div class="lbar"><span style="width:62%;background:#248bcc">Deutsch</span><span style="width:23%;background:#1a6fa6">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
     <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
     <h3>Nachbarn<span class="en">Neighbours</span></h3>
     <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
