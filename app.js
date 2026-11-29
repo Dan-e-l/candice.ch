@@ -130,7 +130,7 @@ function renderExplore() {
 let lessonsDone = new Set(store.get('gkt-lessons', []));
 let LS = null;
 function renderLessons() {
-  $('#lessonList').innerHTML = LESSONS.map(l => `<button class="lesson" data-l="${l.id}"><span><b>${TOPICS[l.topic].ic} ${l.title[0]}</b><span class="en">${l.title[1]}</span></span><span class="st">${lessonsDone.has(l.id) ? '✓ gelesen' : `${l.cards.length} Karten`}</span><small>${TOPICS[l.topic].de} · ca. ${Math.ceil(l.cards.length * .6)} Min</small></button>`).join('')
+  $('#lessonList').innerHTML = LESSONS.map(l => `<button class="lesson" data-l="${l.id}" data-t="${l.topic}"><span><b>${TOPICS[l.topic].ic} ${l.title[0]}</b><span class="en">${l.title[1]}</span></span><span class="st">${lessonsDone.has(l.id) ? '✓ gelesen' : `${l.cards.length} Karten`}</span><small>${TOPICS[l.topic].de} · ca. ${Math.ceil(l.cards.length * .6)} Min</small></button>`).join('')
     + LESSON_SOON.map(([k, n]) => `<div class="lesson soon"><span><b>${TOPICS[k].ic} ${n}</b></span><span class="st">bald</span></div>`).join('');
 }
 function lessonOpen(id) { LS = { l: LESSONS.find(x => x.id === id), i: 0 }; openPage('lesson'); lessonRender(); }
