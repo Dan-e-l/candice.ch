@@ -89,11 +89,25 @@ function setEn(on) { document.body.classList.toggle('no-en', !on); $('#enBtn').s
 $('#enBtn').onclick = () => setEn(document.body.classList.contains('no-en'));
 setEn(store.get('gkt-en', true));
 
+/* ---------- font size ---------- */
+function setFs(v) {
+  v = [0.9, 1, 1.15, 1.3].includes(+v) ? +v : 1;
+  document.documentElement.style.setProperty('--fs', v); store.set('gkt-fs', v);
+  document.querySelectorAll('#fsPanel [data-fs]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fs === v));
+  if (window.syncNavH) syncNavH();
+}
+$('#fsBtn').onclick = () => { const p = $('#fsPanel'); p.hidden = !p.hidden; $('#fsBtn').setAttribute('aria-expanded', !p.hidden); };
+$('#fsPanel').onclick = e => { const b = e.target.closest('[data-fs]'); if (b) setFs(b.dataset.fs); };
+setFs(store.get('gkt-fs', 1));
+window.syncNavH = () => document.documentElement.style.setProperty('--navh', $('nav.tabs').offsetHeight + 'px');
+window.addEventListener('resize', syncNavH); syncNavH();
+
 /* ---------- tabs ---------- */
 function show(v) {
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   store.set('gkt-view', v); window.scrollTo(0, 0);
+  if (v !== 'explore') document.body.classList.remove('has-lnav');
   if (v === 'explore') { if (!$('#pages').hidden && history.state && history.state.p) history.back(); else openPage(null, true); renderExplore(); }
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -150,6 +164,7 @@ function openPage(id, fromHistory) {
   if (id && !fromHistory) history.pushState({ p: id }, '');
   $('#home').hidden = !!id; $('#pages').hidden = !id;
   document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
+  document.body.classList.toggle('has-lnav', id === 'lesson');
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPage(b.dataset.p));
