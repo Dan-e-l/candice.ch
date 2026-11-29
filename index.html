@@ -412,6 +412,18 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .btn,.dt,.tc button,.quick button,.cont .gob,.opt,.mode,.setbtn,.trow{transition:transform .12s ease}
 .btn:active,.dt:active,.tc button:active,.quick button:active,.cont .gob:active,.opt:not(:disabled):active,.mode:active,.setbtn:active{transform:scale(.97)}
 .mode{box-shadow:var(--sh)}
+.vids{display:grid;gap:14px}
+.vid{background:var(--card);box-shadow:var(--sh);border-radius:20px;overflow:hidden}
+.vframe{position:relative;aspect-ratio:16/9;background:var(--teal-soft);display:block;width:100%;border:0;padding:0}
+.vframe img{width:100%;height:100%;object-fit:cover;display:block}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 18px rgba(15,34,51,.25)}
+.vplay::after{content:"";margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--teal)}
+.vlen{position:absolute;right:10px;bottom:10px;background:rgba(15,34,51,.78);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 6px}
+.vinfo{padding:12px 14px 14px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.vinfo b{display:block;font:600 calc(16px*var(--fs))/1.25 var(--head)}
+.vinfo .en{font-size:calc(13px*var(--fs))}
+.vinfo a{flex:none;font-size:calc(13px*var(--fs));font-weight:600;text-decoration:none;padding:4px 0;white-space:nowrap}
 @media (min-width:560px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -476,9 +488,13 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
     <button class="dt" data-p="stadt"><i>🏙️</i><span><b>Stadt Zürich</b><span class="en">The city</span></span></button>
     <button class="dt" data-p="langnau"><i>🏡</i><span><b>Langnau am Albis</b><span class="en">My Gemeinde</span></span></button>
   </div>
-  <h3 class="dgrp">Alltag &amp; Kultur<span class="en">Everyday life &amp; culture</span></h3>
+  <h3 class="dgrp">Geschichte<span class="en">History</span></h3>
   <div class="dgrid">
     <button class="dt" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
+    <button class="dt" data-p="videos"><i>🎬</i><span><b>Videos</b><span class="en">Watch &amp; learn</span></span></button>
+  </div>
+  <h3 class="dgrp">Alltag &amp; Kultur<span class="en">Everyday life &amp; culture</span></h3>
+  <div class="dgrid">
     <button class="dt" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
     <button class="dt" data-p="klatsch"><i>🍵</i><span><b>Klatsch</b><span class="en">Gossip facts</span></span></button>
     <button class="dt" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
@@ -582,6 +598,12 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
     <div class="chips"><span class="chip r">1. Zürich</span><span class="chip r">2. Winterthur</span><span class="chip r">3. Uster</span></div>
     <h3>Bekannt für<span class="en">Known for</span></h3>
     <div class="chips"><span class="chip t">✈️ Flughafen Kloten</span><span class="chip t">🏰 Schloss Kyburg</span><span class="chip t">🧪 Technorama</span><span class="chip t">⚽ FIFA</span></div>
+  </article>
+
+  <article class="pg" id="p-videos" hidden>
+    <h2 class="ttl">Videos<span class="en">Swiss history to watch</span></h2>
+    <p class="muted" id="vNote" style="margin:-6px 0 14px">Antippen zum Abspielen. Braucht Internet.<span class="en">Tap to play. Needs internet.</span></p>
+    <div class="vids" id="vList"></div>
   </article>
 
   <article class="pg" id="p-zeit" hidden>
@@ -786,6 +808,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 <script src="questions.js"></script>
 <script src="questions-en.js"></script>
 <script src="lessons.js"></script>
+<script src="videos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

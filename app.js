@@ -113,7 +113,7 @@ const setView = v => document.querySelectorAll('.view').forEach(e => e.classList
 function show(v) {
   if (!['explore', 'disc', 'cards', 'quiz', 'list'].includes(v)) v = 'explore';
   if (history.state && history.state.p) { skipPop = true; history.back(); }
-  setView(v); document.body.classList.remove('has-lnav');
+  setView(v); document.body.classList.remove('has-lnav'); $('#vList').innerHTML = '';
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   store.set('gkt-view', v); window.scrollTo(0, 0);
   if (v === 'explore') renderExplore();
@@ -182,16 +182,35 @@ $('#lPrev').onclick = () => { if (LS.i) { LS.i--; lessonRender(); } else $('#pgB
     if (dx < -50) $('#lNext').click(); else if (dx > 50 && LS.i) $('#lPrev').click(); }, { passive: true }); })();
 
 function openPage(id, fromHistory) {
+  if (id !== 'videos') $('#vList').innerHTML = '';
   if (id) {
     const cur = document.querySelector('.view.on');
     if (!fromHistory) { if (cur && cur.id !== 'v-page') pageFrom = cur.id.slice(2); history.pushState({ p: id }, ''); }
     setView('page');
     document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
+    if (id === 'videos') renderVideos();
   } else { setView(pageFrom); if (pageFrom === 'explore') renderExplore(); }
   document.body.classList.toggle('has-lnav', id === 'lesson');
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPage(b.dataset.p));
+/* ---------- videos ---------- */
+const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : /^[\w-]{11}$/.test(u) ? u : null; };
+function renderVideos() {
+  const vs = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).map(v => ({ id: ytId(v[0]), t: v[1] || '', e: v[2] || '', len: v[3] || '' })).filter(v => v.id);
+  $('#vNote').hidden = !vs.length;
+  if (!vs.length) { $('#vList').innerHTML = `<div class="empty"><b>Noch keine Videos</b>Bald gibt es hier Videos zur Schweizer Geschichte.<span class="en">No videos yet – coming soon.</span></div>`; return; }
+  const off = !navigator.onLine;
+  $('#vList').innerHTML = (off ? `<div class="card" style="background:var(--sand-soft)">📡 Du bist offline. Videos brauchen Internet.<span class="en">You're offline – videos need internet.</span></div>` : '')
+    + vs.map(v => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
+      <div class="vinfo"><span><b>${esc(v.t)}</b>${v.e ? `<span class="en">${esc(v.e)}</span>` : ''}</span><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`).join('');
+}
+$('#vList').onclick = e => {
+  const b = e.target.closest('[data-yt]'); if (!b) return;
+  const f = document.createElement('div'); f.className = 'vframe';
+  f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0" title="${esc(b.getAttribute('aria-label'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  b.replaceWith(f);
+};
 $('#pgBack').onclick = () => history.state && history.state.p ? history.back() : openPage(null);
 window.addEventListener('popstate', e => {
   if (skipPop) { skipPop = false; return; }
