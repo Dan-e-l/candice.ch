@@ -242,8 +242,9 @@ function renderVideos() {
   if (!vs.length) { $('#vList').innerHTML = `<div class="empty"><b>Noch keine Videos</b>Bald gibt es hier Videos zur Schweizer Geschichte.</div>`; return; }
   const off = !navigator.onLine;
   $('#vList').innerHTML = (off ? `<div class="card" style="background:var(--sand-soft)">📡 Du bist offline. Videos brauchen Internet.</div>` : '')
-    + vs.map((v, i) => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
+    + vs.map((v, i) => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
       <div class="vinfo"><span><b${v.t ? '' : ` data-ytt="${v.id}"`}>${esc(v.t || 'Video ' + (i + 1))}</b>${v.e ? `<span class="en">${esc(v.e)}</span>` : ''}</span><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`).join('');
+  document.querySelectorAll('#vList img').forEach(img => { if (img.complete && !img.naturalWidth) img.remove(); else img.addEventListener('error', () => img.remove()); });
   // fill empty titles from YouTube (only the video link is sent)
   document.querySelectorAll('#vList [data-ytt]').forEach(el => fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + el.dataset.ytt)}`)
     .then(r => r.ok ? r.json() : null).then(j => { if (j && j.title) el.textContent = j.title; }).catch(() => {}));
@@ -311,9 +312,9 @@ $('#match').onclick = e => {
   const a = MT.sel; a.classList.remove('sel'); MT.sel = null;
   if (a.dataset.i === b.dataset.i) { a.classList.add('done'); b.classList.add('done'); MT.done++; }
   else { MT.miss++; [a, b].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); }
-  if (MT.done === MT.set.length) $('#matchMsg').innerHTML = `${MT.miss ? `Geschafft mit ${MT.miss} Fehlgriff${MT.miss > 1 ? 'en' : ''}.` : 'Perfekt! Du kennst den ganzen Klatsch. 💅'} <button class="btn alt sm" onclick="matchNew()">Neue Runde</button>`;
+  if (MT.done === MT.set.length) $('#matchMsg').innerHTML = `${MT.miss ? `Geschafft mit ${MT.miss} Fehlgriff${MT.miss > 1 ? 'en' : ''}.` : 'Perfekt! Du kennst den ganzen Klatsch. 💅'} <button class="btn alt sm" data-new>Neue Runde</button>`;
 };
-window.matchNew = matchNew;
+$('#matchMsg').onclick = e => { if (e.target.closest('[data-new]')) matchNew(); };
 matchNew();
 
 /* ---------- flashcards ---------- */
@@ -332,7 +333,7 @@ function fcRender() {
   const fc = $('#fc'); fc.classList.remove('flip'); fcReveal(false);
   const f = fc.querySelector('.fc-f'), b = fc.querySelector('.fc-b');
   if (fcPos >= fcDeck.length) {
-    f.innerHTML = `<div class="fc-q">🎉 Fertig!</div><div>Alle Karten in diesem Stapel durch.</div><button class="btn" onclick="fcBuild(true)">Nochmal mischen</button>`;
+    f.innerHTML = `<div class="fc-q">🎉 Fertig!</div><div>Alle Karten in diesem Stapel durch.</div><button class="btn" data-reshuffle>Nochmal mischen</button>`;
     b.innerHTML = ''; $('#fcShow').hidden = true; return;
   }
   const q = Q[fcDeck[fcPos]], t = TOPICS[q[0][0]];
@@ -341,9 +342,8 @@ function fcRender() {
   f.innerHTML = `<span class="tag">${t.ic} ${t.de}, ${LEVELS[q[0][1]][0]}</span>${picHtml(q)}<div class="fc-q">${esc(q[1])}${enSpan(e && e[0])}</div><div class="hint">Antippen zum Umdrehen</div>`;
   b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}${enSpan(answerEn(id))}</div>`;
 }
-window.fcBuild = fcBuild;
 function fcReveal(on) { $('#fcShow').hidden = on; $('#fcRate').hidden = !on; }
-$('#fc').onclick = e => { if (e.target.closest('button') || fcPos >= fcDeck.length) return; const on = $('#fc').classList.toggle('flip'); if (on) fcReveal(true); };
+$('#fc').onclick = e => { if (e.target.closest('[data-reshuffle]')) return fcBuild(true); if (e.target.closest('button') || fcPos >= fcDeck.length) return; const on = $('#fc').classList.toggle('flip'); if (on) fcReveal(true); };
 $('#fcShow').onclick = () => { $('#fc').classList.add('flip'); fcReveal(true); };
 $('#fcKnow').onclick = () => { if (fcPos < fcDeck.length) { known.add(fcDeck[fcPos]); missed.delete(fcDeck[fcPos]); saveKnown(); saveMissed(); fcPos++; fcRender(); } };
 $('#fcAgain').onclick = () => { if (fcPos < fcDeck.length) { const id = fcDeck.splice(fcPos, 1)[0]; known.delete(id); saveKnown(); fcDeck.splice(Math.min(fcPos + 5, fcDeck.length), 0, id); fcRender(); } };
@@ -551,7 +551,14 @@ function renderList() {
     $('#sl').innerHTML = `<div class="empty"><b>Was suchst du?</b>Gib ein Wort ein oder wähle ein Thema.</div>`; return;
   }
   const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i]) + ' ' + ((EN(i) || [''])[0]) + ' ' + answerEn(i)).toLowerCase().includes(term));
-  const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return s.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
+  // find matches in the raw text first, then escape each piece (never mark inside &amp; etc.)
+  const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
+  const hl = s => {
+    s = String(s); if (!re) return esc(s);
+    let out = '', last = 0;
+    for (const m of s.matchAll(re)) { out += esc(s.slice(last, m.index)) + `<mark>${esc(m[0])}</mark>`; last = m.index + m[0].length; }
+    return out + esc(s.slice(last));
+  };
   const gh = term ? glMatch(term).slice(0, 4) : [];
   $('#glHits').innerHTML = gh.length ? `<p class="muted" style="margin:12px 0 6px">Begriffe</p>` + gh.map(glItem).join('') : '';
   $('#slCount').textContent = ids.length ? `${ids.length} Fragen` : '';
