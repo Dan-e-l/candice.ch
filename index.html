@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grundkenntnistest Zürich</title>
 <meta name="description" content="Lern-App für den Grundkenntnistest im Einbürgerungsverfahren des Kantons Zürich – mit allen 350 offiziellen Fragen.">
-<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1229" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1722" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,32 +17,32 @@
 <style>
 :root{
   --fs:1;
-  /* palette: French chinoiserie – cobalt, delft and porcelain white */
-  --rose:#1b2d6e;--rose-2:#2f4fa8;--rose-soft:#e4e9f6;
-  --teal:#1f3f99;--teal-2:#4a72c4;--teal-soft:#e8eefa;
-  --sand:#2d5c9e;--sand-2:#8eaee0;--sand-soft:#edf3fb;
-  --sky:#45597f;--sky-2:#a9bbdb;--sky-soft:#f0f3f9;
+  /* palette: blue & white – sky blue #4292c6, deeper shade #2b6fa3 for text */
+  --rose:#1f4e79;--rose-2:#3a7fb5;--rose-soft:#e6eef7;
+  --teal:#2b6fa3;--teal-2:#4292c6;--teal-soft:#e3f0f9;
+  --sand:#2d6596;--sand-2:#8fc0e3;--sand-soft:#eef5fb;
+  --sky:#46607a;--sky-2:#a9c4db;--sky-soft:#f0f4f8;
   --ok:#1d7a5a;--ok-soft:#e3f3ec;--bad:#b3261e;--bad-soft:#fbe9e7;
-  --en:#4a5f8f;
-  --bg:#f6f8fc;--card:#ffffff;--ink:#0f1b3d;--mute:#5b6a8a;--line:#dfe6f2;
+  --en:#4a6684;
+  --bg:#f6f9fc;--card:#ffffff;--ink:#0f2233;--mute:#5a6b7d;--line:#dde7f0;
   --sh:0 0 0 1px var(--line),0 2px 10px rgba(15,27,61,.05);
-  --glass:rgba(246,248,252,.82);
+  --glass:rgba(246,249,252,.82);
   --head:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rose:#b9c7ff;--rose-2:#4a6cc9;--rose-soft:#1c2850;--teal:#9db8ff;--teal-2:#6f93e6;--teal-soft:#1a2a58;
-  --sand:#a9c8f2;--sand-2:#5d82c4;--sand-soft:#182c4c;--sky:#c3cde6;--sky-2:#5d6f96;--sky-soft:#18223f;
-  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9bce6;
-  --bg:#0b1229;--card:#121c3b;--ink:#eef3ff;--mute:#9aa8c8;--line:#233158;
-  --sh:0 0 0 1px var(--line);--glass:rgba(11,18,41,.82);}
+  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#4292c6;--teal-soft:#15304a;
+  --sand:#a9cdee;--sand-2:#5d93c4;--sand-soft:#152b40;--sky:#c3d3e2;--sky-2:#5d7690;--sky-soft:#16222f;
+  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9c6e0;
+  --bg:#0c1722;--card:#132433;--ink:#eef5fb;--mute:#9db0c2;--line:#22384c;
+  --sh:0 0 0 1px var(--line);--glass:rgba(12,23,34,.82);}
 }
 :root[data-theme="dark"]{
-  --rose:#b9c7ff;--rose-2:#4a6cc9;--rose-soft:#1c2850;--teal:#9db8ff;--teal-2:#6f93e6;--teal-soft:#1a2a58;
-  --sand:#a9c8f2;--sand-2:#5d82c4;--sand-soft:#182c4c;--sky:#c3cde6;--sky-2:#5d6f96;--sky-soft:#18223f;
-  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9bce6;
-  --bg:#0b1229;--card:#121c3b;--ink:#eef3ff;--mute:#9aa8c8;--line:#233158;
-  --sh:0 0 0 1px var(--line);--glass:rgba(11,18,41,.82);}
+  --rose:#b3d3f0;--rose-2:#3a7fb5;--rose-soft:#18293d;--teal:#8cc4ea;--teal-2:#4292c6;--teal-soft:#15304a;
+  --sand:#a9cdee;--sand-2:#5d93c4;--sand-soft:#152b40;--sky:#c3d3e2;--sky-2:#5d7690;--sky-soft:#16222f;
+  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9c6e0;
+  --bg:#0c1722;--card:#132433;--ink:#eef5fb;--mute:#9db0c2;--line:#22384c;
+  --sh:0 0 0 1px var(--line);--glass:rgba(12,23,34,.82);}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -337,14 +337,14 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .big-t .en{font-size:calc(15px*var(--fs));font-weight:400;margin-top:4px}
 .sub-t{color:var(--mute);margin:0 0 16px;font-size:calc(15px*var(--fs))}
 /* continue card – the one bold moment */
-.cont{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:#1f3f99;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
-.cont::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+.cont{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:#4292c6;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cont::before{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M0 12h12V0M24 0v12h12V0M48 12H36M0 36h12v12M24 48V36h12v12M48 36H36M12 12v24M36 12v24M12 24h24'/%3E%3C/g%3E%3C/svg%3E")}
 .cont>*{position:relative}
-.cont small{display:block;font-size:calc(13px*var(--fs));opacity:.8;font-weight:500}
+.cont small{display:block;font-size:calc(13px*var(--fs));font-weight:600}
 .cont b{display:block;font:700 calc(21px*var(--fs))/1.2 var(--head);margin:4px 0 2px}
-.cont .en{color:#fff;opacity:.8}
-.cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#1f3f99;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
+.cont .en{color:#fff;font-weight:500}
+.cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#2b6fa3;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
 .cring{width:76px;height:76px;position:relative}
 .cring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cring circle{fill:none;stroke-width:7}
@@ -384,7 +384,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .dt .en{font-size:calc(12px*var(--fs));margin-top:2px}
 /* settings sheet */
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sheet-bg{position:absolute;inset:0;background:rgba(11,18,41,.38);animation:fade .2s}
+.sheet-bg{position:absolute;inset:0;background:rgba(12,23,34,.38);animation:fade .2s}
 .sheet-in{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
 .sheet-in:focus{outline:none}
 .sheet-in::before{content:"";display:block;width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
@@ -418,7 +418,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 </head>
 <body>
 <header><div class="hin">
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f3f99"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4292c6"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
   <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
   <button class="setbtn" id="setBtn" aria-haspopup="dialog" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </div></header>
@@ -558,9 +558,9 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   <article class="pg" id="p-schweiz" hidden>
     <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
     <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
-    <div class="lbar"><span style="width:60%;background:#4a72c4">Alpen 60%</span><span style="width:30%;background:#1f3f99">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
+    <div class="lbar"><span style="width:60%;background:#2b6fa3">Alpen 60%</span><span style="width:30%;background:#4292c6">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
     <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
-    <div class="lbar"><span style="width:62%;background:#1f3f99">Deutsch</span><span style="width:23%;background:#4a72c4">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
+    <div class="lbar"><span style="width:62%;background:#4292c6">Deutsch</span><span style="width:23%;background:#2b6fa3">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
     <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
     <h3>Nachbarn<span class="en">Neighbours</span></h3>
     <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
