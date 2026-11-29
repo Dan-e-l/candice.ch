@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grundkenntnistest Zürich</title>
 <meta name="description" content="Lern-App für den Grundkenntnistest im Einbürgerungsverfahren des Kantons Zürich – mit allen 350 offiziellen Fragen.">
-<meta name="theme-color" content="#f5f1e1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a2425" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1229" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,27 +17,32 @@
 <style>
 :root{
   --fs:1;
-  /* palette: Veranda Blue #6aaea8, Sky Cloud #a8c0c1, Lychee #f3efdc, Melon #efb0ab, Cupid Pink #e57b92 */
-  --rose:#a33f59;--rose-2:#e57b92;--rose-soft:#f9dde3;
-  --teal:#2b6f69;--teal-2:#6aaea8;--teal-soft:#d9ece9;
-  --sand:#9c4d47;--sand-2:#efb0ab;--sand-soft:#f9e0dc;
-  --sky:#46646a;--sky-2:#a8c0c1;--sky-soft:#e2ebea;
-  --ok:#2b6f69;--ok-soft:#d9ece9;--bad:#a33f59;--bad-soft:#f9dde3;
-  --en:#4a6873;
-  --bg:#f5f1e1;--card:#fffdf7;--ink:#2a2c2b;--mute:#6b6860;--line:#e6dfcb;
+  /* palette: French chinoiserie – cobalt, delft and porcelain white */
+  --rose:#1b2d6e;--rose-2:#2f4fa8;--rose-soft:#e4e9f6;
+  --teal:#1f3f99;--teal-2:#4a72c4;--teal-soft:#e8eefa;
+  --sand:#2d5c9e;--sand-2:#8eaee0;--sand-soft:#edf3fb;
+  --sky:#45597f;--sky-2:#a9bbdb;--sky-soft:#f0f3f9;
+  --ok:#1d7a5a;--ok-soft:#e3f3ec;--bad:#b3261e;--bad-soft:#fbe9e7;
+  --en:#4a5f8f;
+  --bg:#f6f8fc;--card:#ffffff;--ink:#0f1b3d;--mute:#5b6a8a;--line:#dfe6f2;
+  --sh:0 0 0 1px var(--line),0 2px 10px rgba(15,27,61,.05);
+  --glass:rgba(246,248,252,.82);
   --head:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rose:#f2a3b4;--rose-2:#e57b92;--rose-soft:#3d2a30;--teal:#97d3cd;--teal-2:#6aaea8;--teal-soft:#20393a;
-  --sand:#f3c0bb;--sand-2:#c98d88;--sand-soft:#3b2d2b;--sky:#c3d6d7;--sky-2:#7e9a9b;--sky-soft:#283536;
-  --ok:#97d3cd;--ok-soft:#20393a;--bad:#f2a3b4;--bad-soft:#3d2a30;--en:#b4ccd2;
-  --bg:#1a2425;--card:#223031;--ink:#f3efe2;--mute:#a9aca5;--line:#304142;}}
+  --rose:#b9c7ff;--rose-2:#4a6cc9;--rose-soft:#1c2850;--teal:#9db8ff;--teal-2:#6f93e6;--teal-soft:#1a2a58;
+  --sand:#a9c8f2;--sand-2:#5d82c4;--sand-soft:#182c4c;--sky:#c3cde6;--sky-2:#5d6f96;--sky-soft:#18223f;
+  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9bce6;
+  --bg:#0b1229;--card:#121c3b;--ink:#eef3ff;--mute:#9aa8c8;--line:#233158;
+  --sh:0 0 0 1px var(--line);--glass:rgba(11,18,41,.82);}
+}
 :root[data-theme="dark"]{
-  --rose:#f2a3b4;--rose-2:#e57b92;--rose-soft:#3d2a30;--teal:#97d3cd;--teal-2:#6aaea8;--teal-soft:#20393a;
-  --sand:#f3c0bb;--sand-2:#c98d88;--sand-soft:#3b2d2b;--sky:#c3d6d7;--sky-2:#7e9a9b;--sky-soft:#283536;
-  --ok:#97d3cd;--ok-soft:#20393a;--bad:#f2a3b4;--bad-soft:#3d2a30;--en:#b4ccd2;
-  --bg:#1a2425;--card:#223031;--ink:#f3efe2;--mute:#a9aca5;--line:#304142;}
+  --rose:#b9c7ff;--rose-2:#4a6cc9;--rose-soft:#1c2850;--teal:#9db8ff;--teal-2:#6f93e6;--teal-soft:#1a2a58;
+  --sand:#a9c8f2;--sand-2:#5d82c4;--sand-soft:#182c4c;--sky:#c3cde6;--sky-2:#5d6f96;--sky-soft:#18223f;
+  --ok:#7fd3ae;--ok-soft:#133a2e;--bad:#ff9d94;--bad-soft:#44201e;--en:#a9bce6;
+  --bg:#0b1229;--card:#121c3b;--ink:#eef3ff;--mute:#9aa8c8;--line:#233158;
+  --sh:0 0 0 1px var(--line);--glass:rgba(11,18,41,.82);}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -71,7 +76,7 @@ nav.tabs button[aria-selected="true"]{color:var(--teal);font-weight:600}
 nav.tabs button[aria-selected="true"] svg{stroke-width:2.2}
 
 .view{display:none}.view.on{display:block}
-.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
 .sec-t{font-size:calc(24px*var(--fs));margin:26px 0 12px}
 .sec-t .en{font-size:calc(14px*var(--fs));margin-top:2px}
 .muted{color:var(--mute);font-size:calc(14px*var(--fs))}
@@ -79,7 +84,7 @@ nav.tabs button[aria-selected="true"] svg{stroke-width:2.2}
 
 /* buttons & form */
 .btn{border:0;border-radius:99px;background:var(--teal);color:var(--card);font-weight:600;padding:13px 20px;min-height:50px;font-family:var(--body);font-size:calc(16px*var(--fs))}
-.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.green{background:var(--teal)}
 .btn.rose{background:var(--rose)}
 .btn .en{color:inherit;opacity:.75;font-size:calc(12px*var(--fs))}
@@ -133,7 +138,7 @@ label.f .en{display:inline;margin-left:6px}
 .pg h3 .en{font-size:calc(13px*var(--fs))}
 
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.tile{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.tile{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
 .tile .n{font:700 calc(32px*var(--fs))/1 var(--head);color:var(--rose);}
 .tile p{margin:8px 0 0;font-size:calc(14px*var(--fs));line-height:1.35}
 .tile .en{font-size:calc(12px*var(--fs))}
@@ -143,7 +148,7 @@ label.f .en{display:inline;margin-left:6px}
 .fc-in{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);
-  border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;box-shadow:0 2px 0 var(--line)}
+  border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;box-shadow:var(--sh)}
 .fc-b{transform:rotateY(180deg);background:var(--teal-soft)}
 .fc-q{font:600 calc(22px*var(--fs))/1.3 var(--head);}
 .fc-a{font:700 calc(24px*var(--fs))/1.25 var(--head);color:var(--teal)}
@@ -155,7 +160,7 @@ details.opts-d summary::-webkit-details-marker{display:none}
 
 /* quiz */
 .modes{display:grid;gap:10px}
-.mode{border:0;text-align:left;border-radius:20px;padding:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center}
+.mode{border:0;text-align:left;border-radius:20px;padding:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center}
 .mode i{font-style:normal;font-size:calc(26px*var(--fs));grid-row:span 2;text-align:center}
 .mode b{font:600 calc(18px*var(--fs))/1.2 var(--head)}
 .mode span{font-size:calc(14px*var(--fs));color:var(--mute)}
@@ -165,7 +170,7 @@ details.opts-d summary::-webkit-details-marker{display:none}
 .streak{color:var(--rose);font-weight:600}
 .qq{font:600 calc(22px*var(--fs))/1.3 var(--head);margin:18px 0 16px}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;background:var(--card);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:16px;padding:13px 16px;min-height:54px;display:flex;gap:12px;align-items:center}
+.opt{text-align:left;background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:13px 16px;min-height:54px;display:flex;gap:12px;align-items:center}
 .opt .k{font:600 calc(14px*var(--fs))/1 var(--head);color:var(--mute);width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
 .opt.ok{box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok-soft)}
 .opt.ok .k{background:var(--ok);color:var(--card)}
@@ -229,21 +234,21 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 .lbar{display:flex;height:30px;border-radius:10px;overflow:hidden;font-size:calc(12px*var(--fs));font-weight:600;color:#fff;margin:6px 0}
 .lbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.cal div{background:var(--card);border-radius:18px;padding:14px;font-size:calc(14px*var(--fs));box-shadow:0 1px 0 var(--line)}
+.cal div{background:var(--card);border-radius:18px;padding:14px;font-size:calc(14px*var(--fs));box-shadow:var(--sh)}
 .cal b{display:block;font:600 calc(15px*var(--fs))/1.2 var(--head);color:var(--rose);margin-bottom:4px}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
 .pillar{background:var(--sky-soft);border-radius:18px 18px 6px 6px;padding:12px 8px;text-align:center;font-size:calc(13px*var(--fs))}
 .pillar .n{font:700 calc(36px*var(--fs))/1 var(--head);color:var(--teal)}
 .pillar b{display:block;font:600 calc(15px*var(--fs))/1.2 var(--head);margin:6px 0 2px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.match button{background:var(--card);border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:14px;padding:10px 12px;min-height:54px;text-align:left;font-size:calc(14px*var(--fs))}
+.match button{background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:10px 12px;min-height:54px;text-align:left;font-size:calc(14px*var(--fs))}
 .match button[data-s="l"]{font-weight:600}
 .match button.sel{box-shadow:inset 0 0 0 2px var(--rose);background:var(--rose-soft)}
 .match button.done{box-shadow:none;background:var(--teal-soft);color:var(--teal);opacity:.75}
 .match button.no{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 /* quiz answer bar */
-.nextbar{position:fixed;left:0;right:0;bottom:var(--navh,calc(58px + env(safe-area-inset-bottom)));z-index:11;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(42,44,43,.06)}
+.nextbar{position:fixed;left:0;right:0;bottom:var(--navh,calc(58px + env(safe-area-inset-bottom)));z-index:11;padding:10px 16px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,27,61,.06)}
 .nextbar>div{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .nextbar .msg{flex:1;font-weight:600;line-height:1.25;min-width:0}
 .nextbar .msg .en{font-weight:400}
@@ -268,13 +273,13 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 .lesson small{font-size:calc(14px*var(--fs));opacity:.95}
 .lesson .en{color:#fff;opacity:.9}
 .lesson .st{grid-row:span 2;font:700 calc(15px*var(--fs))/1 var(--head);background:rgba(255,255,255,.25);border-radius:99px;padding:8px 12px;white-space:nowrap}
-.lesson.soon{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;padding:14px 18px}
+.lesson.soon{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);cursor:default;padding:14px 18px}
 .lesson.soon b{font-size:calc(16px*var(--fs));color:var(--ink)}
 .lesson.soon .st{background:var(--sky-soft);color:var(--sky)}
 .ldots{display:flex;gap:6px;margin:2px 0 14px}
 .ldots i{flex:1;height:5px;border-radius:99px;background:var(--sky-soft)}
 .ldots i.on{background:var(--rose-2)}
-.lcard{background:var(--card);border-radius:24px;padding:22px 18px;box-shadow:0 2px 0 var(--line);min-height:380px;touch-action:pan-y}
+.lcard{background:var(--card);border-radius:24px;padding:22px 18px;box-shadow:var(--sh);min-height:380px;touch-action:pan-y}
 .lcard .lic{font-size:calc(38px*var(--fs));line-height:1}
 .lcard h3{font:700 calc(26px*var(--fs))/1.15 var(--head);margin:12px 0 10px}
 .lcard h3 .en{font-size:calc(15px*var(--fs));font-weight:400;letter-spacing:0;margin-top:4px}
@@ -298,9 +303,8 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 .lcomp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:calc(13px*var(--fs));line-height:1.3;font-weight:600}
 .lcomp div{background:var(--sky-soft);color:var(--sky);border-radius:14px;padding:12px 4px;display:grid;place-items:center;overflow-wrap:break-word}
 .lcomp .me{background:var(--rose-2);color:#fff;font:700 calc(22px*var(--fs))/1 var(--head)}
-.lesson[data-t=S]{background:#2b6f69}.lesson[data-t=H]{background:#9c4d47}.lesson[data-t=G]{background:#46646a}.lesson[data-t=K]{background:#a33f59}
 .kls{display:grid;gap:10px}
-.kl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line);font-size:calc(15px*var(--fs));line-height:1.45}
+.kl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);font-size:calc(15px*var(--fs));line-height:1.45}
 .kl i{font-style:normal;font-size:calc(26px*var(--fs));line-height:1}.kl b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head);color:var(--sand);margin-bottom:3px}
 .hooks{display:grid;gap:8px}.hook{background:var(--teal-soft);border-radius:16px;padding:12px 14px;font-size:calc(15px*var(--fs));line-height:1.45;font-weight:600}.hook .en{font-weight:400}
 .gl{background:var(--sky-soft);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:calc(15px*var(--fs));line-height:1.45}.gl b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head);color:var(--sky);margin-bottom:2px}
@@ -315,71 +319,177 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 
 .hgap{display:none}
 .fspanel{max-width:760px;margin:4px auto 0;padding:0 16px}
-.fspanel>div{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 1px 0 var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fspanel>div{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .fspanel button{border:0;border-radius:12px;background:var(--sky-soft);color:var(--sky);min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--head);font-weight:600;line-height:1}
 .fspanel button span{font:500 11px/1 var(--body)}
 .fspanel button[aria-pressed="true"]{background:var(--teal);color:var(--card)}
+
+/* ===== redesign: header, home, discover, sheet, motion ===== */
+header{position:sticky;top:0;z-index:9;max-width:none;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
+header>.hin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;width:100%}
+header .hin>div{flex:1;min-width:0}
+body.scrolled header{border-bottom-color:var(--line)}
+.setbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;color:var(--teal)}
+.setbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs{background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
+.big-t{font-size:calc(34px*var(--fs));font-weight:700;margin:6px 0 2px}
+.big-t .en{font-size:calc(15px*var(--fs));font-weight:400;margin-top:4px}
+.sub-t{color:var(--mute);margin:0 0 16px;font-size:calc(15px*var(--fs))}
+/* continue card – the one bold moment */
+.cont{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:#1f3f99;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cont::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M0 12h12V0M24 0v12h12V0M48 12H36M0 36h12v12M24 48V36h12v12M48 36H36M12 12v24M36 12v24M12 24h24'/%3E%3C/g%3E%3C/svg%3E")}
+.cont>*{position:relative}
+.cont small{display:block;font-size:calc(13px*var(--fs));opacity:.8;font-weight:500}
+.cont b{display:block;font:700 calc(21px*var(--fs))/1.2 var(--head);margin:4px 0 2px}
+.cont .en{color:#fff;opacity:.8}
+.cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#1f3f99;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
+.cring{width:76px;height:76px;position:relative}
+.cring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cring circle{fill:none;stroke-width:7}
+.cring .tr{stroke:rgba(255,255,255,.22)}.cring .pr{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1)}
+.cring span{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(18px*var(--fs))/1 var(--head)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.quick button{min-width:0;overflow-wrap:anywhere;border:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px;text-align:left;min-height:64px;display:flex;gap:10px;align-items:center}
+.quick i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;flex:none;font-size:18px}
+.quick b{display:block;font:600 calc(15px*var(--fs))/1.2 var(--head)}
+.quick .en{font-size:calc(12px*var(--fs))}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 12px}
+.sec-h h2{font-size:calc(22px*var(--fs))}
+.sec-h .en{font-size:calc(13px*var(--fs))}
+/* topic carousel */
+.tcar{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
+.tcar::-webkit-scrollbar{display:none}
+.tc{scroll-snap-align:start;background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tc .tl1{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;flex:1}
+.badge{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:calc(24px*var(--fs));box-shadow:inset 0 0 0 1px var(--line)}
+.tc b{font:600 calc(18px*var(--fs))/1.2 var(--head)}
+.tc .en{font-size:calc(13px*var(--fs))}
+.tc .meta{font-size:calc(13px*var(--fs));color:var(--teal);font-weight:600}
+.tc .meta.done{color:var(--ok)}
+.tc .tl2{border:0;background:var(--sky-soft);border-radius:14px;padding:10px 12px;text-align:left;display:grid;gap:6px;font-size:calc(13px*var(--fs));color:var(--mute)}
+.tc .tl2 span{display:flex;justify-content:space-between}
+.tc .tl2 em{font-style:normal;color:var(--teal);font-weight:600}
+.dotsr{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.dotsr i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+.dotsr i.on{background:var(--teal);width:16px;border-radius:99px}
+/* discover */
+.dgrp{margin:22px 0 10px;font-size:calc(15px*var(--fs));color:var(--mute);font-weight:600}
+.dgrp:first-of-type{margin-top:8px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dt{min-width:0;overflow-wrap:break-word;hyphens:auto;border:0;background:var(--card);box-shadow:var(--sh);border-radius:20px;padding:14px;text-align:left;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.dt i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:calc(21px*var(--fs))}
+.dt b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head)}
+.dt .en{font-size:calc(12px*var(--fs));margin-top:2px}
+/* settings sheet */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(11,18,41,.38);animation:fade .2s}
+.sheet-in{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet-in:focus{outline:none}
+.sheet-in::before{content:"";display:block;width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-h h2{font-size:calc(22px*var(--fs))}
+.sgrp{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px;margin-bottom:12px;font-size:calc(14px*var(--fs))}
+.sgrp>b{display:block;font:600 calc(15px*var(--fs))/1.2 var(--head);margin-bottom:10px}
+.sgrp p{margin:0 0 8px;color:var(--mute)}.sgrp p:last-child{margin:0}
+.fsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fsrow button{border:0;border-radius:12px;background:var(--sky-soft);color:var(--sky);min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;line-height:1}
+.fsrow button span{font:500 11px/1 var(--body)}
+.fsrow button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;width:100%;padding:0;text-align:left;min-height:44px}
+.swrow .en{font-size:calc(12px*var(--fs))}
+.sw{flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.swrow[aria-pressed="true"] .sw{background:var(--teal-2)}
+.swrow[aria-pressed="true"] .sw::after{transform:translateX(20px)}
+.xbtn{border:0;width:36px;height:36px;border-radius:50%;background:var(--sky-soft);color:var(--sky);font-size:18px}
+/* motion */
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+.view.on{animation:vin .22s ease-out}
+.btn,.dt,.tc button,.quick button,.cont .gob,.opt,.mode,.setbtn,.trow{transition:transform .12s ease}
+.btn:active,.dt:active,.tc button:active,.quick button:active,.cont .gob:active,.opt:not(:disabled):active,.mode:active,.setbtn:active{transform:scale(.97)}
+.mode{box-shadow:var(--sh)}
+@media (min-width:560px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e57b92"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
+<header><div class="hin">
+  <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f3f99"/><path d="M13 7.5h6v5.5h5.5v6H19v5.5h-6V19H7.5v-6H13z" fill="#fff"/></svg>
   <div><h1>Grundkenntnistest</h1><small>Kanton Zürich</small></div>
-  <span class="hgap"></span>
-  <button class="fsbtn" id="fsBtn" aria-expanded="false" aria-controls="fsPanel" aria-label="Schriftgrösse">A<small>A</small></button>
-  <button class="hbtn" id="enBtn" aria-pressed="true" aria-label="Englische Hilfe ein/aus">EN</button>
-</header>
-<div class="fspanel" id="fsPanel" hidden><div role="group" aria-label="Schriftgrösse">
-  <button data-fs="0.9"><b style="font-size:14px">A</b><span>Klein</span></button>
-  <button data-fs="1"><b style="font-size:17px">A</b><span>Normal</span></button>
-  <button data-fs="1.15"><b style="font-size:20px">A</b><span>Gross</span></button>
-  <button data-fs="1.3"><b style="font-size:23px">A</b><span>Sehr gross</span></button>
-</div></div>
+  <button class="setbtn" id="setBtn" aria-haspopup="dialog" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+</div></header>
+
+<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div>
+ <div class="sheet-in" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="sheet-h"><h2 id="sheetT">Einstellungen</h2><button class="xbtn" data-close aria-label="Schliessen">✕</button></div>
+  <div class="sgrp"><b>Schriftgrösse<span class="en">Text size</span></b>
+   <div class="fsrow" id="fsPanel" role="group" aria-label="Schriftgrösse">
+    <button data-fs="0.9"><b style="font-size:14px">A</b><span>Klein</span></button>
+    <button data-fs="1"><b style="font-size:17px">A</b><span>Normal</span></button>
+    <button data-fs="1.15"><b style="font-size:20px">A</b><span>Gross</span></button>
+    <button data-fs="1.3"><b style="font-size:23px">A</b><span>Sehr gross</span></button>
+   </div></div>
+  <div class="sgrp"><button class="swrow" id="enBtn" aria-pressed="true"><span><b>Englische Hilfe</b><span class="en">Show English translations</span></span><span class="sw" aria-hidden="true"></span></button></div>
+  <div class="sgrp"><b>Als App installieren<span class="en">Install as an app</span></b>
+   <p>iPhone: Safari → Teilen → «Zum Home-Bildschirm». Mac: Safari → Ablage → «Zum Dock hinzufügen». Funktioniert offline.<span class="en">Safari → Share → Add to Home Screen (iPhone), or File → Add to Dock (Mac). Works offline.</span></p></div>
+  <div class="sgrp"><b>Quelle<span class="en">Source</span></b>
+   <p>Fragen 1:1 aus der offiziellen <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">Fragenliste des Kantons Zürich</a> (Stand 15.05.2025). Inoffizielle Lernhilfe.<span class="en">Questions taken word for word from the canton's official list. Unofficial study aid.</span></p></div>
+ </div>
+</div>
 
 <main>
 <!-- EXPLORE -->
 <section class="view" id="v-explore">
  <div id="home">
-  <div class="hero">
-    <div class="ring" id="ring"></div>
-    <div><h2>Grüezi!</h2><p id="heroTxt"></p></div>
+  <h2 class="big-t">Grüezi!</h2>
+  <p class="sub-t" id="heroTxt"></p>
+  <div class="cont" id="cont"></div>
+  <div class="quick">
+    <button data-go="cards"><i>🃏</i><span><b>Karten</b><span class="en">Flashcards</span></span></button>
+    <button data-go="exam"><i>📋</i><span><b>Probeprüfung</b><span class="en">Mock exam</span></span></button>
   </div>
-  <div class="row go"><button class="btn" data-go="cards">Karten lernen<span class="en">Study cards</span></button><button class="btn rose" data-go="exam">Probeprüfung<span class="en">Mock exam</span></button></div>
-
-  <h2 class="sec-t">Lernen<span class="en">Learn – read first, then check</span></h2>
-  <div class="lessons" id="lessonList"></div>
-
-  <h2 class="sec-t">Deine Themen<span class="en">Your topics</span></h2>
-  <div class="card topics" id="topicList"></div>
-
-  <h2 class="sec-t">Entdecken<span class="en">Explore</span></h2>
-  <div class="tiles">
-    <button class="tile-b t-rose" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><span class="en">How it works</span></span></button>
-    <button class="tile-b t-rose" data-p="zahlen"><i>🔢</i><span><b>Zahlen</b><span class="en">Key numbers</span></span></button>
-    <button class="tile-b t-rose" data-p="macht"><i>🏛️</i><span><b>Wer macht was?</b><span class="en">Who does what</span></span></button>
-    <button class="tile-b t-rose" data-p="direkt"><i>✋</i><span><b>Initiative &amp; Referendum</b><span class="en">Direct democracy</span></span></button>
-    <button class="tile-b t-teal" data-p="schweiz"><i>🏔️</i><span><b>Die Schweiz</b><span class="en">The country</span></span></button>
-    <button class="tile-b t-teal" data-p="stadt"><i>🏙️</i><span><b>Stadt Zürich</b><span class="en">The city</span></span></button>
-    <button class="tile-b t-teal" data-p="zuerich"><i>🌊</i><span><b>Kanton Zürich</b><span class="en">The canton</span></span></button>
-    <button class="tile-b t-teal" data-p="langnau"><i>🏡</i><span><b>Langnau am Albis</b><span class="en">My Gemeinde</span></span></button>
-    <button class="tile-b t-teal" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
-    <button class="tile-b t-teal" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
-    <button class="tile-b t-sand" data-p="vorsorge"><i>🏦</i><span><b>3 Säulen</b><span class="en">Pensions</span></span></button>
-    <button class="tile-b t-sand" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
-    <button class="tile-b t-sand" data-p="klatsch"><i>🍵</i><span><b>Klatsch</b><span class="en">Gossip facts</span></span></button>
-    <button class="tile-b t-sand" data-p="wer"><i>🎭</i><span><b>Wer ist wer?</b><span class="en">Matching game</span></span></button>
-    <button class="tile-b t-sand" data-p="notruf"><i>🚑</i><span><b>Notruf</b><span class="en">Emergency</span></span></button>
-  </div>
-
-  <div class="foot">
-    <p><b>Als App installieren:</b> iPhone: Safari → Teilen → «Zum Home-Bildschirm». Mac: Safari → Ablage → «Zum Dock hinzufügen».<span class="en">Install: Safari → Share → Add to Home Screen (iPhone), or File → Add to Dock (Mac). Works offline.</span></p>
-    <p>Fragen 1:1 aus der offiziellen <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">Fragenliste des Kantons Zürich</a> (Stand 15.05.2025). Inoffizielle Lernhilfe.<span class="en">Questions taken word for word from the canton's official list. Unofficial study aid.</span></p>
-  </div>
+  <div class="sec-h"><h2>Deine Themen<span class="en">Lesson first, then the questions</span></h2></div>
+  <div class="tcar" id="topicList"></div>
+  <div class="dotsr" id="tDots" aria-hidden="true"></div>
  </div>
 
- <div id="pages" hidden>
-  <button class="back" id="pgBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Übersicht</button>
+</section>
+
+<section class="view" id="v-disc">
+  <h2 class="big-t">Entdecken<span class="en">Explore – short reads, no test</span></h2>
+  <h3 class="dgrp">Politik &amp; Staat<span class="en">Politics</span></h3>
+  <div class="dgrid">
+    <button class="dt" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><span class="en">How it works</span></span></button>
+    <button class="dt" data-p="macht"><i>🏛️</i><span><b>Wer macht was?</b><span class="en">Who does what</span></span></button>
+    <button class="dt" data-p="direkt"><i>✋</i><span><b>Initiative &amp; Referendum</b><span class="en">Direct democracy</span></span></button>
+    <button class="dt" data-p="zahlen"><i>🔢</i><span><b>Zahlen</b><span class="en">Key numbers</span></span></button>
+    <button class="dt" data-p="vorsorge"><i>🏦</i><span><b>3 Säulen</b><span class="en">Pensions</span></span></button>
+  </div>
+  <h3 class="dgrp">Land &amp; Orte<span class="en">Places</span></h3>
+  <div class="dgrid">
+    <button class="dt" data-p="schweiz"><i>🏔️</i><span><b>Die Schweiz</b><span class="en">The country</span></span></button>
+    <button class="dt" data-p="zuerich"><i>🌊</i><span><b>Kanton Zürich</b><span class="en">The canton</span></span></button>
+    <button class="dt" data-p="stadt"><i>🏙️</i><span><b>Stadt Zürich</b><span class="en">The city</span></span></button>
+    <button class="dt" data-p="langnau"><i>🏡</i><span><b>Langnau am Albis</b><span class="en">My Gemeinde</span></span></button>
+  </div>
+  <h3 class="dgrp">Alltag &amp; Kultur<span class="en">Everyday life &amp; culture</span></h3>
+  <div class="dgrid">
+    <button class="dt" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
+    <button class="dt" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
+    <button class="dt" data-p="klatsch"><i>🍵</i><span><b>Klatsch</b><span class="en">Gossip facts</span></span></button>
+    <button class="dt" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
+    <button class="dt" data-p="wer"><i>🎭</i><span><b>Wer ist wer?</b><span class="en">Matching game</span></span></button>
+    <button class="dt" data-p="notruf"><i>🚑</i><span><b>Notruf</b><span class="en">Emergency</span></span></button>
+  </div>
+</section>
+
+<section class="view" id="v-page">
+ <div id="pages">
+  <button class="back" id="pgBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Zurück</button>
 
   <article class="pg" id="p-lesson" hidden>
     <div class="ldots" id="lDots"></div>
@@ -448,9 +558,9 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
   <article class="pg" id="p-schweiz" hidden>
     <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
     <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
-    <div class="lbar"><span style="width:60%;background:#6aaea8">Alpen 60%</span><span style="width:30%;background:#e57b92">Mittelland 30%</span><span style="width:10%;background:#a8c0c1;color:#2a2c2b">Jura</span></div>
+    <div class="lbar"><span style="width:60%;background:#4a72c4">Alpen 60%</span><span style="width:30%;background:#1f3f99">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
     <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
-    <div class="lbar"><span style="width:62%;background:#e57b92">Deutsch</span><span style="width:23%;background:#6aaea8">Franz.</span><span style="width:8%;background:#efb0ab;color:#2a2c2b">It.</span><span style="width:7%;background:#a8c0c1"></span></div>
+    <div class="lbar"><span style="width:62%;background:#1f3f99">Deutsch</span><span style="width:23%;background:#4a72c4">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
     <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
     <h3>Nachbarn<span class="en">Neighbours</span></h3>
     <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
@@ -667,6 +777,7 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Start</button>
+  <button role="tab" data-v="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Entdecken</button>
   <button role="tab" data-v="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Karten</button>
   <button role="tab" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Quiz</button>
   <button role="tab" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suchen</button>

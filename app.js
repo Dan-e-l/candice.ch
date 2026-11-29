@@ -96,43 +96,65 @@ function setFs(v) {
   document.querySelectorAll('#fsPanel [data-fs]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fs === v));
   if (window.syncNavH) syncNavH();
 }
-$('#fsBtn').onclick = () => { const p = $('#fsPanel'); p.hidden = !p.hidden; $('#fsBtn').setAttribute('aria-expanded', !p.hidden); };
+/* ---------- settings sheet ---------- */
+function sheet(on) { $('#sheet').hidden = !on; if (on) $('#sheet .sheet-in').focus(); else $('#setBtn').focus(); }
+$('#setBtn').onclick = () => sheet(true);
+$('#sheet').onclick = e => { if (e.target.closest('[data-close]')) sheet(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) sheet(false); });
+window.addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 4), { passive: true });
 $('#fsPanel').onclick = e => { const b = e.target.closest('[data-fs]'); if (b) setFs(b.dataset.fs); };
 setFs(store.get('gkt-fs', 1));
 window.syncNavH = () => document.documentElement.style.setProperty('--navh', $('nav.tabs').offsetHeight + 'px');
 window.addEventListener('resize', syncNavH); syncNavH();
 
 /* ---------- tabs ---------- */
+let pageFrom = 'explore', skipPop = false;
+const setView = v => document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
 function show(v) {
-  document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
+  if (!['explore', 'disc', 'cards', 'quiz', 'list'].includes(v)) v = 'explore';
+  if (history.state && history.state.p) { skipPop = true; history.back(); }
+  setView(v); document.body.classList.remove('has-lnav');
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   store.set('gkt-view', v); window.scrollTo(0, 0);
-  if (v !== 'explore') document.body.classList.remove('has-lnav');
-  if (v === 'explore') { if (!$('#pages').hidden && history.state && history.state.p) history.back(); else openPage(null, true); renderExplore(); }
+  if (v === 'explore') renderExplore();
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
 
 /* ---------- explore ---------- */
-function renderExplore() {
-  const learned = ALL.filter(isLearned).length, p = learned / Q.length, C = 2 * Math.PI * 54;
-  $('#ring').innerHTML = `<svg viewBox="0 0 132 132" aria-hidden="true"><circle class="tr" cx="66" cy="66" r="54"/><circle class="pr" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b>${Math.round(p * 100)}%</b><small>gelernt</small></div>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('#ring .pr'); if (c) c.style.strokeDashoffset = C * (1 - Math.max(p, learned ? .01 : 0)); }));
-  $('#heroTxt').innerHTML = learned || missed.size
-    ? `${learned} von ${Q.length} Fragen sitzen.${missed.size ? ` ${missed.size} zum Wiederholen.` : ''}<span class="en">${learned} of ${Q.length} questions learned.</span>`
-    : `350 Fragen. Fang mit den Karten an.<span class="en">350 questions. Start with the cards.</span>`;
-  renderLessons();
-  $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
-    const ids = byTopic(k), kn = ids.filter(isLearned).length;
-    return `<button class="trow" data-t="${k}" aria-label="${t.de}: Karten lernen"><div class="ic">${t.ic}</div><div><b>${t.de}</b><span class="en">${t.en}</span></div><div class="ct">${kn}/${ids.length} <span class="go-ar">›</span></div><div class="bar"><i style="width:${kn / ids.length * 100}%"></i></div></button>`;
-  }).join('');
+function nextStep() {
+  const l = LESSONS.find(x => !lessonsDone.has(x.id));
+  if (l) return { k: lessonsDone.size ? 'Nächste Lektion' : 'Hier starten', ke: lessonsDone.size ? 'Next lesson' : 'Start here', t: `${TOPICS[l.topic].ic} ${l.title[0]}`, te: `${l.title[1]} · ${l.cards.length} cards`, b: 'Lektion lesen', go: () => lessonOpen(l.id) };
+  if (missed.size) return { k: 'Wiederholen', ke: 'Review', t: `${missed.size} Fehler üben`, te: `${missed.size} questions you got wrong`, b: 'Jetzt üben', go: () => { show('quiz'); startQuiz('normal', [...missed]); } };
+  const left = Q.length - ALL.filter(isLearned).length;
+  if (left) return { k: 'Weiter mit Karten', ke: 'Keep going', t: `${left} Fragen offen`, te: `${left} questions to learn`, b: 'Karten lernen', go: () => show('cards') };
+  return { k: 'Alles gelernt', ke: 'All learned', t: 'Bereit für die Prüfung', te: 'Ready for the exam', b: 'Probeprüfung', go: () => { show('quiz'); setMode('exam'); examIntro(); } };
 }
+function renderExplore() {
+  const learned = ALL.filter(isLearned).length, p = learned / Q.length, C = 2 * Math.PI * 32, n = nextStep();
+  $('#heroTxt').innerHTML = learned || missed.size
+    ? `${learned} von ${Q.length} Fragen sitzen.<span class="en">${learned} of ${Q.length} questions learned.</span>`
+    : `350 Fragen, 5 Themen. Lies zuerst eine Lektion.<span class="en">350 questions, 5 topics. Read a lesson first.</span>`;
+  $('#cont').innerHTML = `<div><small>${n.k}<span class="en">${n.ke}</span></small><b>${n.t}</b><span class="en">${n.te}</span></div>
+    <div class="cring" aria-label="${Math.round(p * 100)}% gelernt"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="tr" cx="38" cy="38" r="32"/><circle class="pr" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span>${Math.round(p * 100)}%</span></div>
+    <button class="gob">${n.b}</button>`;
+  $('#cont .gob').onclick = n.go;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('#cont .pr'); if (c) c.style.strokeDashoffset = C * (1 - Math.max(p, learned ? .02 : 0)); }));
+  $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
+    const ids = byTopic(k), kn = ids.filter(isLearned).length, l = LESSONS.find(x => x.topic === k), done = l && lessonsDone.has(l.id);
+    return `<div class="tc"><button class="tl1" ${l ? `data-l="${l.id}"` : `data-t="${k}"`}><span class="badge">${t.ic}</span><span><b>${t.de}</b><span class="en">${t.en}</span></span>
+      <span class="meta${done ? ' done' : ''}">${l ? (done ? '✓ Lektion gelesen' : `Lektion · ${l.cards.length} Karten · ca. ${Math.ceil(l.cards.length * .6)} Min`) : ''}</span></button>
+      <button class="tl2" data-t="${k}" aria-label="${t.de}: Karten lernen"><span>Fragen<em>${kn}/${ids.length} ›</em></span><span class="bar"><i style="width:${kn / ids.length * 100}%"></i></span></button></div>`;
+  }).join('');
+  $('#tDots').innerHTML = Object.keys(TOPICS).map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+}
+$('#topicList').addEventListener('scroll', () => {
+  const el = $('#topicList'), c = el.children, w = c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 1;
+  const i = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? c.length - 1 : Math.round(el.scrollLeft / w);
+  [...$('#tDots').children].forEach((d, j) => d.classList.toggle('on', j === i));
+}, { passive: true });
 /* ---------- lessons ---------- */
 let lessonsDone = new Set(store.get('gkt-lessons', []));
 let LS = null;
-function renderLessons() {
-  $('#lessonList').innerHTML = LESSONS.map(l => `<button class="lesson" data-l="${l.id}" data-t="${l.topic}"><span><b>${TOPICS[l.topic].ic} ${l.title[0]}</b><span class="en">${l.title[1]}</span></span><span class="st">${lessonsDone.has(l.id) ? '✓ gelesen' : `${l.cards.length} Karten`}</span><small>${TOPICS[l.topic].de} · ca. ${Math.ceil(l.cards.length * .6)} Min</small></button>`).join('')
-    + LESSON_SOON.map(([k, n]) => `<div class="lesson soon"><span><b>${TOPICS[k].ic} ${n}</b></span><span class="st">bald</span></div>`).join('');
-}
 function lessonOpen(id) { LS = { l: LESSONS.find(x => x.id === id), i: 0 }; openPage('lesson'); lessonRender(); }
 function lessonRender() {
   const { l, i } = LS, n = l.cards.length, end = i === n;
@@ -149,7 +171,6 @@ function lessonRender() {
   $('#lPrev').textContent = i ? 'Zurück' : 'Übersicht';
   window.scrollTo(0, 0);
 }
-$('#lessonList').onclick = e => { const b = e.target.closest('[data-l]'); if (b) lessonOpen(b.dataset.l); };
 $('#lNext').onclick = () => {
   if (LS.i < LS.l.cards.length) { LS.i++; return lessonRender(); }
   const ids = shuffle(LS.l.q).slice(0, 5); show('quiz'); startQuiz('normal', ids);
@@ -161,17 +182,27 @@ $('#lPrev').onclick = () => { if (LS.i) { LS.i--; lessonRender(); } else $('#pgB
     if (dx < -50) $('#lNext').click(); else if (dx > 50 && LS.i) $('#lPrev').click(); }, { passive: true }); })();
 
 function openPage(id, fromHistory) {
-  if (id && !fromHistory) history.pushState({ p: id }, '');
-  $('#home').hidden = !!id; $('#pages').hidden = !id;
-  document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
+  if (id) {
+    const cur = document.querySelector('.view.on');
+    if (!fromHistory) { if (cur && cur.id !== 'v-page') pageFrom = cur.id.slice(2); history.pushState({ p: id }, ''); }
+    setView('page');
+    document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
+  } else { setView(pageFrom); if (pageFrom === 'explore') renderExplore(); }
   document.body.classList.toggle('has-lnav', id === 'lesson');
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPage(b.dataset.p));
 $('#pgBack').onclick = () => history.state && history.state.p ? history.back() : openPage(null);
-window.addEventListener('popstate', e => { if ($('#v-explore').classList.contains('on')) openPage(e.state && e.state.p || null, true); });
+window.addEventListener('popstate', e => {
+  if (skipPop) { skipPop = false; return; }
+  const p = e.state && e.state.p;
+  if (p) openPage(p, true); else if ($('#v-page').classList.contains('on')) openPage(null, true);
+});
 // 5: topic rows open flashcards for that topic
-$('#topicList').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; $('#fcTopic').value = b.dataset.t; fcBuild(true); show('cards'); };
+$('#topicList').onclick = e => {
+  const l = e.target.closest('[data-l]'); if (l) return lessonOpen(l.dataset.l);
+  const b = e.target.closest('[data-t]'); if (!b) return; $('#fcTopic').value = b.dataset.t; fcBuild(true); show('cards');
+};
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
   if (b.dataset.go === 'exam') { show('quiz'); setMode('exam'); examIntro(); } else show(b.dataset.go);
 });
@@ -459,5 +490,6 @@ function renderList() {
 $('#slQ').oninput = renderList; $('#slTopic').onchange = renderList; renderList();
 
 /* ---------- boot ---------- */
+if (history.state && history.state.p) history.replaceState(null, '');
 show(store.get('gkt-view', 'explore'));
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
