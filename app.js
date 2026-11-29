@@ -190,7 +190,11 @@ const ACR = [
   ['ZGP', 'Seen im Kanton ZH', ['Zürichsee', 'Greifensee', 'Pfäffikersee']],
   ['SLA', 'Flüsse', ['Sihl', 'Limmat', 'Aare']],
   ['ZWU', 'Grösste Städte ZH', ['Zürich', 'Winterthur', 'Uster']],
-  ['GEA', 'Käse', ['Gruyère', 'Emmentaler', 'Appenzeller']]
+  ['GEA', 'Käse', ['Gruyère', 'Emmentaler', 'Appenzeller']],
+  ['DEFÖR', 'Wiener Kongress 1815: Neutralität', ['Deutschland', 'England', 'Frankreich', 'Österreich', 'Russland']],
+  ['OZS', 'Gesetzbücher', ['OR (Obligationenrecht)', 'ZGB (Zivilgesetzbuch)', 'StGB (Strafgesetzbuch)']],
+  ['UAP', 'Hügel am Zürichsee', ['Uetliberg', 'Albis', 'Pfannenstiel']],
+  ['KPS', 'Schule: 11 Jahre', ['Kindergarten 2', 'Primar 6', 'Sekundar 3']]
 ];
 function renderAcr() {
   const test = $('#acrTest').checked;
@@ -397,11 +401,58 @@ addMissedOption();
 
 /* ---------- study list ---------- */
 topicOptions($('#slTopic'));
+const GLOSS = [
+  ['Bund', 'der Staat Schweiz als Ganzes (oberste Ebene)', 'the federal state'],
+  ['Kanton', 'einer der 26 Gliedstaaten der Schweiz', 'one of the 26 member states'],
+  ['Gemeinde', 'unterste politische Ebene, z. B. Stadt Zürich oder Uster', 'municipality'],
+  ['Eidgenossenschaft', 'anderer Name für die Schweiz (lateinisch: Confoederatio Helvetica, CH)', 'Swiss Confederation'],
+  ['Föderalismus', 'Macht ist auf Bund, Kantone und Gemeinden verteilt', 'federalism'],
+  ['Gewaltenteilung', 'Legislative, Exekutive und Judikative sind getrennt', 'separation of powers'],
+  ['Nationalrat', 'grosse Kammer des Parlaments, 200 Sitze, vertritt das Volk', 'National Council'],
+  ['Ständerat', 'kleine Kammer, 46 Sitze, vertritt die Kantone', 'Council of States'],
+  ['Bundesversammlung', 'Nationalrat und Ständerat zusammen (246)', 'Federal Assembly'],
+  ['Bundesrat', 'Regierung der Schweiz, 7 Mitglieder', 'Federal Council'],
+  ['Kollegialitätsprinzip', 'der Bundesrat entscheidet gemeinsam und tritt geschlossen auf', 'collegiality'],
+  ['Kantonsrat', 'Parlament des Kantons Zürich, 180 Sitze', 'cantonal parliament'],
+  ['Regierungsrat', 'Regierung des Kantons, 7 Mitglieder, vom Volk gewählt', 'cantonal government'],
+  ['Gemeinderat', 'in der Stadt Zürich das Parlament (125); in vielen Gemeinden die Regierung', 'city parliament / municipal council'],
+  ['Stadtrat', 'Regierung der Stadt Zürich, 9 Mitglieder', 'city government'],
+  ['Gemeindeversammlung', 'Versammlung der Stimmberechtigten in kleinen Gemeinden', 'municipal assembly'],
+  ['Initiative', 'Volk verlangt eine Verfassungsänderung, 100 000 Unterschriften', 'popular initiative'],
+  ['Referendum', 'Volk stimmt über ein neues Gesetz ab, 50 000 Unterschriften', 'referendum'],
+  ['Petition', 'Bittschrift an eine Behörde, darf jede Person einreichen', 'petition'],
+  ['Volksmehr', 'Mehrheit der Stimmenden in der ganzen Schweiz', 'popular majority'],
+  ['Ständemehr', 'Mehrheit der Kantone', 'majority of cantons'],
+  ['Stimmrecht', 'Recht, bei Abstimmungen mitzumachen', 'right to vote on issues'],
+  ['Wahlrecht', 'Recht, Personen zu wählen und gewählt zu werden', 'right to elect'],
+  ['Milizsystem', 'Bürger übernehmen öffentliche Aufgaben neben dem Beruf', 'citizen militia/volunteer system'],
+  ['AHV', 'Alters- und Hinterlassenenversicherung, 1. Säule', 'state pension'],
+  ['IV', 'Invalidenversicherung', 'disability insurance'],
+  ['ALV', 'Arbeitslosenversicherung', 'unemployment insurance'],
+  ['Pensionskasse', 'berufliche Vorsorge (BVG), 2. Säule', 'occupational pension'],
+  ['Ergänzungsleistungen', 'Zusatzgeld, wenn AHV oder IV nicht zum Leben reicht', 'supplementary benefits'],
+  ['Sozialhilfe', 'Hilfe der Gemeinde in einer Notlage', 'social assistance'],
+  ['RAV', 'Regionales Arbeitsvermittlungszentrum', 'job centre'],
+  ['Einwohnerkontrolle', 'Amt der Gemeinde für An- und Abmeldung', 'residents\' registration office'],
+  ['Zivilstandsamt', 'Amt für Geburt, Heirat und Tod', 'civil registry office'],
+  ['Zunft', 'traditionelle Handwerkervereinigung, wichtig am Sechseläuten', 'guild'],
+  ['Böögg', 'Schneemann-Figur, die am Sechseläuten verbrannt wird', 'snowman effigy'],
+  ['Chilbi', 'Jahrmarkt mit Bahnen und Ständen', 'funfair'],
+  ['Röstigraben', 'kulturelle Grenze zwischen Deutsch- und Westschweiz', 'German/French cultural divide'],
+  ['Romandie', 'französischsprachige Schweiz, auch Welschland', 'French-speaking Switzerland'],
+  ['Bezirk', 'Verwaltungseinheit zwischen Kanton und Gemeinde (Zürich: 12)', 'district']
+];
+const glItem = ([t, d, e]) => `<div class="gl"><b>${esc(t)}</b>${esc(d)}<span class="en">${esc(e)}</span></div>`;
+$('#glList').innerHTML = GLOSS.map(glItem).join('');
 function renderList() {
   const term = $('#slQ').value.trim().toLowerCase();
   const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i]) + ' ' + ((EN(i) || [''])[0]) + ' ' + answerEn(i)).toLowerCase().includes(term));
   const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return s.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
+  const gh = term ? GLOSS.filter(g => (g[0] + ' ' + g[1] + ' ' + g[2]).toLowerCase().includes(term)).slice(0, 4) : [];
+  $('#glHits').innerHTML = gh.length ? `<p class="muted" style="margin:12px 0 6px">Begriffe<span class="en">Terms</span></p>` + gh.map(glItem).join('') : '';
+  $('#glAll').hidden = !!term;
   $('#slCount').textContent = ids.length ? `${ids.length} Fragen` : '';
+  if (!ids.length && gh.length) { $('#sl').innerHTML = ''; return; }
   if (!ids.length) { $('#sl').innerHTML = `<div class="empty"><b>Nichts gefunden</b>Versuch ein anderes Wort oder «Alle Themen».<span class="en">Nothing found – try another word.</span></div>`; return; }
   $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="pill lv-${q[0][1]}">${TOPICS[q[0][0]].ic} ${LEVELS[q[0][1]][0]}</span>${known.has(i) ? ' ✓' : ''}<div class="q">${hl(q[1])}${EN(i) ? `<span class="en">${hl(EN(i)[0])}</span>` : ''}</div><div class="a">→ ${hl(answerText(q))}${answerEn(i) ? `<span class="en">${hl(answerEn(i))}</span>` : ''}</div></div>`; }).join('');
 }

@@ -301,6 +301,12 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 .lcomp div{background:var(--sky-soft);color:var(--sky);border-radius:14px;padding:12px 4px;display:grid;place-items:center;overflow-wrap:break-word}
 .lcomp .me{background:var(--rose-2);color:#fff;font:800 calc(22px*var(--fs))/1 var(--head)}
 .lesson[data-t=S]{background:#2b6f69}.lesson[data-t=H]{background:#9c4d47}.lesson[data-t=G]{background:#46646a}.lesson[data-t=K]{background:#a33f59}
+.kls{display:grid;gap:10px}
+.kl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line);font-size:calc(15px*var(--fs));line-height:1.45}
+.kl i{font-style:normal;font-size:calc(26px*var(--fs));line-height:1}.kl b{display:block;font:700 calc(16px*var(--fs))/1.2 var(--head);color:var(--sand);margin-bottom:3px}
+.hooks{display:grid;gap:8px}.hook{background:var(--teal-soft);border-radius:16px;padding:12px 14px;font-size:calc(15px*var(--fs));line-height:1.45;font-weight:600}.hook .en{font-weight:400}
+.gl{background:var(--sky-soft);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:calc(15px*var(--fs));line-height:1.45}.gl b{display:block;font:700 calc(16px*var(--fs))/1.2 var(--head);color:var(--sky);margin-bottom:2px}
+.gl-d summary{cursor:pointer;font-weight:700;padding:10px 0}
 .dots7{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dots7 span{width:34px;height:34px;border-radius:50%;background:var(--rose-2)}
 .ldone{text-align:center}
@@ -356,11 +362,13 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
     <button class="tile-b t-rose" data-p="macht"><i>🏛️</i><span><b>Wer macht was?</b><span class="en">Who does what</span></span></button>
     <button class="tile-b t-rose" data-p="direkt"><i>✋</i><span><b>Initiative &amp; Referendum</b><span class="en">Direct democracy</span></span></button>
     <button class="tile-b t-teal" data-p="schweiz"><i>🏔️</i><span><b>Die Schweiz</b><span class="en">The country</span></span></button>
+    <button class="tile-b t-teal" data-p="stadt"><i>🏙️</i><span><b>Stadt Zürich</b><span class="en">The city</span></span></button>
     <button class="tile-b t-teal" data-p="zuerich"><i>🌊</i><span><b>Kanton Zürich</b><span class="en">The canton</span></span></button>
     <button class="tile-b t-teal" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
     <button class="tile-b t-teal" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
     <button class="tile-b t-sand" data-p="vorsorge"><i>🏦</i><span><b>3 Säulen</b><span class="en">Pensions</span></span></button>
     <button class="tile-b t-sand" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
+    <button class="tile-b t-sand" data-p="klatsch"><i>🍵</i><span><b>Klatsch</b><span class="en">Gossip facts</span></span></button>
     <button class="tile-b t-sand" data-p="wer"><i>🎭</i><span><b>Wer ist wer?</b><span class="en">Matching game</span></span></button>
     <button class="tile-b t-sand" data-p="notruf"><i>🚑</i><span><b>Notruf</b><span class="en">Emergency</span></span></button>
   </div>
@@ -494,7 +502,18 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
   </article>
 
   <article class="pg" id="p-esel" hidden>
-    <h2 class="ttl">Eselsbrücken<span class="en">Memory hooks – tap a letter</span></h2>
+    <h2 class="ttl">Eselsbrücken<span class="en">Memory hooks</span></h2>
+    <div class="hooks">
+      <div class="hook">117 ruft die Polizei, 118 löscht, 144 rettet.<span class="en">117 police, 118 fire, 144 ambulance.</span></div>
+      <div class="hook">Neues bringen kostet doppelt: 100 000 für eine Initiative, 50 000 für ein Referendum.<span class="en">Initiative 100 000, referendum 50 000 signatures.</span></div>
+      <div class="hook">200 + 46 = 246: Nationalrat + Ständerat = Bundesversammlung.<span class="en">Both chambers together = Federal Assembly.</span></div>
+      <div class="hook">7 – 7 – 9: Bundesrat, Regierungsrat Zürich, Stadtrat Zürich.<span class="en">Seats in the three governments.</span></div>
+      <div class="hook">Rhein nach Norden in die Nordsee, Rhone nach Süden ins Mittelmeer.<span class="en">Rhine north, Rhone south.</span></div>
+      <div class="hook">Föhn klingt wie Fön: warm und trocken wie ein Haartrockner.<span class="en">Föhn wind = hairdryer: warm and dry.</span></div>
+      <div class="hook">Zwingli und Zürich: beide mit Z.<span class="en">Zwingli reformed Zurich.</span></div>
+      <div class="hook">1291 Bündnis – 1848 Bundesstaat – 1971 Frauenstimmrecht.<span class="en">Three years to know by heart.</span></div>
+    </div>
+    <h3>Abkürzungen<span class="en">Acronyms – tap a letter</span></h3>
     <label class="chk"><input type="checkbox" id="acrTest"> Wörter verstecken<span class="en">test mode</span></label>
     <div id="acrList" style="margin-top:14px"></div>
   </article>
@@ -513,15 +532,45 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
   <article class="pg" id="p-feste" hidden>
     <h2 class="ttl">Feste<span class="en">Through the year</span></h2>
     <div class="cal">
-      <div><b>Februar</b>Fasnacht<span class="en">Carnival</span></div>
-      <div><b>April</b>Sechseläuten, der Böögg brennt<span class="en">Guild parade</span></div>
-      <div><b>1. August</b>Nationalfeiertag<span class="en">National Day</span></div>
-      <div><b>August</b>Street Parade<span class="en">Techno parade</span></div>
-      <div><b>September</b>Knabenschiessen<span class="en">Youth shooting</span></div>
-      <div><b>Herbst</b>Chilbi<span class="en">Funfair</span></div>
-      <div><b>6. Dezember</b>Samichlaus<span class="en">St Nicholas</span></div>
-      <div><b>Winter</b>Skifahren, Jassen<span class="en">Skiing, cards</span></div>
+      <div><b>Januar</b>Berchtoldstag (2.1.), Skifahren<span class="en">Ski season</span></div>
+      <div><b>Februar</b>Fasnacht mit Maskenumzügen<span class="en">Carnival</span></div>
+      <div><b>März</b>Basler Morgestraich um 4 Uhr<span class="en">Basel carnival</span></div>
+      <div><b>April</b>Sechseläuten, Ostern<span class="en">Böögg, Easter</span></div>
+      <div><b>Mai</b>1. Mai, Auffahrt<span class="en">Labour Day, Ascension</span></div>
+      <div><b>Juni</b>Pfingsten<span class="en">Whitsun</span></div>
+      <div><b>Juli</b>Züri Fäscht (alle 3 Jahre)<span class="en">City festival</span></div>
+      <div><b>August</b>1. August, Street Parade, Theater Spektakel<span class="en">National Day & more</span></div>
+      <div><b>September</b>Knabenschiessen, Bettag<span class="en">Youth shooting, day of prayer</span></div>
+      <div><b>Oktober</b>Chilbi, Weinlese<span class="en">Funfair, grape harvest</span></div>
+      <div><b>November</b>Räbeliechtli-Umzug<span class="en">Turnip-lantern parade</span></div>
+      <div><b>Dezember</b>Samichlaus (6.12.), Weihnachten<span class="en">St Nicholas, Christmas</span></div>
     </div>
+  </article>
+
+  <article class="pg" id="p-klatsch" hidden>
+    <h2 class="ttl">Klatsch<span class="en">Gossip facts – true, promised</span></h2>
+    <div class="kls">
+      <div class="kl"><i>👑</i><div><b>Chef für nur ein Jahr</b>Der Bundespräsident ist kein Chef. Er wechselt jedes Jahr und ist nur «Erster unter Gleichen».<span class="en">The President rotates every year: just first among equals.</span></div></div>
+      <div class="kl"><i>🍎</i><div><b>Tell? Wohl erfunden</b>Wilhelm Tell gab es wahrscheinlich nie. Berühmt wurde er durch Schillers Theaterstück von 1804.<span class="en">William Tell probably never existed. Schiller's 1804 play made him famous.</span></div></div>
+      <div class="kl"><i>🌭</i><div><b>Skandal-Wurst</b>1522 assen Zürcher in der Fastenzeit Würste. Zwingli verteidigte sie – der Start der Reformation in Zürich.<span class="en">In 1522 people in Zurich ate sausages during Lent. Zwingli defended them: the Reformation began.</span></div></div>
+      <div class="kl"><i>🥔</i><div><b>Kartoffeln am See</b>Im Zweiten Weltkrieg wuchsen auf dem Sechseläutenplatz Kartoffeln.<span class="en">In World War II potatoes grew on Sechseläutenplatz.</span></div></div>
+      <div class="kl"><i>🗳️</i><div><b>Appenzell, ernsthaft?</b>Appenzell Innerrhoden gab den Frauen das Stimmrecht im Kanton erst 1990 – weil das Bundesgericht es befahl.<span class="en">Appenzell Innerrhoden only let women vote in 1990, ordered by the Federal Supreme Court.</span></div></div>
+      <div class="kl"><i>☎️</i><div><b>Ein Anruf zu viel</b>Elisabeth Kopp, erste Bundesrätin (1984), trat 1989 zurück. Sie hatte ihren Mann am Telefon vor einer Untersuchung gewarnt.<span class="en">Elisabeth Kopp, the first woman in the Federal Council, resigned in 1989 after tipping off her husband by phone.</span></div></div>
+      <div class="kl"><i>🎨</i><div><b>Dada aus Zürich</b>1916 erfanden Künstler im Cabaret Voltaire in Zürich die Kunstrichtung Dada.<span class="en">Dada was invented in 1916 at the Cabaret Voltaire in Zurich.</span></div></div>
+      <div class="kl"><i>💥</i><div><b>Der Böögg als Wetterfrosch</b>Am Sechseläuten explodiert der Kopf des Böögg. Je schneller, desto schöner der Sommer – sagt man.<span class="en">At Sechseläuten the Böögg's head explodes. The faster, the nicer the summer – so they say.</span></div></div>
+    </div>
+  </article>
+
+  <article class="pg" id="p-stadt" hidden>
+    <h2 class="ttl">Stadt Zürich<span class="en">The city</span></h2>
+    <div class="lcols"><div style="background:var(--teal-soft)"><b class="big2">12</b>Kreise<span class="en">districts</span></div><div style="background:var(--teal-soft)"><b class="big2">34</b>Quartiere<span class="en">areas</span></div><div style="background:var(--teal-soft)"><b class="big2">⅓</b>ohne Schweizer Pass<span class="en">no Swiss passport</span></div></div>
+    <h3>Wer regiert die Stadt?<span class="en">Who runs the city?</span></h3>
+    <div class="lrows"><div style="background:var(--rose-soft)"><b style="color:var(--rose)">Gemeinderat · 125</b>das Parlament der Stadt<span class="en">city parliament</span></div><div style="background:var(--sky-soft)"><b style="color:var(--sky)">Stadtrat · 9</b>die Regierung, geleitet vom Stadtpräsidium<span class="en">city government, led by the mayor</span></div></div>
+    <div class="card" style="margin-top:12px;background:var(--sand-soft)">⚠️ Falle: In der Stadt ist der Gemeinderat das Parlament, nicht die Regierung.<span class="en">Trap: in the city the Gemeinderat is the parliament.</span></div>
+    <h3>Wahrzeichen<span class="en">Landmarks</span></h3>
+    <div class="lrows"><div style="background:var(--card)"><b>Grossmünster</b>Hier predigte Zwingli.<span class="en">Zwingli preached here.</span></div><div style="background:var(--card)"><b>Fraumünster</b>Kirchenfenster von Marc Chagall<span class="en">Chagall windows</span></div><div style="background:var(--card)"><b>Lindenhof</b>Hier stand das römische Kastell von Turicum.<span class="en">Site of the Roman fort</span></div><div style="background:var(--card)"><b>Uetliberg</b>der Hausberg<span class="en">the city's own mountain</span></div></div>
+    <h3>Gut zu wissen<span class="en">Good to know</span></h3>
+    <div class="chips"><span class="chip">Kreis 1 = Altstadt</span><span class="chip">Sihl fliesst in die Limmat</span><span class="chip">über 1200 Brunnen, Trinkwasser</span><span class="chip">Flughafen liegt in Kloten</span></div>
   </article>
 
   <article class="pg" id="p-wer" hidden>
@@ -600,6 +649,8 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 <section class="view" id="v-list">
   <input type="search" id="slQ" placeholder="Suchen, z. B. Ständerat, AHV, 1848" aria-label="Suchen">
   <div style="margin-top:10px"><select id="slTopic" aria-label="Thema"></select></div>
+  <details class="gl-d" id="glAll"><summary>Wörterbuch<span class="en">Glossary – all terms</span></summary><div id="glList"></div></details>
+  <div id="glHits"></div>
   <p class="muted" id="slCount"></p>
   <div id="sl"></div>
 </section>
