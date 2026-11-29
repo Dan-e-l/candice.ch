@@ -379,6 +379,11 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .rk li{counter-increment:rk;font-weight:600}
 .rk li::before{content:counter(rk) ".";color:var(--mute);font-weight:400;margin-right:6px}
 .bl{margin:0;padding-left:20px}.bl li{margin:4px 0}
+.share{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:16px;font-size:calc(15px*var(--fs))}
+.share p{margin:0 0 10px;color:var(--mute)}
+.share-url{display:block;font-weight:600;color:var(--teal);margin-bottom:10px;word-break:break-all}
+.share .bl{margin-bottom:14px;color:var(--mute)}
+.share .btn{width:100%}
 .kv{margin:0;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:0 14px}
 .kv div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .kv div:first-child{border-top:0}
@@ -444,7 +449,7 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
    </div></div>
   <div class="sgrp"><button class="swrow" id="enBtn" aria-pressed="true"><span><b>Englische Hilfe</b><span class="en">Show English translations</span></span><span class="sw" aria-hidden="true"></span></button></div>
   <div class="sgrp"><b>Als App installieren</b>
-   <p>iPhone: Safari → Teilen → «Zum Home-Bildschirm». Mac: Safari → Ablage → «Zum Dock hinzufügen». Funktioniert offline.<span class="en">Safari → Share → Add to Home Screen (iPhone), or File → Add to Dock (Mac). Works offline.</span></p></div>
+   <p>iPhone: Safari → Teilen → «Zum Home-Bildschirm». Android: Chrome → ⋮ → «Zum Startbildschirm hinzufügen». Mac: Safari → Ablage → «Zum Dock hinzufügen». Funktioniert offline.<span class="en">Safari → Share → Add to Home Screen (iPhone), Chrome → ⋮ → Add to Home screen (Android), or File → Add to Dock (Mac). Works offline.</span></p></div>
   <div class="sgrp"><b>Quelle</b>
    <p>Fragen 1:1 aus der offiziellen <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">Fragenliste des Kantons Zürich</a> (Stand 15.05.2025). Inoffizielle Lernhilfe.<span class="en">Questions taken word for word from the canton's official list. Unofficial study aid.</span></p></div>
  </div>
@@ -458,6 +463,16 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="cont" id="cont"></div>
   <h2 class="sec-h">Dein Stand</h2>
   <div class="rows" id="stats"></div>
+  <h2 class="sec-h">App teilen</h2>
+  <div class="share">
+    <p>Lernhilfe für den Grundkenntnistest im Kanton Zürich: alle 350 offiziellen Fragen, Lektionen, Karteikarten und Probeprüfung. Gratis, ohne Anmeldung, offline nutzbar.<span class="en">Study aid for the Zurich citizenship knowledge test: all 350 official questions, lessons, flashcards and a mock exam. Free, no sign-up, works offline.</span></p>
+    <a class="share-url" href="https://dan-e-l.github.io/candice.ch/" rel="noopener">dan-e-l.github.io/candice.ch</a>
+    <ul class="bl">
+      <li>iPhone: in Safari öffnen → Teilen → «Zum Home-Bildschirm»<span class="en">Open in Safari → Share → Add to Home Screen</span></li>
+      <li>Android: in Chrome öffnen → ⋮ → «Zum Startbildschirm hinzufügen»<span class="en">Open in Chrome → ⋮ → Add to Home screen</span></li>
+    </ul>
+    <button class="btn" id="shareBtn">Link teilen</button>
+  </div>
 </section>
 
 <!-- LERNEN -->

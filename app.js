@@ -622,6 +622,20 @@ function renderList() {
 }
 $('#slQ').oninput = renderList; $('#slTopic').onchange = renderList; renderList();
 
+/* ---------- share ---------- */
+const SHARE_URL = 'https://dan-e-l.github.io/candice.ch/';
+$('#shareBtn').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  const text = 'Lernhilfe für den Grundkenntnistest Kanton Zürich: 350 offizielle Fragen, Lektionen, Probeprüfung. Gratis und offline. Installieren: iPhone Safari → Teilen → «Zum Home-Bildschirm», Android Chrome → ⋮ → «Zum Startbildschirm hinzufügen».';
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Grundkenntnistest Zürich', text, url: SHARE_URL }); } catch (_) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(text + '\n' + SHARE_URL); b.textContent = 'Link kopiert ✓'; }
+  catch (_) { b.textContent = 'Link oben kopieren'; }
+  setTimeout(() => { b.textContent = 'Link teilen'; }, 2500);
+});
+
 /* ---------- boot ---------- */
 if (history.state && history.state.p) history.replaceState(null, '');
 show(store.get('gkt-view', 'explore'));
