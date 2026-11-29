@@ -162,6 +162,10 @@ details.opts-d summary::-webkit-details-marker{display:none}
 .qq .en,.opt .en{font-weight:400}
 .fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-weight:600}
 .fb.ok{background:var(--ok-soft);color:var(--ok)}.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.trick{margin-top:10px;border-left:4px solid var(--teal);background:var(--card);box-shadow:var(--sh);border-radius:12px;padding:12px 16px;font-size:calc(14px*var(--fs));text-align:left}
+.fc-b .trick{font-size:calc(13px*var(--fs))}
+.fixnote{margin:10px 0 0;color:var(--mute);font-size:calc(14px*var(--fs))}
+.tips-h{margin:16px 0 6px;text-align:left}.tips{text-align:left;margin-bottom:16px}
 .tea{margin-top:10px;background:var(--sand-soft);border-radius:16px;padding:12px 16px;font-size:calc(14px*var(--fs))}
 .timer{font:700 calc(22px*var(--fs))/1 var(--head);color:var(--rose)}
 .big{font:700 calc(64px*var(--fs))/1 var(--head);color:var(--rose);}
@@ -464,6 +468,7 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <h2 class="sec-h">Mehr</h2>
   <div class="rows">
     <button class="rw" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><small>So läuft die Einbürgerung</small></span></button>
+    <button class="rw" data-p="gespraech"><i>💬</i><span><b>Das Gespräch</b><small>Worum es geht, wie du dich vorbereitest</small></span></button>
     <button class="rw" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><small>Merksätze und Abkürzungen</small></span></button>
     <button class="rw" data-p="notruf"><i>🚑</i><span><b>Notruf</b><small>Die wichtigsten Nummern</small></span></button>
   </div>
@@ -491,12 +496,53 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <li><b>Gespräch</b><span class="en">Interview</span></li>
       <li><b>Entscheid</b> <span class="muted">Gemeinde, Kanton, Bund</span><span class="en">Decision 🇨🇭</span></li>
     </ol></div>
+    <h3>Deutsch</h3>
+    <p>Wer schon ein anerkanntes Sprachzertifikat hat, zum Beispiel <b>Goethe B1 oder höher</b>, braucht keinen Deutschtest (KDE). Anerkannt sind telc, Goethe, ösd, fide und KDE.<span class="en">A recognised certificate such as Goethe B1 or higher replaces the German test (KDE).</span></p>
+    <p>Den Grundkenntnistest muss man trotzdem machen. Befreit ist nur, wer mindestens 5 Jahre die obligatorische Schule in der Schweiz besucht oder hier eine Ausbildung auf Sekundarstufe II abgeschlossen hat.<span class="en">The knowledge test is still required. Only people who went to school in Switzerland for at least 5 years, or finished upper-secondary education here, are exempt.</span></p>
     <h3>Der Test</h3>
-    <div class="grid">
-      <div class="tile"><div class="n">350</div><p>Fragen im Pool<span class="en">questions in the pool</span></p></div>
-      <div class="tile"><div class="n">4</div><p>Antworten, 1 richtig<span class="en">options, one correct</span></p></div>
-    </div>
-    <p class="muted">Länge und Bestehensgrenze nennt der Kanton nicht. Drittquellen: 50 Fragen, 30 richtig. Bei der Gemeinde nachfragen.<span class="en">The canton doesn't publish length or pass mark. Others say 50 questions, 30 to pass – check with your municipality.</span></p>
+    <dl class="kv">
+      <div><dt>Fragen im Pool</dt><dd>350</dd></div>
+      <div><dt>Fragen im Test</dt><dd>50</dd></div>
+      <div><dt>Davon Bund, Kanton, Gemeinde</dt><dd>35, 10, 5</dd></div>
+      <div><dt>Bestanden ab</dt><dd>30 richtig (60 %)</dd></div>
+      <div><dt>Antworten pro Frage</dt><dd>4, eine richtig</dd></div>
+      <div><dt>Wo</dt><dd>vor Ort, am Computer oder Tablet</dd></div>
+      <div><dt>Sprache</dt><dd>Deutsch, Niveau A2</dd></div>
+      <div><dt>Wiederholen</dt><dd>beliebig oft, ohne Wartefrist</dd></div>
+    </dl>
+    <p class="muted">Quelle: Handbuch Einbürgerungen des Kantons Zürich (Gemeindeamt). Den Termin und den Ablauf legt die Gemeinde fest. Hat man nicht bestanden, kann man den Test wiederholen. Die Gemeinde muss mindestens eine Wiederholung erlauben.<span class="en">Source: Zurich naturalisation handbook. You may retake the test; the municipality must allow at least one retake during the procedure.</span></p>
+  </article>
+
+  <article class="pg" id="p-gespraech" hidden>
+    <h2 class="ttl">Das Gespräch</h2>
+    <p class="lead">Ob es ein Gespräch gibt, entscheidet die Gemeinde. Es ist keine zweite Prüfung, sondern ein Kennenlernen.</p>
+    <h3>Worum es geht</h3>
+    <ul class="bl">
+      <li>Machst du beim sozialen und kulturellen Leben mit?<span class="en">Do you take part in social and cultural life?</span></li>
+      <li>Hast du Kontakte zu Schweizerinnen und Schweizern?<span class="en">Do you have contact with Swiss people?</span></li>
+      <li>Respektierst du die Werte der Bundesverfassung?<span class="en">Do you respect the values of the constitution?</span></li>
+      <li>Unterstützt du die Integration deiner Familie?<span class="en">Do you support your family’s integration?</span></li>
+    </ul>
+    <h3>Deine Rechte</h3>
+    <ul class="bl">
+      <li>Du wählst: Hochdeutsch oder Dialekt.<span class="en">You choose: standard German or dialect.</span></li>
+      <li>Du darfst eine erwachsene Begleitperson mitnehmen.<span class="en">You may bring an adult companion.</span></li>
+      <li>Verlangt ist Deutsch auf Niveau B1 mündlich.<span class="en">Spoken German at B1 level is required.</span></li>
+      <li>Ein Verein ist keine Pflicht. Auch zurückhaltende Menschen können sich einbürgern lassen.<span class="en">Joining a club is not required.</span></li>
+      <li>Das Gespräch wird protokolliert.<span class="en">The interview is recorded in minutes.</span></li>
+    </ul>
+    <h3>Zum Üben</h3>
+    <p class="muted" style="margin-top:0">Beantworte die Fragen laut, in ganzen Sätzen.</p>
+    <ul class="bl">
+      <li>Warum möchtest du dich einbürgern lassen?<span class="en">Why do you want to become Swiss?</span></li>
+      <li>Was machst du in deiner Freizeit, und mit wem?<span class="en">What do you do in your free time, and with whom?</span></li>
+      <li>Welche Anlässe in Langnau oder Zürich besuchst du?<span class="en">Which events in Langnau or Zurich do you go to?</span></li>
+      <li>Welcher Schweizer Brauch gefällt dir, und warum?<span class="en">Which Swiss custom do you like, and why?</span></li>
+      <li>Wie erfährst du, was in der Gemeinde passiert?<span class="en">How do you find out what happens in the municipality?</span></li>
+      <li>Wer entscheidet in Langnau über das Budget?<span class="en">Who decides on Langnau’s budget?</span></li>
+      <li>Was bedeuten dir Gleichberechtigung und Religionsfreiheit?<span class="en">What do equality and freedom of religion mean to you?</span></li>
+    </ul>
+    <p class="muted">Quelle: Handbuch Einbürgerungen des Kantons Zürich.</p>
   </article>
 
   <article class="pg" id="p-zahlen" hidden>
@@ -678,7 +724,21 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
   <article class="pg" id="p-langnau" hidden>
     <h2 class="ttl">Langnau am Albis</h2>
-    <p class="lead">Öffnet die Webseite in einem neuen Fenster.</p>
+    <p class="lead">Fragen zu Langnau kommen im Test nicht vor. Die 5 Gemeinde-Fragen sind allgemein und stehen im Katalog. Im Gespräch auf der Gemeinde hilft es aber, den eigenen Ort zu kennen.</p>
+    <dl class="kv">
+      <div><dt>Bezirk</dt><dd>Horgen</dd></div>
+      <div><dt>Einwohner</dt><dd>rund 8100 (2025)</dd></div>
+      <div><dt>Gemeindepräsident</dt><dd>Reto Grau (2026–2030)</dd></div>
+      <div><dt>Wer entscheidet?</dt><dd>Gemeindeversammlung, kein Parlament</dd></div>
+      <div><dt>Gemeindeversammlung</dt><dd>meist im Juni und Dezember</dd></div>
+      <div><dt>Lage</dt><dd>im Sihltal, am Albis</dd></div>
+      <div><dt>Fluss</dt><dd>Sihl</dd></div>
+      <div><dt>Bahn</dt><dd>S4 (SZU), Bahnhof Langnau-Gattikon</dd></div>
+      <div><dt>Bekannt für</dt><dd>Wildnispark Zürich Langenberg, gegründet 1869</dd></div>
+    </dl>
+    <p class="muted">Stand November 2026. Vor dem Gespräch auf der Gemeinde-Webseite nachschauen, ob sich etwas geändert hat.</p>
+    <h3>Links</h3>
+    <p class="muted" style="margin-top:0">Öffnet die Webseite in einem neuen Fenster.</p>
     <div class="lrows glinks">
       <a href="https://www.langnauamalbis.ch/" target="_blank" rel="noopener"><i>🏛️</i><span><b>Gemeinde Langnau</b><small>Aktuelles, Verwaltung, Termine</small></span></a>
       <a href="https://www.langnauamalbis.ch/gemeindezeitung" target="_blank" rel="noopener"><i>📰</i><span><b>«wir langnauer»</b><small>Gemeindezeitung</small></span></a>
@@ -724,6 +784,7 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <option value="normal">Fragen üben</option>
       <option value="blitz">Blitz</option>
       <option value="exam">Probeprüfung</option>
+      <option value="trick">Fangfragen</option>
     </select>
     <div class="modes" id="qModes"></div>
     <div id="qNormalOpts" class="card opts-c">
@@ -754,9 +815,16 @@ body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <div><b>30</b><span>zum Bestehen*</span></div>
         <div><b>0</b><span>Hilfe bis zum Schluss</span></div>
       </div>
+      <h3 class="tips-h">Tipps</h3>
+      <ul class="bl tips">
+        <li>Jede Frage zweimal lesen.</li>
+        <li>Auf «nicht», «kein», «immer» und «nur» achten.</li>
+        <li>Immer eine Antwort wählen. Es zählt nur, wie viele richtig sind.</li>
+        <li>Im Zweifel die Antwort laut Katalog wählen, nicht die eigene Meinung (siehe Fangfragen).</li>
+      </ul>
       <button class="btn" id="qIntroGo" style="width:100%">Prüfung starten</button>
       <button class="back" id="qIntroBack" style="margin-top:8px">Zurück</button>
-      <p class="muted" style="margin:10px 0 0">* laut Drittquellen, bei der Gemeinde bestätigen</p>
+      <p class="muted" style="margin:10px 0 0">* laut kantonalem Handbuch: 35 Fragen Bund, 10 Kanton, 5 Gemeinde. Die Probeprüfung mischt genauso.</p>
     </div>
   </div>
   <div id="qRes" hidden></div>

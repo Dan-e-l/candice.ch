@@ -63,6 +63,34 @@ const picHtml = q => q[4] ? `<div class="qpic">${IMG[q[4].slice(4)]}</div>` : ''
 const optHtml = o => isImg(o) ? IMG[o.slice(4)] : esc(o);
 const answerText = q => { const o = q[2][q[3]]; return isImg(o) ? ({ 'img:flag-ch': 'Rotes Quadrat mit weissem Kreuz', 'img:w-zh': 'Weiss-blau, schräg geteilt', 'img:map-zh': 'Im Nordosten, an der Grenze zu Deutschland' }[o] || '') : o; };
 
+/* ---------- trick questions: the obvious or today's answer is not the catalogue's ---------- */
+// id (position in Q) -> [hint de, hint en]
+const TRICK = {
+  25: ['Ähnliche Frage, andere Antwort: Wer beschliesst Gesetze? → Parlament und Volk (Referendum). Wer beschliesst den Grossteil? → nur Nationalrat und Ständerat.', 'Similar question, different answer: who passes laws → parliament and people (referendum); who passes most laws → only the two chambers.'],
+  46: ['Ähnliche Frage, andere Antwort: Den Grossteil beschliessen Nationalrat und Ständerat allein. Bei «Wer beschliesst Gesetze?» gehört das Volk (Referendum) dazu.', 'Similar question, different answer: most laws are passed by the two chambers alone; for “who passes laws” the people (referendum) count too.'],
+  40: ['Nicht das Volk: Nationalrat und Ständerat wählen den Bundesrat gemeinsam.', 'Not the people: both chambers of parliament elect the Federal Council together.'],
+  56: ['Der Katalog sagt noch «Halbkantone». In der Verfassung heissen sie heute «Kantone mit halber Standesstimme». Im Test diese Antwort wählen.', 'The catalogue still says “half-cantons”; the constitution now speaks of cantons with half a cantonal vote. Pick this answer in the test.'],
+  87: ['Militärdienst gilt nur für Schweizer Männer, nicht für Frauen und nicht für Ausländer.', 'Military service applies only to Swiss men, not to women or foreigners.'],
+  133: ['Ohne Schweizer Pass darf man auf Bundesebene gar nie abstimmen, auch nicht mit C-Ausweis.', 'Without Swiss citizenship you can never vote at federal level, not even with a C permit.'],
+  163: ['Achtung: Kindertagesstätte (Kita) ist nicht Kindergarten. Die Kita ist freiwillig.', 'Careful: a day-care centre (Kita) is not kindergarten. Day care is voluntary.'],
+  198: ['Im Kanton Zürich ist der Kindergarten obligatorisch (2 Jahre). Darum dauert die Schulpflicht 11 Jahre.', 'In Zurich kindergarten is compulsory (2 years), which is why compulsory school lasts 11 years.'],
+  221: ['Nicht verwechseln: Frauenstimmrecht seit 1971, Gleichberechtigung in der Verfassung seit 1981.', 'Don’t mix up: women’s vote 1971, equality in the constitution 1981.'],
+  236: ['Die Antwort laut Katalog ist die Dampfmaschine, auch wenn andere Antworten modern klingen.', 'The catalogue’s answer is the steam engine, even if other options sound more modern.'],
+  252: ['Zürich ist seit 1351 bei der Eidgenossenschaft. Den Kanton im modernen Sinn gibt es aber erst seit 1803.', 'Zurich joined the Confederation in 1351, but the modern canton only exists since 1803.'],
+  277: ['Zahl aus dem Katalog (Stand 2020). Heute ist sie höher, im Test gilt die Katalog-Zahl.', 'Catalogue figure (2020). It is higher today; in the test the catalogue figure counts.'],
+  280: ['Zahl aus dem Katalog (Stand 2020). Heute leben rund 9 Millionen Menschen in der Schweiz, im Test gilt die Katalog-Zahl.', 'Catalogue figure (2020). Today about 9 million people live in Switzerland; in the test the catalogue figure counts.'],
+  281: ['Zahl aus dem Katalog (Stand 2020). Heute ist der Anteil etwas höher, im Test gilt die Katalog-Zahl.', 'Catalogue figure (2020). The share is a bit higher today; in the test the catalogue figure counts.'],
+  301: ['Zahl aus dem Katalog (Stand 2020). Heute sind es mehr, im Test gilt die Katalog-Zahl.', 'Catalogue figure (2020). There are more today; in the test the catalogue figure counts.'],
+  307: ['Gefragt ist ein typisch schweizerischer Sport, nicht ein beliebter. Eishockey ist beliebt, Schwingen ist traditionell.', 'They want a typically Swiss sport, not a popular one: ice hockey is popular, Schwingen is traditional.'],
+  327: ['Hier ist es umgekehrt: Gefragt ist, was viele im Winter machen. Das ist Skifahren, nicht Schwingen.', 'The other way round here: what many people do in winter is skiing, not Schwingen.'],
+  340: ['In einem Verein am häufigsten: Fussball. Skifahren macht man meist ohne Verein.', 'Most common in a club: football. Skiing is mostly done without a club.'],
+  311: ['Bei Sirenenalarm: Radio hören und den Anweisungen folgen. Nicht nach draussen oder auf den Dorfplatz gehen.', 'When the sirens sound: listen to the radio and follow instructions, don’t go outside or to the village square.'],
+  317: ['«Wochenzeitung» heisst hier: erscheint 1× pro Woche. Tages-Anzeiger, Blick und NZZ erscheinen täglich.', '“Weekly” means it appears once a week; Tages-Anzeiger, Blick and NZZ are daily.'],
+  322: ['Offiziell hat die Schweiz keine Hauptstadt, Bern ist die «Bundesstadt». Im Test gilt trotzdem «Hauptstadt».', 'Officially Switzerland has no capital, Bern is the “federal city”. In the test “capital” is still the answer.']
+};
+const TRICK_IDS = Object.keys(TRICK).map(Number);
+const trickHtml = id => TRICK[id] ? `<div class="trick"><b>Fangfrage:</b> ${esc(TRICK[id][0])}${enSpan(TRICK[id][1])}</div>` : '';
+
 /* ---------- tea facts (spilled per topic) ---------- */
 const TEA = {
   D: ['Der Bundesrat hat kein Oberhaupt – der Bundespräsident wechselt jedes Jahr. Chef für 12 Monate. 💅', 'Für eine Volksinitiative braucht es 100 000 Unterschriften in 18 Monaten, für ein Referendum 50 000 in 100 Tagen.', 'Zürich schickt 2 Leute in den Ständerat – genau wie der kleine Kanton Uri. Fair? Föderalismus!', 'Nationalrat: 200 Sitze. Zürich hat am meisten, weil am meisten Leute da wohnen.'],
@@ -83,6 +111,13 @@ const saveMissed = () => store.set('gkt-missed', [...missed]);
 let right = new Set(store.get('gkt-right', []));
 const saveRight = () => store.set('gkt-right', [...right]);
 const isLearned = i => (known.has(i) || right.has(i)) && !missed.has(i);
+// a missed question leaves "Meine Fehler" only after FIX_N correct answers in a row
+const FIX_N = 2;
+let fix = store.get('gkt-fix', {});
+const saveFix = () => store.set('gkt-fix', fix);
+const fixLeft = id => missed.has(id) ? FIX_N - (fix[id] || 0) : 0;
+function gotRight(id) { if (!missed.has(id)) return; fix[id] = (fix[id] || 0) + 1; if (fix[id] >= FIX_N) { missed.delete(id); delete fix[id]; } saveMissed(); saveFix(); }
+function gotWrong(id) { missed.add(id); fix[id] = 0; saveMissed(); saveFix(); }
 
 /* ---------- EN toggle ---------- */
 function setEn(on) { document.body.classList.toggle('no-en', !on); $('#enBtn').setAttribute('aria-pressed', on); store.set('gkt-en', on); }
@@ -153,7 +188,7 @@ function renderExplore() {
 
 /* ---------- lernen: topics and their pages ---------- */
 const PAGES = {
-  weg: ['🇨🇭', 'Weg zum Pass', 'So läuft die Einbürgerung'], esel: ['🧠', 'Eselsbrücken', 'Merksätze und Abkürzungen'], notruf: ['🚑', 'Notruf', 'Die wichtigsten Nummern'],
+  weg: ['🇨🇭', 'Weg zum Pass', 'So läuft die Einbürgerung'], gespraech: ['💬', 'Das Gespräch', 'Worum es geht, wie du dich vorbereitest'], esel: ['🧠', 'Eselsbrücken', 'Merksätze und Abkürzungen'], notruf: ['🚑', 'Notruf', 'Die wichtigsten Nummern'],
   macht: ['🏛️', 'Wer macht was?', 'Parlament, Regierung, Gerichte'], direkt: ['✋', 'Initiative & Referendum', 'Direkte Demokratie'], zahlen: ['🔢', 'Zahlen', 'Sitze, Unterschriften, Fristen'],
   vorsorge: ['🏦', '3 Säulen', 'Altersvorsorge und Versicherungen'],
   zeit: ['📜', 'Zeitstrahl', 'Von den Pfahlbauten bis heute'], videos: ['🎬', 'Videos', 'Schweizer Geschichte zum Anschauen'], wer: ['🎭', 'Wer ist wer?', 'Zuordnungsspiel mit Personen'],
@@ -340,12 +375,12 @@ function fcRender() {
   const img = isImg(q[2][0]);
   const id = fcDeck[fcPos], e = EN(id);
   f.innerHTML = `<span class="tag">${t.ic} ${t.de}, ${LEVELS[q[0][1]][0]}</span>${picHtml(q)}<div class="fc-q">${esc(q[1])}${enSpan(e && e[0])}</div><div class="hint">Antippen zum Umdrehen</div>`;
-  b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}${enSpan(answerEn(id))}</div>`;
+  b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}${enSpan(answerEn(id))}</div>${trickHtml(id)}`;
 }
 function fcReveal(on) { $('#fcShow').hidden = on; $('#fcRate').hidden = !on; }
 $('#fc').onclick = e => { if (e.target.closest('[data-reshuffle]')) return fcBuild(true); if (e.target.closest('button') || fcPos >= fcDeck.length) return; const on = $('#fc').classList.toggle('flip'); if (on) fcReveal(true); };
 $('#fcShow').onclick = () => { $('#fc').classList.add('flip'); fcReveal(true); };
-$('#fcKnow').onclick = () => { if (fcPos < fcDeck.length) { known.add(fcDeck[fcPos]); missed.delete(fcDeck[fcPos]); saveKnown(); saveMissed(); fcPos++; fcRender(); } };
+$('#fcKnow').onclick = () => { if (fcPos < fcDeck.length) { known.add(fcDeck[fcPos]); gotRight(fcDeck[fcPos]); saveKnown(); fcPos++; fcRender(); } };
 $('#fcAgain').onclick = () => { if (fcPos < fcDeck.length) { const id = fcDeck.splice(fcPos, 1)[0]; known.delete(id); saveKnown(); fcDeck.splice(Math.min(fcPos + 5, fcDeck.length), 0, id); fcRender(); } };
 $('#fcShuffle').onclick = () => fcBuild(true);
 $('#fcQuit').onclick = () => show('quiz');
@@ -360,11 +395,12 @@ renderLadder(store.get('gkt-best', null));
 topicOptions($('#qTopic'));
 
 const MODE_INFO = {
-  exam: 'Bestanden ab 30 richtigen (laut Drittquellen).',
+  exam: 'Bestanden ab 30 richtigen (laut kantonalem Handbuch).',
   normal: '', cards: '',
+  trick: 'Nach jeder Antwort siehst du, worauf es ankommt.',
   blitz: '20 richtige = Bundesrat.'
 };
-const MODE_UI = { cards: ['🃏', 'Karteikarten', 'Umdrehen und selbst einschätzen'], exam: ['📋', 'Probeprüfung', '50 Fragen, Auswertung am Schluss'], normal: ['🎯', 'Fragen üben', 'Thema wählen, sofort Feedback'], blitz: ['⚡', 'Blitz', '60 Sekunden'], missed: ['↺', 'Meine Fehler', 'Falsch Beantwortetes wiederholen'] };
+const MODE_UI = { cards: ['🃏', 'Karteikarten', 'Umdrehen und selbst einschätzen'], exam: ['📋', 'Probeprüfung', '50 Fragen, Auswertung am Schluss'], normal: ['🎯', 'Fragen üben', 'Thema wählen, sofort Feedback'], blitz: ['⚡', 'Blitz', '60 Sekunden'], trick: ['⚠️', 'Fangfragen', `${TRICK_IDS.length} Fragen, bei denen man leicht danebenliegt`], missed: ['↺', 'Meine Fehler', `Raus nach ${FIX_N}× richtig in Folge`] };
 function renderModes() {
   const m = $('#qMode').value;
   $('#qModes').innerHTML = [...$('#qMode').options].map(o => { const u = MODE_UI[o.value]; return `<button class="mode" data-m="${o.value}" aria-pressed="${o.value === m}"><i>${u[0]}</i><b>${u[1]}${o.value === 'missed' ? ` (${missed.size})` : ''}</b><span>${u[2]}</span></button>`; }).join('');
@@ -375,15 +411,20 @@ $('#qModes').onclick = e => { const b = e.target.closest('.mode'); if (b) setMod
 $('#qMode').onchange = syncMode; syncMode();
 
 let QZ = null;
+// official split (Handbuch Einbürgerungen, Kanton Zürich): 35 Bund, 10 Kanton, 5 Gemeinde
+const EXAM_SPLIT = { b: 35, k: 10, g: 5 };
 function examDeck() {
-  // stratified by topic+level so the mix mirrors the 350-question pool
-  const groups = {}; ALL.forEach(i => (groups[Q[i][0]] ||= []).push(i));
-  const keys = Object.keys(groups); let deck = [];
-  const quota = keys.map(k => ({ k, exact: groups[k].length / Q.length * 50 }));
-  quota.forEach(o => o.n = Math.floor(o.exact));
-  let rest = 50 - quota.reduce((s, o) => s + o.n, 0);
-  quota.sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).forEach(o => { if (rest > 0) { o.n++; rest--; } });
-  quota.forEach(o => deck.push(...shuffle(groups[o.k]).slice(0, o.n)));
+  // per level the official count; inside a level the topics in proportion to the pool
+  let deck = [];
+  for (const [lv, total] of Object.entries(EXAM_SPLIT)) {
+    const groups = {}; ALL.filter(i => Q[i][0][1] === lv).forEach(i => (groups[Q[i][0]] ||= []).push(i));
+    const size = Object.values(groups).reduce((s, g) => s + g.length, 0);
+    const quota = Object.keys(groups).map(k => ({ k, exact: groups[k].length / size * total }));
+    quota.forEach(o => o.n = Math.floor(o.exact));
+    let rest = total - quota.reduce((s, o) => s + o.n, 0);
+    quota.sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).forEach(o => { if (rest > 0) { o.n++; rest--; } });
+    quota.forEach(o => deck.push(...shuffle(groups[o.k]).slice(0, o.n)));
+  }
   return shuffle(deck);
 }
 function startQuiz(mode, ids) {
@@ -418,15 +459,18 @@ $('#qOpts').onclick = e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
   const id = QZ.deck[QZ.pos], q = Q[id], ok = +b.dataset.o === q[3];
   QZ.answered++;
-  if (ok) { QZ.right++; QZ.streak++; QZ.best = Math.max(QZ.best, QZ.streak); missed.delete(id); }
-  else { QZ.streak = 0; QZ.wrong.push(id); missed.add(id); }
+  const wasMissed = missed.has(id);
+  if (ok) { QZ.right++; QZ.streak++; QZ.best = Math.max(QZ.best, QZ.streak); gotRight(id); }
+  else { QZ.streak = 0; QZ.wrong.push(id); gotWrong(id); }
   if (ok) right.add(id); else right.delete(id);
-  saveMissed(); saveRight();
+  saveRight();
   if (QZ.mode === 'exam') { QZ.pos++; return renderQ(); }
   document.querySelectorAll('#qOpts .opt').forEach(x => { x.disabled = true; if (+x.dataset.o === q[3]) x.classList.add('ok'); });
   if (!ok) b.classList.add('bad');
   if (QZ.mode === 'blitz') { setTimeout(() => { if (QZ && QZ.end) { QZ.pos++; renderQ(); } }, ok ? 350 : 1200); return; }
-  $('#qFb').innerHTML = `<div class="tea">🍵 ${pick(TEA[q[0][0]])}</div>`;
+  const left = fixLeft(id);
+  $('#qFb').innerHTML = (ok && wasMissed ? `<p class="fixnote">${left ? `Noch ${left}× richtig, dann ist die Frage aus «Meine Fehler» raus.` : 'Aus «Meine Fehler» raus.'}</p>` : '')
+    + (TRICK[id] ? trickHtml(id) : `<div class="tea">🍵 ${pick(TEA[q[0][0]])}</div>`);
   nextBar(ok);
   const good = document.querySelector('#qOpts .opt.ok'); if (good) good.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
@@ -446,7 +490,7 @@ function finish(quit) {
   clearInterval(QZ.tick); const z = QZ; QZ = null;
   $('#qRun').hidden = true; nextBar(null);
   if (quit && !z.answered) { $('#qSetup').hidden = false; return; }
-  let p, head, sub = '';
+  let p, head, sub = '', byTopicHtml = '';
   if (z.mode === 'blitz') {
     p = Math.min(100, Math.round(z.right / 20 * 100));
     head = `<div class="big">${z.right}</div><div>richtige in 60 Sekunden</div>`;
@@ -457,17 +501,23 @@ function finish(quit) {
       : `<div class="big">${p}%</div><div>${z.right} von ${n} richtig · längste Serie 🔥 ${z.best}</div>`;
     if (z.mode === 'exam' && !quit) {
       const pass = z.right >= 30;
-      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben!'}</div>`;
+      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben! Den echten Test darfst du wiederholen.'}</div>`;
+      const wrong = new Set(z.wrong);
+      const per = Object.keys(TOPICS).map(k => { const ids = z.deck.filter(i => Q[i][0][0] === k); return { k, n: ids.length, r: ids.filter(i => !wrong.has(i)).length }; }).filter(o => o.n);
+      const weak = per.filter(o => o.r < o.n).sort((a, b) => a.r / a.n - b.r / b.n)[0];
+      byTopicHtml = `<h3 class="sec-h">Nach Thema</h3><div class="rows">${per.map(o => `<div class="sr"><span>${TOPICS[o.k].ic} ${TOPICS[o.k].de}</span><b>${o.r} von ${o.n}</b></div>`).join('')}</div>`
+        + (weak ? `<button class="btn alt" id="qWeak" data-t="${weak.k}" style="width:100%;margin:10px 0 14px">${TOPICS[weak.k].de} wiederholen</button>` : '<div style="height:14px"></div>');
     }
   }
   const ranked = !quit && (z.mode === 'blitz' || z.answered >= 10);
   const r = rankOf(p); const best = store.get('gkt-best', 0); if (ranked && p > best) store.set('gkt-best', p);
   renderLadder(ranked ? Math.max(p, best) : best || null);
-  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}${enSpan(EN(i) && EN(i)[0])}</div><div class="a">→ ${esc(answerText(Q[i]))}${enSpan(answerEn(i))}</div></div>`).join('')}</div>` : '';
+  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}${enSpan(EN(i) && EN(i)[0])}</div><div class="a">→ ${esc(answerText(Q[i]))}${enSpan(answerEn(i))}</div>${trickHtml(i)}</div>`).join('')}</div>` : '';
   $('#qRes').innerHTML = `<div class="card" style="text-align:center">${head}${sub}${ranked ? `<p style="margin:14px 0 4px">Dein Rang:</p><div class="rank">${r[1]}</div>` : quit ? '' : `<p class="muted" style="margin:12px 0 0">Rang ab 10 Fragen.</p>`}</div>
-    <div class="row" style="margin-bottom:14px">${z.wrong.length ? `<button class="btn" id="qRetry">↺ Fehler wiederholen (${z.wrong.length})</button>` : ''}<button class="btn alt" id="qBack">Neues Quiz</button></div>${wrongList}`;
+    <div class="row" style="margin-bottom:14px">${z.wrong.length ? `<button class="btn" id="qRetry">↺ Fehler wiederholen (${z.wrong.length})</button>` : ''}<button class="btn alt" id="qBack">Neues Quiz</button></div>${byTopicHtml}${wrongList}`;
   $('#qRes').hidden = false; window.scrollTo(0, 0);
   if (z.wrong.length) $('#qRetry').onclick = () => startQuiz('normal', z.wrong);
+  if ($('#qWeak')) $('#qWeak').onclick = e => { $('#qRes').hidden = true; $('#qSetup').hidden = false; topicOpen(e.currentTarget.dataset.t); };
   $('#qBack').onclick = () => { $('#qRes').hidden = true; $('#qSetup').hidden = false; addMissedOption(); };
 }
 function addMissedOption() {
@@ -484,7 +534,10 @@ $('#qIntroBack').onclick = () => { $('#qIntro').hidden = true; $('#qSetup').hidd
 const origStart = () => { const m = $('#qMode').value;
   if (m === 'cards') { $('#fcTopic').value = $('#qTopic').value; fcBuild(true); show('cards'); }
   else if (m === 'exam') examIntro(); else startQuiz(m); };
-$('#qStart').onclick = () => $('#qMode').value === 'missed' ? (missed.size ? startQuiz('normal', [...missed]) : null) : origStart();
+$('#qStart').onclick = () => { const m = $('#qMode').value;
+  if (m === 'missed') return missed.size ? startQuiz('normal', [...missed]) : null;
+  if (m === 'trick') return startQuiz('normal', TRICK_IDS);
+  origStart(); };
 addMissedOption();
 
 /* ---------- study list ---------- */
