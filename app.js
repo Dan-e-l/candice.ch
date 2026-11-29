@@ -108,50 +108,88 @@ window.syncNavH = () => document.documentElement.style.setProperty('--navh', $('
 window.addEventListener('resize', syncNavH); syncNavH();
 
 /* ---------- tabs ---------- */
+// 4 tabs: Start · Lernen · Üben · Suchen. Karten is a sub-view of Üben.
 let pageFrom = 'explore', skipPop = false;
+const VIEWS = ['explore', 'learn', 'cards', 'quiz', 'list'], TAB_OF = { cards: 'quiz' };
 const setView = v => document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + v));
 function show(v) {
-  if (!['explore', 'disc', 'cards', 'quiz', 'list'].includes(v)) v = 'explore';
-  if (history.state && history.state.p) { skipPop = true; history.back(); }
+  if (v === 'disc') v = 'learn';
+  if (!VIEWS.includes(v)) v = 'explore';
+  if (history.state && history.state.p) { skipPop = true; history.go(-(history.state.d || 1)); }
   setView(v); document.body.classList.remove('has-lnav'); $('#vList').innerHTML = '';
-  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === (TAB_OF[v] || v)));
   store.set('gkt-view', v); window.scrollTo(0, 0);
   if (v === 'explore') renderExplore();
+  if (v === 'learn') renderLearn();
+  if (v === 'quiz') renderModes();
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
 
-/* ---------- explore ---------- */
+/* ---------- start ---------- */
+const lessonMeta = l => `${l.cards.length} Karten, ca. ${Math.ceil(l.cards.length * .6)} Min`;
 function nextStep() {
   const l = LESSONS.find(x => !lessonsDone.has(x.id));
-  if (l) return { k: lessonsDone.size ? 'Nächste Lektion' : 'Hier starten', ke: lessonsDone.size ? 'Next lesson' : 'Start here', t: `${TOPICS[l.topic].ic} ${l.title[0]}`, te: `${l.title[1]} · ${l.cards.length} cards`, b: 'Lektion lesen', go: () => lessonOpen(l.id) };
-  if (missed.size) return { k: 'Wiederholen', ke: 'Review', t: `${missed.size} Fehler üben`, te: `${missed.size} questions you got wrong`, b: 'Jetzt üben', go: () => { show('quiz'); startQuiz('normal', [...missed]); } };
+  if (l) return { k: lessonsDone.size ? 'Nächste Lektion' : 'Hier starten', t: `${TOPICS[l.topic].ic} ${l.title[0]}`, m: lessonMeta(l), b: 'Lektion lesen', go: () => lessonOpen(l.id) };
+  if (missed.size) return { k: 'Wiederholen', t: `${missed.size} Fehler üben`, m: 'Fragen, die du falsch beantwortet hast', b: 'Jetzt üben', go: () => { show('quiz'); startQuiz('normal', [...missed]); } };
   const left = Q.length - ALL.filter(isLearned).length;
-  if (left) return { k: 'Weiter mit Karten', ke: 'Keep going', t: `${left} Fragen offen`, te: `${left} questions to learn`, b: 'Karten lernen', go: () => show('cards') };
-  return { k: 'Alles gelernt', ke: 'All learned', t: 'Bereit für die Prüfung', te: 'Ready for the exam', b: 'Probeprüfung', go: () => { show('quiz'); setMode('exam'); examIntro(); } };
+  if (left) return { k: 'Weiter mit Karten', t: `${left} Fragen offen`, m: 'Karte umdrehen, selbst einschätzen', b: 'Karten lernen', go: () => show('cards') };
+  return { k: 'Alles gelernt', t: 'Bereit für die Prüfung', m: '50 Fragen wie im echten Test', b: 'Probeprüfung', go: () => { show('quiz'); setMode('exam'); examIntro(); } };
 }
 function renderExplore() {
   const learned = ALL.filter(isLearned).length, p = learned / Q.length, C = 2 * Math.PI * 32, n = nextStep();
-  $('#heroTxt').innerHTML = learned || missed.size
-    ? `${learned} von ${Q.length} Fragen sitzen.<span class="en">${learned} of ${Q.length} questions learned.</span>`
-    : `350 Fragen, 5 Themen. Lies zuerst eine Lektion.<span class="en">350 questions, 5 topics. Read a lesson first.</span>`;
-  $('#cont').innerHTML = `<div><small>${n.k}<span class="en">${n.ke}</span></small><b>${n.t}</b><span class="en">${n.te}</span></div>
+  $('#heroTxt').textContent = learned || missed.size ? `${learned} von ${Q.length} Fragen sitzen.` : '350 Fragen, 5 Themen. Lies zuerst eine Lektion.';
+  $('#cont').innerHTML = `<div><small>${n.k}</small><b>${n.t}</b><span class="cm">${n.m}</span></div>
     <div class="cring" aria-label="${Math.round(p * 100)}% gelernt"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="tr" cx="38" cy="38" r="32"/><circle class="pr" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span>${Math.round(p * 100)}%</span></div>
     <button class="gob">${n.b}</button>`;
   $('#cont .gob').onclick = n.go;
   requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('#cont .pr'); if (c) c.style.strokeDashoffset = C * (1 - Math.max(p, learned ? .02 : 0)); }));
-  $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
-    const ids = byTopic(k), kn = ids.filter(isLearned).length, l = LESSONS.find(x => x.topic === k), done = l && lessonsDone.has(l.id);
-    return `<div class="tc"><button class="tl1" ${l ? `data-l="${l.id}"` : `data-t="${k}"`}><span class="badge">${t.ic}</span><span><b>${t.de}</b><span class="en">${t.en}</span></span>
-      <span class="meta${done ? ' done' : ''}">${l ? (done ? '✓ Lektion gelesen' : `Lektion · ${l.cards.length} Karten · ca. ${Math.ceil(l.cards.length * .6)} Min`) : ''}</span></button>
-      <button class="tl2" data-t="${k}" aria-label="${t.de}: Karten lernen"><span>Fragen<em>${kn}/${ids.length} ›</em></span><span class="bar"><i style="width:${kn / ids.length * 100}%"></i></span></button></div>`;
-  }).join('');
-  $('#tDots').innerHTML = Object.keys(TOPICS).map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+  const best = store.get('gkt-best', null), ld = LESSONS.filter(l => lessonsDone.has(l.id)).length;
+  $('#stats').innerHTML = `<div class="sr"><span>Fragen gelernt</span><b>${learned} von ${Q.length}</b></div>
+    <div class="sr"><span>Lektionen gelesen</span><b>${ld} von ${LESSONS.length}</b></div>
+    ${missed.size ? `<button class="sr" id="stMissed"><span>Offene Fehler</span><b>${missed.size}</b></button>` : '<div class="sr"><span>Offene Fehler</span><b>0</b></div>'}
+    <div class="sr"><span>Bester Rang</span><b>${best != null ? rankOf(best)[1] : 'noch keiner'}</b></div>`;
+  if (missed.size) $('#stMissed').onclick = () => { show('quiz'); startQuiz('normal', [...missed]); };
 }
-$('#topicList').addEventListener('scroll', () => {
-  const el = $('#topicList'), c = el.children, w = c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 1;
-  const i = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? c.length - 1 : Math.round(el.scrollLeft / w);
-  [...$('#tDots').children].forEach((d, j) => d.classList.toggle('on', j === i));
-}, { passive: true });
+
+/* ---------- lernen: topics and their pages ---------- */
+const PAGES = {
+  weg: ['🇨🇭', 'Weg zum Pass', 'So läuft die Einbürgerung'], esel: ['🧠', 'Eselsbrücken', 'Merksätze und Abkürzungen'], notruf: ['🚑', 'Notruf', 'Die wichtigsten Nummern'],
+  macht: ['🏛️', 'Wer macht was?', 'Parlament, Regierung, Gerichte'], direkt: ['✋', 'Initiative & Referendum', 'Direkte Demokratie'], zahlen: ['🔢', 'Zahlen', 'Sitze, Unterschriften, Fristen'],
+  vorsorge: ['🏦', '3 Säulen', 'Altersvorsorge und Versicherungen'],
+  zeit: ['📜', 'Zeitstrahl', 'Von den Pfahlbauten bis heute'], videos: ['🎬', 'Videos', 'Schweizer Geschichte zum Anschauen'], wer: ['🎭', 'Wer ist wer?', 'Zuordnungsspiel mit Personen'],
+  schweiz: ['🏔️', 'Die Schweiz', 'Landschaft, Sprachen, Nachbarn'], zuerich: ['🌊', 'Kanton Zürich', 'Seen, Flüsse, Städte'], stadt: ['🏙️', 'Stadt Zürich', 'Kreise, Politik, Wahrzeichen'], langnau: ['🏡', 'Langnau am Albis', 'Meine Gemeinde'],
+  feste: ['🎉', 'Feste', 'Durchs Jahr'], klatsch: ['🍵', 'Klatsch', 'Wahre Geschichten']
+};
+// which short reads belong to which exam topic (shown on the topic page)
+const TOPIC_PAGES = { D: ['macht', 'direkt', 'zahlen'], S: ['vorsorge'], H: ['zeit', 'videos', 'wer'], G: ['schweiz', 'zuerich', 'stadt', 'langnau'], K: ['feste', 'klatsch'] };
+const topicStats = k => { const ids = byTopic(k); return { ids, kn: ids.filter(isLearned).length }; };
+const pageRow = id => `<button class="rw" data-p="${id}"><i>${PAGES[id][0]}</i><span><b>${PAGES[id][1]}</b><small>${PAGES[id][2]}</small></span></button>`;
+function renderLearn() {
+  $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
+    const { ids, kn } = topicStats(k), l = LESSONS.find(x => x.topic === k), done = l && lessonsDone.has(l.id);
+    return `<button class="rw" data-t="${k}"><i>${t.ic}</i><span><b>${t.de}</b><small>${done ? 'Lektion gelesen, ' : ''}${kn} von ${ids.length} Fragen</small><span class="bar"><i style="width:${kn / ids.length * 100}%"></i></span></span></button>`;
+  }).join('');
+}
+$('#topicList').onclick = e => { const b = e.target.closest('[data-t]'); if (b) topicOpen(b.dataset.t); };
+let curTopic = null;
+function topicOpen(k) { curTopic = k; openPage('topic'); }
+function renderTopic() {
+  const k = curTopic, t = TOPICS[k], { ids, kn } = topicStats(k), l = LESSONS.find(x => x.topic === k), done = l && lessonsDone.has(l.id), pc = kn / ids.length * 100;
+  $('#p-topic').innerHTML = `<div class="tp-h"><span class="badge">${t.ic}</span><h2>${t.de}</h2></div>
+    <div class="tp-p"><span>${kn} von ${ids.length} Fragen sitzen</span><span>${Math.round(pc)} %</span></div>
+    <div class="bar"><i style="width:${pc}%"></i></div>
+    <h3>Lesen</h3>
+    <div class="rows">${l ? `<button class="rw" data-l="${l.id}"><i>📖</i><span><b>Lektion: ${l.title[0]}</b><small${done ? ' class="ok"' : ''}>${done ? '✓ gelesen' : lessonMeta(l)}</small></span></button>` : ''}${(TOPIC_PAGES[k] || []).map(pageRow).join('')}</div>
+    <h3>Üben</h3>
+    <div class="tp-act"><button class="btn alt" data-a="cards">Karten lernen</button><button class="btn" data-a="quiz">20 Fragen üben</button></div>`;
+}
+$('#p-topic').onclick = e => {
+  const l = e.target.closest('[data-l]'); if (l) return lessonOpen(l.dataset.l);
+  const p = e.target.closest('[data-p]'); if (p) return openPage(p.dataset.p);
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  if (a.dataset.a === 'cards') { $('#fcTopic').value = curTopic; fcBuild(true); show('cards'); }
+  else { $('#qTopic').value = curTopic; $('#qN').value = '20'; setMode('normal'); show('quiz'); startQuiz('normal'); }
+};
 /* ---------- lessons ---------- */
 let lessonsDone = new Set(store.get('gkt-lessons', []));
 let LS = null;
@@ -161,14 +199,14 @@ function lessonRender() {
   $('#lDots').innerHTML = Array.from({ length: n + 1 }, (_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
   if (end) {
     lessonsDone.add(l.id); store.set('gkt-lessons', [...lessonsDone]);
-    $('#lCard').innerHTML = `<div class="ldone"><div class="lic">🎉</div><h3>Gelesen!<span class="en">Done reading!</span></h3><p>Jetzt prüfen, ob es sitzt: 5 echte Prüfungsfragen zu dieser Lektion.<span class="en">Now check it: 5 real exam questions on this lesson.</span></p></div>`;
-    $('#lNext').innerHTML = 'Jetzt prüfen<span class="en">Check it</span>';
+    $('#lCard').innerHTML = `<div class="ldone"><div class="lic">🎉</div><h3>Gelesen!</h3><p>Jetzt prüfen, ob es sitzt: 5 echte Prüfungsfragen zu dieser Lektion.</p></div>`;
+    $('#lNext').textContent = 'Jetzt prüfen';
   } else {
     const c = l.cards[i];
     $('#lCard').innerHTML = `<div class="lic">${c.ic}</div><h3>${c.t[0]}<span class="en">${c.t[1]}</span></h3><p>${c.p[0]}<span class="en">${c.p[1]}</span></p>${c.v || ''}`;
     $('#lNext').textContent = 'Weiter';
   }
-  $('#lPrev').textContent = i ? 'Zurück' : 'Übersicht';
+  $('#lPrev').textContent = i ? 'Zurück' : 'Schliessen';
   window.scrollTo(0, 0);
 }
 $('#lNext').onclick = () => {
@@ -185,11 +223,13 @@ function openPage(id, fromHistory) {
   if (id !== 'videos') $('#vList').innerHTML = '';
   if (id) {
     const cur = document.querySelector('.view.on');
-    if (!fromHistory) { if (cur && cur.id !== 'v-page') pageFrom = cur.id.slice(2); history.pushState({ p: id }, ''); }
+    if (!fromHistory) { if (cur && cur.id !== 'v-page') pageFrom = cur.id.slice(2); history.pushState({ p: id, t: curTopic, d: ((history.state && history.state.d) || 0) + 1 }, ''); }
+    else if (history.state && history.state.t) curTopic = history.state.t;
     setView('page');
     document.querySelectorAll('.pg').forEach(a => a.hidden = a.id !== 'p-' + id);
     if (id === 'videos') renderVideos();
-  } else { setView(pageFrom); if (pageFrom === 'explore') renderExplore(); }
+    if (id === 'topic') renderTopic();
+  } else { setView(pageFrom); if (pageFrom === 'explore') renderExplore(); if (pageFrom === 'learn') renderLearn(); }
   document.body.classList.toggle('has-lnav', id === 'lesson');
   window.scrollTo(0, 0);
 }
@@ -199,9 +239,9 @@ const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\
 function renderVideos() {
   const vs = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).map(v => ({ id: ytId(v[0]), t: v[1] || '', e: v[2] || '', len: v[3] || '' })).filter(v => v.id);
   $('#vNote').hidden = !vs.length;
-  if (!vs.length) { $('#vList').innerHTML = `<div class="empty"><b>Noch keine Videos</b>Bald gibt es hier Videos zur Schweizer Geschichte.<span class="en">No videos yet – coming soon.</span></div>`; return; }
+  if (!vs.length) { $('#vList').innerHTML = `<div class="empty"><b>Noch keine Videos</b>Bald gibt es hier Videos zur Schweizer Geschichte.</div>`; return; }
   const off = !navigator.onLine;
-  $('#vList').innerHTML = (off ? `<div class="card" style="background:var(--sand-soft)">📡 Du bist offline. Videos brauchen Internet.<span class="en">You're offline – videos need internet.</span></div>` : '')
+  $('#vList').innerHTML = (off ? `<div class="card" style="background:var(--sand-soft)">📡 Du bist offline. Videos brauchen Internet.</div>` : '')
     + vs.map((v, i) => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
       <div class="vinfo"><span><b${v.t ? '' : ` data-ytt="${v.id}"`}>${esc(v.t || 'Video ' + (i + 1))}</b>${v.e ? `<span class="en">${esc(v.e)}</span>` : ''}</span><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`).join('');
   // fill empty titles from YouTube (only the video link is sent)
@@ -220,15 +260,6 @@ window.addEventListener('popstate', e => {
   const p = e.state && e.state.p;
   if (p) openPage(p, true); else if ($('#v-page').classList.contains('on')) openPage(null, true);
 });
-// 5: topic rows open flashcards for that topic
-$('#topicList').onclick = e => {
-  const l = e.target.closest('[data-l]'); if (l) return lessonOpen(l.dataset.l);
-  const b = e.target.closest('[data-t]'); if (!b) return; $('#fcTopic').value = b.dataset.t; fcBuild(true); show('cards');
-};
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
-  if (b.dataset.go === 'exam') { show('quiz'); setMode('exam'); examIntro(); } else show(b.dataset.go);
-});
-
 /* ---------- acronyms ---------- */
 const ACR = [
   ['FIDÖL', 'Nachbarländer', ['Frankreich', 'Italien', 'Deutschland', 'Österreich', 'Liechtenstein']],
@@ -301,13 +332,13 @@ function fcRender() {
   const fc = $('#fc'); fc.classList.remove('flip'); fcReveal(false);
   const f = fc.querySelector('.fc-f'), b = fc.querySelector('.fc-b');
   if (fcPos >= fcDeck.length) {
-    f.innerHTML = `<div class="fc-q">🎉 Fertig!</div><div>Alle Karten in diesem Stapel durch.<span class="en">You've gone through this deck.</span></div><button class="btn" onclick="fcBuild(true)">Nochmal mischen</button>`;
+    f.innerHTML = `<div class="fc-q">🎉 Fertig!</div><div>Alle Karten in diesem Stapel durch.</div><button class="btn" onclick="fcBuild(true)">Nochmal mischen</button>`;
     b.innerHTML = ''; $('#fcShow').hidden = true; return;
   }
   const q = Q[fcDeck[fcPos]], t = TOPICS[q[0][0]];
   const img = isImg(q[2][0]);
   const id = fcDeck[fcPos], e = EN(id);
-  f.innerHTML = `<div><span class="pill lv-${q[0][1]}">${t.ic} ${t.de} · ${LEVELS[q[0][1]][0]}</span></div>${picHtml(q)}<div class="fc-q">${esc(q[1])}${enSpan(e && e[0])}</div><div class="hint">Antippen zum Umdrehen<span class="en">Tap to flip</span></div>`;
+  f.innerHTML = `<span class="tag">${t.ic} ${t.de}, ${LEVELS[q[0][1]][0]}</span>${picHtml(q)}<div class="fc-q">${esc(q[1])}${enSpan(e && e[0])}</div><div class="hint">Antippen zum Umdrehen</div>`;
   b.innerHTML = `<div class="hint">${esc(q[1])}</div><div class="fc-a">${img ? `<div style="max-width:120px">${IMG[q[2][q[3]].slice(4)]}</div>` : ''}${esc(answerText(q))}${enSpan(answerEn(id))}</div>`;
 }
 window.fcBuild = fcBuild;
@@ -317,28 +348,29 @@ $('#fcShow').onclick = () => { $('#fc').classList.add('flip'); fcReveal(true); }
 $('#fcKnow').onclick = () => { if (fcPos < fcDeck.length) { known.add(fcDeck[fcPos]); missed.delete(fcDeck[fcPos]); saveKnown(); saveMissed(); fcPos++; fcRender(); } };
 $('#fcAgain').onclick = () => { if (fcPos < fcDeck.length) { const id = fcDeck.splice(fcPos, 1)[0]; known.delete(id); saveKnown(); fcDeck.splice(Math.min(fcPos + 5, fcDeck.length), 0, id); fcRender(); } };
 $('#fcShuffle').onclick = () => fcBuild(true);
+$('#fcQuit').onclick = () => show('quiz');
 $('#fcTopic').onchange = $('#fcHide').onchange = () => fcBuild(true);
 fcBuild(true);
 
 /* ---------- quiz ---------- */
 const RANKS = [[0, 'Tourist/in 🧳'], [50, 'Neuzuzüger/in 📦'], [70, 'Gemeinderat/-rätin 🏘️'], [85, 'Regierungsrat/-rätin 🏛️'], [100, 'Bundesrat/-rätin 🇨🇭']];
 const rankOf = p => RANKS.filter(r => p >= r[0]).pop();
-function renderLadder(p) { $('#ladder').innerHTML = RANKS.slice().reverse().map(r => `<li class="${p != null && rankOf(p) === r ? 'me' : ''}"><span>${r[1]}</span><span>${r[0]}%</span></li>`).join(''); }
+function renderLadder(p) { $('#myRank').textContent = p != null ? rankOf(p)[1] : ''; $('#ladder').innerHTML = RANKS.slice().reverse().map(r => `<li class="${p != null && rankOf(p) === r ? 'me' : ''}"><span>${r[1]}</span><span>${r[0]}%</span></li>`).join(''); }
 renderLadder(store.get('gkt-best', null));
 topicOptions($('#qTopic'));
 
 const MODE_INFO = {
   exam: 'Bestanden ab 30 richtigen (laut Drittquellen).',
-  normal: '',
+  normal: '', cards: '',
   blitz: '20 richtige = Bundesrat.'
 };
-const MODE_UI = { exam: ['📋', 'Probeprüfung', '50 Fragen, Auswertung am Schluss'], normal: ['🎯', 'Üben', 'Thema wählen, sofort Feedback'], blitz: ['⚡', 'Blitz', '60 Sekunden'], missed: ['↺', 'Meine Fehler', 'Falsch Beantwortetes wiederholen'] };
+const MODE_UI = { cards: ['🃏', 'Karteikarten', 'Umdrehen und selbst einschätzen'], exam: ['📋', 'Probeprüfung', '50 Fragen, Auswertung am Schluss'], normal: ['🎯', 'Fragen üben', 'Thema wählen, sofort Feedback'], blitz: ['⚡', 'Blitz', '60 Sekunden'], missed: ['↺', 'Meine Fehler', 'Falsch Beantwortetes wiederholen'] };
 function renderModes() {
   const m = $('#qMode').value;
   $('#qModes').innerHTML = [...$('#qMode').options].map(o => { const u = MODE_UI[o.value]; return `<button class="mode" data-m="${o.value}" aria-pressed="${o.value === m}"><i>${u[0]}</i><b>${u[1]}${o.value === 'missed' ? ` (${missed.size})` : ''}</b><span>${u[2]}</span></button>`; }).join('');
 }
 function setMode(m) { $('#qMode').value = m; syncMode(); }
-function syncMode() { const m = $('#qMode').value; $('#qNormalOpts').hidden = m !== 'normal'; $('#qModeInfo').textContent = MODE_INFO[m]; renderModes(); }
+function syncMode() { const m = $('#qMode').value; $('#qNormalOpts').hidden = m !== 'normal' && m !== 'cards'; $('#qN').hidden = $('#qNl').hidden = m !== 'normal'; $('#qModeInfo').textContent = MODE_INFO[m]; renderModes(); }
 $('#qModes').onclick = e => { const b = e.target.closest('.mode'); if (b) setMode(b.dataset.m); };
 $('#qMode').onchange = syncMode; syncMode();
 
@@ -355,6 +387,7 @@ function examDeck() {
   return shuffle(deck);
 }
 function startQuiz(mode, ids) {
+  if (QZ && QZ.tick) clearInterval(QZ.tick);
   let deck;
   if (ids) deck = shuffle(ids);
   else if (mode === 'exam') deck = examDeck();
@@ -401,11 +434,11 @@ function nextBar(ok) {
   const bar = $('#qBarNext'); document.body.classList.toggle('has-next', ok !== null);
   bar.hidden = ok === null; if (ok === null) return;
   bar.className = 'nextbar ' + (ok ? 'ok' : 'bad');
-  $('#qMsg').innerHTML = ok ? `✓ ${pick(OK)}` : `✗ Leider falsch<span class="en">Wrong – correct answer in green</span>`;
+  $('#qMsg').innerHTML = ok ? `✓ ${pick(OK)}` : `✗ Leider falsch. Richtig ist grün markiert.`;
   $('#qNext').focus({ preventScroll: true });
 }
 $('#qNext').onclick = () => { QZ.pos++; renderQ(); window.scrollTo(0, 0); };
-$('#qQuit').onclick = () => { if (QZ && QZ.answered && QZ.mode !== 'blitz' && !confirm('Wirklich beenden? / Really stop?')) return; finish(true); };
+$('#qQuit').onclick = () => { if (QZ && QZ.answered && QZ.mode !== 'blitz' && !confirm('Wirklich beenden?')) return; finish(true); };
 $('#qStart').onclick = () => startQuiz($('#qMode').value);
 
 function finish(quit) {
@@ -416,22 +449,22 @@ function finish(quit) {
   let p, head, sub = '';
   if (z.mode === 'blitz') {
     p = Math.min(100, Math.round(z.right / 20 * 100));
-    head = `<div class="big">${z.right}</div><div>richtige in 60 Sekunden<span class="en">correct in 60 seconds</span></div>`;
+    head = `<div class="big">${z.right}</div><div>richtige in 60 Sekunden</div>`;
   } else {
     const n = z.mode === 'exam' && !quit ? z.deck.length : z.answered;
     p = Math.round(z.right / n * 100);
-    head = quit ? `<div class="rank">Abgebrochen</div><p style="margin:6px 0 0">${z.right} von ${n} richtig<span class="en">Stopped – ${z.right} of ${n} correct</span></p>`
+    head = quit ? `<div class="rank">Abgebrochen</div><p style="margin:6px 0 0">${z.right} von ${n} richtig</p>`
       : `<div class="big">${p}%</div><div>${z.right} von ${n} richtig · längste Serie 🔥 ${z.best}</div>`;
     if (z.mode === 'exam' && !quit) {
       const pass = z.right >= 30;
-      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben!'}<span class="en" style="color:inherit">${pass ? 'Passed' : 'Not passed yet'} – pass mark per third-party sources.</span></div>`;
+      sub = `<div class="fb ${pass ? 'ok' : 'bad'}">${pass ? '✅ Bestanden! (≥ 30/50)' : '❌ Nicht bestanden (< 30/50) – weiterüben!'}</div>`;
     }
   }
   const ranked = !quit && (z.mode === 'blitz' || z.answered >= 10);
   const r = rankOf(p); const best = store.get('gkt-best', 0); if (ranked && p > best) store.set('gkt-best', p);
   renderLadder(ranked ? Math.max(p, best) : best || null);
-  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b><span class="en">Missed questions</span>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}${enSpan(EN(i) && EN(i)[0])}</div><div class="a">→ ${esc(answerText(Q[i]))}${enSpan(answerEn(i))}</div></div>`).join('')}</div>` : '';
-  $('#qRes').innerHTML = `<div class="card" style="text-align:center">${head}${sub}${ranked ? `<p style="margin:14px 0 4px">Dein Rang:<span class="en">Your rank:</span></p><div class="rank">${r[1]}</div>` : quit ? '' : `<p class="muted" style="margin:12px 0 0">Rang ab 10 Fragen.<span class="en">Ranks from 10 questions.</span></p>`}</div>
+  const wrongList = z.wrong.length ? `<div class="card"><b>Falsch beantwortet</b>${z.wrong.map(i => `<div class="sl-item"><div class="q">${esc(Q[i][1])}${enSpan(EN(i) && EN(i)[0])}</div><div class="a">→ ${esc(answerText(Q[i]))}${enSpan(answerEn(i))}</div></div>`).join('')}</div>` : '';
+  $('#qRes').innerHTML = `<div class="card" style="text-align:center">${head}${sub}${ranked ? `<p style="margin:14px 0 4px">Dein Rang:</p><div class="rank">${r[1]}</div>` : quit ? '' : `<p class="muted" style="margin:12px 0 0">Rang ab 10 Fragen.</p>`}</div>
     <div class="row" style="margin-bottom:14px">${z.wrong.length ? `<button class="btn" id="qRetry">↺ Fehler wiederholen (${z.wrong.length})</button>` : ''}<button class="btn alt" id="qBack">Neues Quiz</button></div>${wrongList}`;
   $('#qRes').hidden = false; window.scrollTo(0, 0);
   if (z.wrong.length) $('#qRetry').onclick = () => startQuiz('normal', z.wrong);
@@ -441,14 +474,16 @@ function addMissedOption() {
   const sel = $('#qMode'); const ex = sel.querySelector('[value=missed]');
   if (missed.size && !ex) sel.insertAdjacentHTML('beforeend', `<option value="missed">↺ Meine Fehler wiederholen</option>`);
   if (ex) ex.textContent = `↺ Meine Fehler wiederholen (${missed.size})`;
-  if (!missed.size && ex) { if (sel.value === 'missed') sel.value = 'exam'; ex.remove(); }
+  if (!missed.size && ex) { if (sel.value === 'missed') sel.value = 'cards'; ex.remove(); }
   syncMode();
 }
 MODE_INFO.missed = '';
 function examIntro() { $('#qSetup').hidden = true; $('#qRes').hidden = true; $('#qIntro').hidden = false; window.scrollTo(0, 0); }
 $('#qIntroGo').onclick = () => { $('#qIntro').hidden = true; startQuiz('exam'); };
 $('#qIntroBack').onclick = () => { $('#qIntro').hidden = true; $('#qSetup').hidden = false; };
-const origStart = () => $('#qMode').value === 'exam' ? examIntro() : startQuiz($('#qMode').value);
+const origStart = () => { const m = $('#qMode').value;
+  if (m === 'cards') { $('#fcTopic').value = $('#qTopic').value; fcBuild(true); show('cards'); }
+  else if (m === 'exam') examIntro(); else startQuiz(m); };
 $('#qStart').onclick = () => $('#qMode').value === 'missed' ? (missed.size ? startQuiz('normal', [...missed]) : null) : origStart();
 addMissedOption();
 
@@ -496,18 +531,33 @@ const GLOSS = [
   ['Bezirk', 'Verwaltungseinheit zwischen Kanton und Gemeinde (Zürich: 12)', 'district']
 ];
 const glItem = ([t, d, e]) => `<div class="gl"><b>${esc(t)}</b>${esc(d)}<span class="en">${esc(e)}</span></div>`;
-$('#glList').innerHTML = GLOSS.map(glItem).join('');
+const glMatch = term => GLOSS.filter(g => !term || (g[0] + ' ' + g[1] + ' ' + g[2]).toLowerCase().includes(term));
+let slMode = 'q';   // q = Fragen, g = Begriffe
+$('#v-list .seg').onclick = e => {
+  const b = e.target.closest('[data-sm]'); if (!b) return; slMode = b.dataset.sm;
+  document.querySelectorAll('#v-list .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList();
+};
 function renderList() {
   const term = $('#slQ').value.trim().toLowerCase();
+  $('#slTopic').hidden = slMode === 'g';
+  if (slMode === 'g') {
+    const gs = glMatch(term); $('#glHits').innerHTML = '';
+    $('#slCount').textContent = gs.length ? `${gs.length} Begriffe` : '';
+    $('#sl').innerHTML = gs.length ? gs.map(glItem).join('') : `<div class="empty"><b>Nichts gefunden</b>Versuch ein anderes Wort.</div>`;
+    return;
+  }
+  if (!term && !$('#slTopic').value) {
+    $('#glHits').innerHTML = ''; $('#slCount').textContent = '';
+    $('#sl').innerHTML = `<div class="empty"><b>Was suchst du?</b>Gib ein Wort ein oder wähle ein Thema.</div>`; return;
+  }
   const ids = byTopic($('#slTopic').value).filter(i => !term || (Q[i][1] + ' ' + answerText(Q[i]) + ' ' + ((EN(i) || [''])[0]) + ' ' + answerEn(i)).toLowerCase().includes(term));
   const hl = s => { s = esc(s); if (!term) return s; const t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return s.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
-  const gh = term ? GLOSS.filter(g => (g[0] + ' ' + g[1] + ' ' + g[2]).toLowerCase().includes(term)).slice(0, 4) : [];
-  $('#glHits').innerHTML = gh.length ? `<p class="muted" style="margin:12px 0 6px">Begriffe<span class="en">Terms</span></p>` + gh.map(glItem).join('') : '';
-  $('#glAll').hidden = !!term;
+  const gh = term ? glMatch(term).slice(0, 4) : [];
+  $('#glHits').innerHTML = gh.length ? `<p class="muted" style="margin:12px 0 6px">Begriffe</p>` + gh.map(glItem).join('') : '';
   $('#slCount').textContent = ids.length ? `${ids.length} Fragen` : '';
   if (!ids.length && gh.length) { $('#sl').innerHTML = ''; return; }
-  if (!ids.length) { $('#sl').innerHTML = `<div class="empty"><b>Nichts gefunden</b>Versuch ein anderes Wort oder «Alle Themen».<span class="en">Nothing found – try another word.</span></div>`; return; }
-  $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="pill lv-${q[0][1]}">${TOPICS[q[0][0]].ic} ${LEVELS[q[0][1]][0]}</span>${known.has(i) ? ' ✓' : ''}<div class="q">${hl(q[1])}${EN(i) ? `<span class="en">${hl(EN(i)[0])}</span>` : ''}</div><div class="a">→ ${hl(answerText(q))}${answerEn(i) ? `<span class="en">${hl(answerEn(i))}</span>` : ''}</div></div>`; }).join('');
+  if (!ids.length) { $('#sl').innerHTML = `<div class="empty"><b>Nichts gefunden</b>Versuch ein anderes Wort oder «Alle Themen».</div>`; return; }
+  $('#sl').innerHTML = ids.slice(0, 400).map(i => { const q = Q[i]; return `<div class="sl-item"><span class="tag">${TOPICS[q[0][0]].ic} ${TOPICS[q[0][0]].de}, ${LEVELS[q[0][1]][0]}${known.has(i) ? ' ✓' : ''}</span><div class="q">${hl(q[1])}${EN(i) ? `<span class="en">${hl(EN(i)[0])}</span>` : ''}</div><div class="a">→ ${hl(answerText(q))}${answerEn(i) ? `<span class="en">${hl(answerEn(i))}</span>` : ''}</div></div>`; }).join('');
 }
 $('#slQ').oninput = renderList; $('#slTopic').onchange = renderList; renderList();
 

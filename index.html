@@ -98,35 +98,10 @@ label.f .en{display:inline;margin-left:6px}
 .chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:calc(15px*var(--fs))}
 .chk .en{display:inline}
 .chk input{width:20px;height:20px;accent-color:var(--teal)}
-.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:calc(12px*var(--fs));font-weight:600}
-.lv-b{background:var(--rose-soft);color:var(--rose)}.lv-k{background:var(--teal-soft);color:var(--teal)}.lv-g{background:var(--sky-soft);color:var(--sky)}
 .bar{height:8px;background:var(--sky-soft);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--teal-2);border-radius:99px;transition:width .3s}
 
 /* home */
-.hero{display:flex;align-items:center;gap:20px;padding:10px 0 4px}
-.ring{width:132px;height:132px;flex:none;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:12}
-.ring .tr{stroke:var(--sky-soft)}
-.ring .pr{stroke:var(--rose-2);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.3,1)}
-.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.ring b{font:700 calc(34px*var(--fs))/1 var(--head);}
-.ring small{font-size:calc(12px*var(--fs));color:var(--mute);margin-top:4px}
-.hero h2{font-size:calc(34px*var(--fs));font-weight:700;}
-.hero p{margin:6px 0 0;color:var(--mute)}
-.go{margin:18px 0 6px}
-.topics{display:grid;gap:4px}
-.trow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:4px 12px;padding:10px 0}
-.trow .ic{font-size:calc(22px*var(--fs));grid-row:span 2}
-.trow b{font-weight:600}
-.trow .ct{font-size:calc(13px*var(--fs));color:var(--mute);font-variant-numeric:tabular-nums}
-.trow .bar{grid-column:2 / 4}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile-b{border:0;text-align:left;border-radius:20px;padding:16px 14px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.tile-b i{font-style:normal;font-size:calc(26px*var(--fs));line-height:1}
-.tile-b b{font:600 calc(17px*var(--fs))/1.2 var(--head);}
-.tile-b .en{font-size:calc(13px*var(--fs));margin-top:2px}
 .t-rose{background:var(--rose-soft)}.t-rose b{color:var(--rose)}
 .t-teal{background:var(--teal-soft)}.t-teal b{color:var(--teal)}
 .t-sand{background:var(--sand-soft)}.t-sand b{color:var(--sand)}
@@ -230,9 +205,6 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 .vs dl{margin:6px 0 0}
 .vs dt{font-size:calc(13px*var(--fs));color:var(--mute);margin-top:10px}
 .vs dd{margin:0;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
-.chip{background:var(--teal-soft);color:var(--teal);border-radius:99px;padding:4px 12px;font-size:calc(14px*var(--fs));font-weight:600}
-.chip.r{background:var(--rose-soft);color:var(--rose)}.chip.t{background:var(--sand-soft);color:var(--sand)}
 .lbar{display:flex;height:30px;border-radius:10px;overflow:hidden;font-size:calc(12px*var(--fs));font-weight:600;color:#fff;margin:6px 0}
 .lbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -257,8 +229,6 @@ mark{background:var(--sand-soft);color:inherit;border-radius:3px}
 .nextbar.ok .msg{color:var(--ok)}.nextbar.bad .msg{color:var(--bad)}
 .nextbar .btn{flex:none;min-width:120px}
 body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
-.trow{cursor:pointer;border:0;background:none;text-align:left;width:100%;border-radius:12px}
-.trow .go-ar{color:var(--mute);font-size:calc(18px*var(--fs))}
 .intro{text-align:center;padding:26px 18px}
 .intro h2{font-size:calc(30px*var(--fs));font-weight:700;}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
@@ -310,7 +280,6 @@ body.has-lnav,body.has-next{padding-bottom:calc(var(--navh,60px) + 96px)}
 .kl i{font-style:normal;font-size:calc(26px*var(--fs));line-height:1}.kl b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head);color:var(--sand);margin-bottom:3px}
 .hooks{display:grid;gap:8px}.hook{background:var(--teal-soft);border-radius:16px;padding:12px 14px;font-size:calc(15px*var(--fs));line-height:1.45;font-weight:600}.hook .en{font-weight:400}
 .gl{background:var(--sky-soft);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:calc(15px*var(--fs));line-height:1.45}.gl b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head);color:var(--sky);margin-bottom:2px}
-.gl-d summary{cursor:pointer;font-weight:600;padding:10px 0}
 .dots7{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dots7 span{width:34px;height:34px;border-radius:50%;background:var(--rose-2)}
 .ldone{text-align:center}
@@ -345,45 +314,14 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .cont>*{position:relative}
 .cont small{display:block;font-size:calc(13px*var(--fs));font-weight:600}
 .cont b{display:block;font:700 calc(21px*var(--fs))/1.2 var(--head);margin:4px 0 2px}
-.cont .en{color:#fff;font-weight:500}
+.cont .cm{display:block;font-size:calc(14px*var(--fs));opacity:.92}
 .cont .gob{grid-column:1/-1;border:0;border-radius:99px;background:#fff;color:#1a6fa6;font-weight:600;min-height:50px;font-size:calc(16px*var(--fs))}
 .cring{width:76px;height:76px;position:relative}
 .cring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cring circle{fill:none;stroke-width:7}
 .cring .tr{stroke:rgba(255,255,255,.22)}.cring .pr{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1)}
 .cring span{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(18px*var(--fs))/1 var(--head)}
-.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
-.quick button{min-width:0;overflow-wrap:anywhere;border:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px;text-align:left;min-height:64px;display:flex;gap:10px;align-items:center}
-.quick i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;flex:none;font-size:18px}
-.quick b{display:block;font:600 calc(15px*var(--fs))/1.2 var(--head)}
-.quick .en{font-size:calc(12px*var(--fs))}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 12px}
-.sec-h h2{font-size:calc(22px*var(--fs))}
-.sec-h .en{font-size:calc(13px*var(--fs))}
-/* topic carousel */
-.tcar{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;scrollbar-width:none}
-.tcar::-webkit-scrollbar{display:none}
-.tc{scroll-snap-align:start;background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.tc .tl1{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px;flex:1}
-.badge{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:calc(24px*var(--fs));box-shadow:inset 0 0 0 1px var(--line)}
-.tc b{font:600 calc(18px*var(--fs))/1.2 var(--head)}
-.tc .en{font-size:calc(13px*var(--fs))}
-.tc .meta{font-size:calc(13px*var(--fs));color:var(--teal);font-weight:600}
-.tc .meta.done{color:var(--ok)}
-.tc .tl2{border:0;background:var(--sky-soft);border-radius:14px;padding:10px 12px;text-align:left;display:grid;gap:6px;font-size:calc(13px*var(--fs));color:var(--mute)}
-.tc .tl2 span{display:flex;justify-content:space-between}
-.tc .tl2 em{font-style:normal;color:var(--teal);font-weight:600}
-.dotsr{display:flex;justify-content:center;gap:6px;margin-top:2px}
-.dotsr i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
-.dotsr i.on{background:var(--teal);width:16px;border-radius:99px}
-/* discover */
-.dgrp{margin:22px 0 10px;font-size:calc(15px*var(--fs));color:var(--mute);font-weight:600}
-.dgrp:first-of-type{margin-top:8px}
-.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.dt{min-width:0;overflow-wrap:break-word;hyphens:auto;border:0;background:var(--card);box-shadow:var(--sh);border-radius:20px;padding:14px;text-align:left;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.dt i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:calc(21px*var(--fs))}
-.dt b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--head)}
-.dt .en{font-size:calc(12px*var(--fs));margin-top:2px}
+.sec-h{font-size:calc(20px*var(--fs));margin:28px 0 10px}
 /* settings sheet */
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(12,23,34,.38);animation:fade .2s}
@@ -411,8 +349,8 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
 .view.on{animation:vin .22s ease-out}
-.btn,.dt,.tc button,.quick button,.cont .gob,.opt,.mode,.setbtn,.trow{transition:transform .12s ease}
-.btn:active,.dt:active,.tc button:active,.quick button:active,.cont .gob:active,.opt:not(:disabled):active,.mode:active,.setbtn:active{transform:scale(.97)}
+.btn,.cont .gob,.opt,.mode,.setbtn{transition:transform .12s ease}
+.btn:active,.cont .gob:active,.opt:not(:disabled):active,.mode:active,.setbtn:active{transform:scale(.97)}
 .mode{box-shadow:var(--sh)}
 .vids{display:grid;gap:14px}
 .vid{background:var(--card);box-shadow:var(--sh);border-radius:20px;overflow:hidden}
@@ -426,7 +364,59 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 .vinfo b{display:block;font:600 calc(16px*var(--fs))/1.25 var(--head)}
 .vinfo .en{font-size:calc(13px*var(--fs))}
 .vinfo a{flex:none;font-size:calc(13px*var(--fs));font-weight:600;text-decoration:none;padding:4px 0;white-space:nowrap}
-@media (min-width:560px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== structure v2: rows, lists instead of pills, topic pages ===== */
+.badge{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:calc(24px*var(--fs));flex:none}
+.tag{display:block;font-size:calc(13px*var(--fs));color:var(--mute);font-weight:500}
+.pg .lead{margin:-8px 0 14px;font-size:calc(15px*var(--fs))}
+.pg .lead.sm{margin:-4px 0 8px;font-size:calc(14px*var(--fs))}
+.ilist{margin:0;font-size:calc(16px*var(--fs))}
+.rk{margin:0;padding:0;list-style:none;counter-reset:rk;display:flex;flex-wrap:wrap;gap:4px 20px}
+.rk li{counter-increment:rk;font-weight:600}
+.rk li::before{content:counter(rk) ".";color:var(--mute);font-weight:400;margin-right:6px}
+.bl{margin:0;padding-left:20px}.bl li{margin:4px 0}
+.kv{margin:0;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:0 14px}
+.kv div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.kv div:first-child{border-top:0}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.rows{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.rw{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:12px 14px;min-height:64px}
+.rw:first-child{border-top:0}
+.rw:active{background:var(--bg)}
+.rw>i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;flex:none;font-size:calc(20px*var(--fs))}
+.rw>span{flex:1;min-width:0}
+.rw b{display:block;font:600 calc(16px*var(--fs))/1.25 var(--head)}
+.rw small{display:block;color:var(--mute);font-size:calc(13px*var(--fs));margin-top:2px}
+.rw small.ok{color:var(--ok)}
+.rw .bar{display:block;margin-top:8px;height:5px}
+.rw::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);flex:none;margin-right:4px;opacity:.55}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 16px;min-height:52px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.sr:first-child{border-top:0}
+.sr span{color:var(--mute)}
+.sr b{font-variant-numeric:tabular-nums;font-weight:600}
+button.sr b{color:var(--teal)}
+button.sr b::after{content:" ›"}
+.tp-h{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.tp-h h2{font:700 calc(26px*var(--fs))/1.15 var(--head)}
+.tp-p{display:flex;justify-content:space-between;gap:10px;font-size:calc(14px*var(--fs));color:var(--mute);margin-bottom:6px}
+.tp-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tp-act .btn{padding:13px 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--sky-soft);border-radius:14px;padding:3px;margin:10px 0}
+.seg button{border:0;background:none;border-radius:11px;min-height:40px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+#v-list .big-t{margin-bottom:12px}
+.opts-c{margin-top:12px}
+.fc-act{display:flex;gap:8px}
+details.ranks{margin-top:24px}
+details.ranks summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.ranks summary::-webkit-details-marker{display:none}
+details.ranks summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+details.ranks[open] summary::before{transform:rotate(135deg)}
+#myRank{color:var(--mute);font-weight:400}
+/* lesson = full screen: no tab bar, one bottom bar */
+body.has-lnav nav.tabs{display:none}
+body.has-lnav .lbar2{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+body.has-lnav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -440,7 +430,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div>
  <div class="sheet-in" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="sheet-h"><h2 id="sheetT">Einstellungen</h2><button class="xbtn" data-close aria-label="Schliessen">✕</button></div>
-  <div class="sgrp"><b>Schriftgrösse<span class="en">Text size</span></b>
+  <div class="sgrp"><b>Schriftgrösse</b>
    <div class="fsrow" id="fsPanel" role="group" aria-label="Schriftgrösse">
     <button data-fs="0.9"><b style="font-size:14px">A</b><span>Klein</span></button>
     <button data-fs="1"><b style="font-size:17px">A</b><span>Normal</span></button>
@@ -448,66 +438,41 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
     <button data-fs="1.3"><b style="font-size:23px">A</b><span>Sehr gross</span></button>
    </div></div>
   <div class="sgrp"><button class="swrow" id="enBtn" aria-pressed="true"><span><b>Englische Hilfe</b><span class="en">Show English translations</span></span><span class="sw" aria-hidden="true"></span></button></div>
-  <div class="sgrp"><b>Als App installieren<span class="en">Install as an app</span></b>
+  <div class="sgrp"><b>Als App installieren</b>
    <p>iPhone: Safari → Teilen → «Zum Home-Bildschirm». Mac: Safari → Ablage → «Zum Dock hinzufügen». Funktioniert offline.<span class="en">Safari → Share → Add to Home Screen (iPhone), or File → Add to Dock (Mac). Works offline.</span></p></div>
-  <div class="sgrp"><b>Quelle<span class="en">Source</span></b>
+  <div class="sgrp"><b>Quelle</b>
    <p>Fragen 1:1 aus der offiziellen <a href="https://www.zh.ch/de/migration-integration/einbuergerung/grundkenntnistest.html" rel="noopener">Fragenliste des Kantons Zürich</a> (Stand 15.05.2025). Inoffizielle Lernhilfe.<span class="en">Questions taken word for word from the canton's official list. Unofficial study aid.</span></p></div>
  </div>
 </div>
 
 <main>
-<!-- EXPLORE -->
+<!-- START -->
 <section class="view" id="v-explore">
- <div id="home">
   <h2 class="big-t">Grüezi!</h2>
   <p class="sub-t" id="heroTxt"></p>
   <div class="cont" id="cont"></div>
-  <div class="quick">
-    <button data-go="cards"><i>🃏</i><span><b>Karten</b><span class="en">Flashcards</span></span></button>
-    <button data-go="exam"><i>📋</i><span><b>Probeprüfung</b><span class="en">Mock exam</span></span></button>
-  </div>
-  <div class="sec-h"><h2>Deine Themen<span class="en">Lesson first, then the questions</span></h2></div>
-  <div class="tcar" id="topicList"></div>
-  <div class="dotsr" id="tDots" aria-hidden="true"></div>
- </div>
-
+  <h2 class="sec-h">Dein Stand</h2>
+  <div class="rows" id="stats"></div>
 </section>
 
-<section class="view" id="v-disc">
-  <h2 class="big-t">Entdecken<span class="en">Explore – short reads, no test</span></h2>
-  <h3 class="dgrp">Politik &amp; Staat<span class="en">Politics</span></h3>
-  <div class="dgrid">
-    <button class="dt" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><span class="en">How it works</span></span></button>
-    <button class="dt" data-p="macht"><i>🏛️</i><span><b>Wer macht was?</b><span class="en">Who does what</span></span></button>
-    <button class="dt" data-p="direkt"><i>✋</i><span><b>Initiative &amp; Referendum</b><span class="en">Direct democracy</span></span></button>
-    <button class="dt" data-p="zahlen"><i>🔢</i><span><b>Zahlen</b><span class="en">Key numbers</span></span></button>
-    <button class="dt" data-p="vorsorge"><i>🏦</i><span><b>3 Säulen</b><span class="en">Pensions</span></span></button>
-  </div>
-  <h3 class="dgrp">Land &amp; Orte<span class="en">Places</span></h3>
-  <div class="dgrid">
-    <button class="dt" data-p="schweiz"><i>🏔️</i><span><b>Die Schweiz</b><span class="en">The country</span></span></button>
-    <button class="dt" data-p="zuerich"><i>🌊</i><span><b>Kanton Zürich</b><span class="en">The canton</span></span></button>
-    <button class="dt" data-p="stadt"><i>🏙️</i><span><b>Stadt Zürich</b><span class="en">The city</span></span></button>
-    <button class="dt" data-p="langnau"><i>🏡</i><span><b>Langnau am Albis</b><span class="en">My Gemeinde</span></span></button>
-  </div>
-  <h3 class="dgrp">Geschichte<span class="en">History</span></h3>
-  <div class="dgrid">
-    <button class="dt" data-p="zeit"><i>📜</i><span><b>Zeitstrahl</b><span class="en">Timeline</span></span></button>
-    <button class="dt" data-p="videos"><i>🎬</i><span><b>Videos</b><span class="en">Watch &amp; learn</span></span></button>
-  </div>
-  <h3 class="dgrp">Alltag &amp; Kultur<span class="en">Everyday life &amp; culture</span></h3>
-  <div class="dgrid">
-    <button class="dt" data-p="feste"><i>🎉</i><span><b>Feste</b><span class="en">Traditions</span></span></button>
-    <button class="dt" data-p="klatsch"><i>🍵</i><span><b>Klatsch</b><span class="en">Gossip facts</span></span></button>
-    <button class="dt" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><span class="en">Memory hooks</span></span></button>
-    <button class="dt" data-p="wer"><i>🎭</i><span><b>Wer ist wer?</b><span class="en">Matching game</span></span></button>
-    <button class="dt" data-p="notruf"><i>🚑</i><span><b>Notruf</b><span class="en">Emergency</span></span></button>
+<!-- LERNEN -->
+<section class="view" id="v-learn">
+  <h2 class="big-t">Lernen</h2>
+  <p class="sub-t">Pro Thema zuerst die Lektion lesen, dann die Fragen üben.</p>
+  <div class="rows" id="topicList"></div>
+  <h2 class="sec-h">Mehr</h2>
+  <div class="rows">
+    <button class="rw" data-p="weg"><i>🇨🇭</i><span><b>Weg zum Pass</b><small>So läuft die Einbürgerung</small></span></button>
+    <button class="rw" data-p="esel"><i>🧠</i><span><b>Eselsbrücken</b><small>Merksätze und Abkürzungen</small></span></button>
+    <button class="rw" data-p="notruf"><i>🚑</i><span><b>Notruf</b><small>Die wichtigsten Nummern</small></span></button>
   </div>
 </section>
 
 <section class="view" id="v-page">
  <div id="pages">
   <button class="back" id="pgBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Zurück</button>
+
+  <article class="pg" id="p-topic" hidden></article>
 
   <article class="pg" id="p-lesson" hidden>
     <div class="ldots" id="lDots"></div>
@@ -516,7 +481,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-weg" hidden>
-    <h2 class="ttl">Weg zum Pass<span class="en">The road to the red passport</span></h2>
+    <h2 class="ttl">Weg zum Pass</h2>
     <div class="card"><ol class="steps">
       <li><b>Voraussetzungen</b><span class="en">C permit + 10 years in Switzerland</span></li>
       <li><b>Gesuch bei der Gemeinde</b><span class="en">Apply at your municipality</span></li>
@@ -525,7 +490,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
       <li><b>Gespräch</b><span class="en">Interview</span></li>
       <li><b>Entscheid</b> <span class="muted">Gemeinde, Kanton, Bund</span><span class="en">Decision 🇨🇭</span></li>
     </ol></div>
-    <h3>Der Test<span class="en">The test</span></h3>
+    <h3>Der Test</h3>
     <div class="grid">
       <div class="tile"><div class="n">350</div><p>Fragen im Pool<span class="en">questions in the pool</span></p></div>
       <div class="tile"><div class="n">4</div><p>Antworten, 1 richtig<span class="en">options, one correct</span></p></div>
@@ -534,7 +499,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-zahlen" hidden>
-    <h2 class="ttl">Zahlen<span class="en">Numbers to know</span></h2>
+    <h2 class="ttl">Zahlen</h2>
     <div class="grid">
       <div class="tile"><div class="n">26</div><p>Kantone<span class="en">cantons</span></p></div>
       <div class="tile"><div class="n">7</div><p>Bundesrat und Regierungsrat ZH<span class="en">federal &amp; Zurich government</span></p></div>
@@ -552,7 +517,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-macht" hidden>
-    <h2 class="ttl">Wer macht was?<span class="en">Separation of powers</span></h2>
+    <h2 class="ttl">Wer macht was?</h2>
     <div class="pwr">
       <div class="h"></div><div class="h">Gesetze<span class="en">laws</span></div><div class="h">Regierung<span class="en">governs</span></div><div class="h">Gericht<span class="en">courts</span></div>
       <div class="h">Bund</div><div class="b">Bundes&shy;versammlung (200 + 46)</div><div class="b">Bundesrat (7)</div><div class="b">Bundes&shy;gericht</div>
@@ -563,7 +528,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-direkt" hidden>
-    <h2 class="ttl">Initiative &amp; Referendum<span class="en">Two tools of direct democracy</span></h2>
+    <h2 class="ttl">Initiative &amp; Referendum</h2>
     <div class="vs">
       <div class="card" style="background:var(--rose-soft)"><b>Initiative</b><span class="en">Propose something new</span>
         <dl><dt>Unterschriften</dt><dd>100 000</dd><dt>Zeit</dt><dd>18 Monate</dd><dt>Ja braucht</dt><dd>Volk + Kantone</dd></dl></div>
@@ -574,42 +539,45 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-schweiz" hidden>
-    <h2 class="ttl">Die Schweiz<span class="en">Switzerland at a glance</span></h2>
-    <h3>Landschaften<span class="en">Regions – most people live on the Plateau</span></h3>
+    <h2 class="ttl">Die Schweiz</h2>
+    <h3>Landschaften</h3>
+    <p class="lead sm">Die meisten Menschen leben im Mittelland.<span class="en">Most people live on the Plateau.</span></p>
     <div class="lbar"><span style="width:60%;background:#1a6fa6">Alpen 60%</span><span style="width:30%;background:#248bcc">Mittelland 30%</span><span style="width:10%;background:#c9d7f0;color:#0f1b3d">Jura</span></div>
-    <h3>Sprachen<span class="en">Languages (approx.)</span></h3>
+    <h3>Sprachen</h3>
     <div class="lbar"><span style="width:62%;background:#248bcc">Deutsch</span><span style="width:23%;background:#1a6fa6">Franz.</span><span style="width:8%;background:#9db6e6;color:#0f1b3d">It.</span><span style="width:7%;background:#7f9bd6"></span></div>
     <p class="muted" style="margin:0">Rätoromanisch ca. 0.5 % (Graubünden).<span class="en">Romansh about 0.5%.</span></p>
-    <h3>Nachbarn<span class="en">Neighbours</span></h3>
-    <div class="chips"><span class="chip r">Deutschland</span><span class="chip r">Österreich</span><span class="chip r">Liechtenstein</span><span class="chip r">Italien</span><span class="chip r">Frankreich</span></div>
-    <h3>Rekorde<span class="en">Records</span></h3>
-    <div class="chips"><span class="chip">⛰️ Dufourspitze</span><span class="chip">🏔️ Graubünden grösster Kanton</span><span class="chip">🏙️ Zürich grösste Stadt</span><span class="chip">🏛️ Bern Bundesstadt</span></div>
-    <h3>Flüsse &amp; Wirtschaft<span class="en">Rivers &amp; economy</span></h3>
-    <div class="chips"><span class="chip t">Rhein → Nordsee</span><span class="chip t">Rhone → Mittelmeer</span><span class="chip t">⌚ Uhren</span><span class="chip t">💊 Pharma</span><span class="chip t">🇪🇺 EU = Handelspartner Nr. 1</span></div>
+    <h3>Nachbarn</h3>
+    <p class="ilist">Deutschland, Österreich, Liechtenstein, Italien, Frankreich</p>
+    <h3>Rekorde</h3>
+    <dl class="kv"><div><dt>Höchster Berg</dt><dd>Dufourspitze</dd></div><div><dt>Grösster Kanton</dt><dd>Graubünden</dd></div><div><dt>Grösste Stadt</dt><dd>Zürich</dd></div><div><dt>Bundesstadt</dt><dd>Bern</dd></div></dl>
+    <h3>Flüsse &amp; Wirtschaft</h3>
+    <dl class="kv"><div><dt>Rhein</dt><dd>fliesst in die Nordsee</dd></div><div><dt>Rhone</dt><dd>fliesst ins Mittelmeer</dd></div><div><dt>Wirtschaft</dt><dd>Uhren, Pharma</dd></div><div><dt>Handelspartner Nr. 1</dt><dd>EU</dd></div></dl>
   </article>
 
   <article class="pg" id="p-zuerich" hidden>
-    <h2 class="ttl">Kanton Zürich<span class="en">North-east, on the Plateau, borders 6 cantons and Germany</span></h2>
-    <h3>Seen<span class="en">Lakes, largest first</span></h3>
-    <div class="chips"><span class="chip">1. Zürichsee</span><span class="chip">2. Greifensee</span><span class="chip">3. Pfäffikersee</span></div>
-    <h3>Flüsse<span class="en">Rivers</span></h3>
-    <div class="chips"><span class="chip t">Limmat</span><span class="chip t">Sihl</span><span class="chip t">Töss</span><span class="chip t">Rhein</span></div>
-    <h3>Hügel<span class="en">Hills</span></h3>
-    <div class="chips"><span class="chip">Uetliberg</span><span class="chip">Albis</span><span class="chip">Pfannenstiel</span></div>
-    <h3>Städte<span class="en">Largest towns</span></h3>
-    <div class="chips"><span class="chip r">1. Zürich</span><span class="chip r">2. Winterthur</span><span class="chip r">3. Uster</span></div>
-    <h3>Bekannt für<span class="en">Known for</span></h3>
-    <div class="chips"><span class="chip t">✈️ Flughafen Kloten</span><span class="chip t">🏰 Schloss Kyburg</span><span class="chip t">🧪 Technorama</span><span class="chip t">⚽ FIFA</span></div>
+    <h2 class="ttl">Kanton Zürich</h2>
+    <p class="lead">Im Nordosten, im Mittelland. Grenzt an 6 Kantone und an Deutschland.<span class="en">North-east, on the Plateau, borders 6 cantons and Germany.</span></p>
+    <h3>Seen, nach Grösse</h3>
+    <ol class="rk"><li>Zürichsee</li><li>Greifensee</li><li>Pfäffikersee</li></ol>
+    <h3>Flüsse</h3>
+    <p class="ilist">Limmat, Sihl, Töss, Rhein</p>
+    <h3>Hügel</h3>
+    <p class="ilist">Uetliberg, Albis, Pfannenstiel</p>
+    <h3>Grösste Städte</h3>
+    <ol class="rk"><li>Zürich</li><li>Winterthur</li><li>Uster</li></ol>
+    <h3>Bekannt für</h3>
+    <dl class="kv"><div><dt>Flughafen</dt><dd>Kloten</dd></div><div><dt>Schloss</dt><dd>Kyburg</dd></div><div><dt>Museum</dt><dd>Technorama, Winterthur</dd></div><div><dt>Weltverband</dt><dd>FIFA</dd></div></dl>
   </article>
 
   <article class="pg" id="p-videos" hidden>
-    <h2 class="ttl">Videos<span class="en">Swiss history to watch</span></h2>
-    <p class="muted" id="vNote" style="margin:-6px 0 14px">Antippen zum Abspielen. Braucht Internet.<span class="en">Tap to play. Needs internet.</span></p>
+    <h2 class="ttl">Videos</h2>
+    <p class="lead" id="vNote">Antippen zum Abspielen. Braucht Internet.</p>
     <div class="vids" id="vList"></div>
   </article>
 
   <article class="pg" id="p-zeit" hidden>
-    <h2 class="ttl">Zeitstrahl<span class="en">Timeline – filled dot = Zurich</span></h2>
+    <h2 class="ttl">Zeitstrahl</h2>
+    <p class="lead">Ausgefüllter Punkt = Zürich</p>
     <ul class="tl">
       <li class="zh"><b>−5000</b>Pfahlbauten am Zürichsee<span class="en">Pile dwellings</span></li>
       <li class="zh"><b>Römer</b>Zürich heisst Turicum<span class="en">Romans: Zurich = Turicum</span></li>
@@ -635,7 +603,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-esel" hidden>
-    <h2 class="ttl">Eselsbrücken<span class="en">Memory hooks</span></h2>
+    <h2 class="ttl">Eselsbrücken</h2>
     <div class="hooks">
       <div class="hook">117 ruft die Polizei, 118 löscht, 144 rettet.<span class="en">117 police, 118 fire, 144 ambulance.</span></div>
       <div class="hook">Neues bringen kostet doppelt: 100 000 für eine Initiative, 50 000 für ein Referendum.<span class="en">Initiative 100 000, referendum 50 000 signatures.</span></div>
@@ -646,24 +614,25 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
       <div class="hook">Zwingli und Zürich: beide mit Z.<span class="en">Zwingli reformed Zurich.</span></div>
       <div class="hook">1291 Bündnis – 1848 Bundesstaat – 1971 Frauenstimmrecht.<span class="en">Three years to know by heart.</span></div>
     </div>
-    <h3>Abkürzungen<span class="en">Acronyms – tap a letter</span></h3>
-    <label class="chk"><input type="checkbox" id="acrTest"> Wörter verstecken<span class="en">test mode</span></label>
+    <h3>Abkürzungen</h3>
+    <p class="lead sm">Tippe auf einen Buchstaben.</p>
+    <label class="chk"><input type="checkbox" id="acrTest"> Wörter verstecken</label>
     <div id="acrList" style="margin-top:14px"></div>
   </article>
 
   <article class="pg" id="p-vorsorge" hidden>
-    <h2 class="ttl">3 Säulen<span class="en">Retirement provision</span></h2>
+    <h2 class="ttl">3 Säulen</h2>
     <div class="pillars">
       <div class="pillar" style="min-height:170px"><div class="n">1</div><b>AHV</b>Staat<span class="en">state, compulsory</span></div>
       <div class="pillar" style="min-height:145px"><div class="n">2</div><b>Pensions&shy;kasse</b>Arbeit<span class="en">employer</span></div>
       <div class="pillar" style="min-height:120px"><div class="n">3</div><b>Privat</b>freiwillig<span class="en">voluntary</span></div>
     </div>
-    <h3>Ausserdem<span class="en">Also</span></h3>
-    <div class="chips"><span class="chip">Krankenkasse (Pflicht)</span><span class="chip">ALV</span><span class="chip">IV</span><span class="chip">Familienzulagen</span><span class="chip">Sozialhilfe</span></div>
+    <h3>Ausserdem</h3>
+    <p class="ilist">Krankenkasse (Pflicht), ALV, IV, Familienzulagen, Sozialhilfe</p>
   </article>
 
   <article class="pg" id="p-feste" hidden>
-    <h2 class="ttl">Feste<span class="en">Through the year</span></h2>
+    <h2 class="ttl">Feste</h2>
     <div class="cal">
       <div><b>Januar</b>Berchtoldstag (2.1.), Skifahren<span class="en">Ski season</span></div>
       <div><b>Februar</b>Fasnacht mit Maskenumzügen<span class="en">Carnival</span></div>
@@ -681,7 +650,7 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-klatsch" hidden>
-    <h2 class="ttl">Klatsch<span class="en">Gossip facts – true, promised</span></h2>
+    <h2 class="ttl">Klatsch</h2>
     <div class="kls">
       <div class="kl"><i>👑</i><div><b>Chef für nur ein Jahr</b>Der Bundespräsident ist kein Chef. Er wechselt jedes Jahr und ist nur «Erster unter Gleichen».<span class="en">The President rotates every year: just first among equals.</span></div></div>
       <div class="kl"><i>🍎</i><div><b>Tell? Wohl erfunden</b>Wilhelm Tell gab es wahrscheinlich nie. Berühmt wurde er durch Schillers Theaterstück von 1804.<span class="en">William Tell probably never existed. Schiller's 1804 play made him famous.</span></div></div>
@@ -695,20 +664,20 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-stadt" hidden>
-    <h2 class="ttl">Stadt Zürich<span class="en">The city</span></h2>
+    <h2 class="ttl">Stadt Zürich</h2>
     <div class="lcols"><div style="background:var(--teal-soft)"><b class="big2">12</b>Kreise<span class="en">districts</span></div><div style="background:var(--teal-soft)"><b class="big2">34</b>Quartiere<span class="en">areas</span></div><div style="background:var(--teal-soft)"><b class="big2">⅓</b>ohne Schweizer Pass<span class="en">no Swiss passport</span></div></div>
-    <h3>Wer regiert die Stadt?<span class="en">Who runs the city?</span></h3>
+    <h3>Wer regiert die Stadt?</h3>
     <div class="lrows"><div style="background:var(--rose-soft)"><b style="color:var(--rose)">Gemeinderat · 125</b>das Parlament der Stadt<span class="en">city parliament</span></div><div style="background:var(--sky-soft)"><b style="color:var(--sky)">Stadtrat · 9</b>die Regierung, geleitet vom Stadtpräsidium<span class="en">city government, led by the mayor</span></div></div>
     <div class="card" style="margin-top:12px;background:var(--sand-soft)">⚠️ Falle: In der Stadt ist der Gemeinderat das Parlament, nicht die Regierung.<span class="en">Trap: in the city the Gemeinderat is the parliament.</span></div>
-    <h3>Wahrzeichen<span class="en">Landmarks</span></h3>
+    <h3>Wahrzeichen</h3>
     <div class="lrows"><div style="background:var(--card)"><b>Grossmünster</b>Hier predigte Zwingli.<span class="en">Zwingli preached here.</span></div><div style="background:var(--card)"><b>Fraumünster</b>Kirchenfenster von Marc Chagall<span class="en">Chagall windows</span></div><div style="background:var(--card)"><b>Lindenhof</b>Hier stand das römische Kastell von Turicum.<span class="en">Site of the Roman fort</span></div><div style="background:var(--card)"><b>Uetliberg</b>der Hausberg<span class="en">the city's own mountain</span></div></div>
-    <h3>Gut zu wissen<span class="en">Good to know</span></h3>
-    <div class="chips"><span class="chip">Kreis 1 = Altstadt</span><span class="chip">Sihl fliesst in die Limmat</span><span class="chip">über 1200 Brunnen, Trinkwasser</span><span class="chip">Flughafen liegt in Kloten</span></div>
+    <h3>Gut zu wissen</h3>
+    <ul class="bl"><li>Kreis 1 ist die Altstadt.</li><li>Die Sihl fliesst in die Limmat.</li><li>Über 1200 Brunnen, alle mit Trinkwasser.</li><li>Der Flughafen liegt in Kloten, nicht in der Stadt.</li></ul>
   </article>
 
   <article class="pg" id="p-langnau" hidden>
-    <h2 class="ttl">Langnau am Albis<span class="en">News from my Gemeinde</span></h2>
-    <p class="muted" style="margin:0 0 12px">Öffnet die Webseite in einem neuen Fenster.<span class="en">Opens the website in a new window.</span></p>
+    <h2 class="ttl">Langnau am Albis</h2>
+    <p class="lead">Öffnet die Webseite in einem neuen Fenster.</p>
     <div class="lrows glinks">
       <a href="https://www.langnauamalbis.ch/" target="_blank" rel="noopener"><i>🏛️</i><span><b>Gemeinde Langnau</b><small>Aktuelles, Verwaltung, Termine</small></span></a>
       <a href="https://www.langnauamalbis.ch/gemeindezeitung" target="_blank" rel="noopener"><i>📰</i><span><b>«wir langnauer»</b><small>Gemeindezeitung</small></span></a>
@@ -717,12 +686,13 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   </article>
 
   <article class="pg" id="p-wer" hidden>
-    <h2 class="ttl">Wer ist wer?<span class="en">Tap a name, then its match</span></h2>
+    <h2 class="ttl">Wer ist wer?</h2>
+    <p class="lead">Tippe einen Namen an, dann die passende Beschreibung.</p>
     <div class="match" id="match"></div><p class="muted" id="matchMsg" style="margin:12px 0 0"></p>
   </article>
 
   <article class="pg" id="p-notruf" hidden>
-    <h2 class="ttl">Notruf<span class="en">Emergency numbers</span></h2>
+    <h2 class="ttl">Notruf</h2>
     <div class="notruf">
       <div><b>112</b>Europa</div><div><b>117</b>Polizei</div><div><b>118</b>Feuerwehr</div><div><b>144</b>Ambulanz</div><div><b>145</b>Vergiftung</div><div><b>1414</b>Rega</div>
     </div>
@@ -730,37 +700,40 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
  </div>
 </section>
 
-<!-- FLASHCARDS -->
+<!-- KARTEN (Teil von Üben) -->
 <section class="view" id="v-cards">
-  <div class="fc-top"><span id="fcCount"></span><button class="btn alt sm" id="fcShuffle">Mischen</button></div>
+  <div class="fc-top"><span id="fcCount"></span><span class="fc-act"><button class="btn alt sm" id="fcShuffle">Mischen</button><button class="btn alt sm" id="fcQuit">Beenden</button></span></div>
   <div class="bar" style="margin-bottom:14px"><i id="fcBar"></i></div>
   <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"></div><div class="fc-b"></div></div></div>
-  <button class="btn fc-reveal" id="fcShow">Antwort zeigen<span class="en">Show answer</span></button>
-  <div class="row" id="fcRate" hidden><button class="btn alt" id="fcAgain">Nochmal<span class="en">again</span></button><button class="btn" id="fcKnow">Gewusst<span class="en">knew it</span></button></div>
+  <button class="btn fc-reveal" id="fcShow">Antwort zeigen</button>
+  <div class="row" id="fcRate" hidden><button class="btn alt" id="fcAgain">Nochmal</button><button class="btn" id="fcKnow">Gewusst</button></div>
   <details class="opts-d" style="margin-top:16px"><summary>Thema wählen</summary>
     <select id="fcTopic" aria-label="Thema"></select>
-    <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden<span class="en">hide known</span></label>
+    <label class="chk"><input type="checkbox" id="fcHide" checked> Gewusste ausblenden</label>
   </details>
 </section>
 
-<!-- QUIZ -->
+<!-- ÜBEN -->
 <section class="view" id="v-quiz">
   <div id="qSetup">
+    <h2 class="big-t">Üben</h2>
+    <p class="sub-t">Wähle, wie du üben willst.</p>
     <select id="qMode" hidden aria-hidden="true">
-      <option value="exam">Probeprüfung</option>
-      <option value="normal">Üben</option>
+      <option value="cards">Karteikarten</option>
+      <option value="normal">Fragen üben</option>
       <option value="blitz">Blitz</option>
+      <option value="exam">Probeprüfung</option>
     </select>
     <div class="modes" id="qModes"></div>
-    <div id="qNormalOpts" class="card" style="margin-top:12px">
-      <label class="f" for="qTopic" style="margin-top:0">Thema<span class="en">Topic</span></label><select id="qTopic"></select>
-      <label class="f" for="qN">Anzahl<span class="en">Questions</span></label>
+    <div id="qNormalOpts" class="card opts-c">
+      <label class="f" for="qTopic" style="margin-top:0">Thema</label><select id="qTopic"></select>
+      <label class="f" for="qN" id="qNl">Anzahl</label>
       <select id="qN"><option>10</option><option selected>20</option><option>50</option><option value="0">Alle</option></select>
     </div>
     <p class="muted" id="qModeInfo"></p>
     <button class="btn" id="qStart" style="width:100%">Starten</button>
-    <h2 class="sec-t">Ränge<span class="en">Ranks</span></h2>
-    <div class="card"><ul class="ladder" id="ladder" style="margin:0"></ul></div>
+    <details class="ranks"><summary>Ränge <span id="myRank"></span></summary>
+      <div class="card"><ul class="ladder" id="ladder" style="margin:0"></ul></div></details>
   </div>
   <div id="qRun" hidden>
     <div class="qh"><span id="qPos"></span><span class="streak" id="qStreak"></span><span class="timer" id="qTimer"></span><button class="btn alt sm" id="qQuit">Beenden</button></div>
@@ -773,16 +746,16 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
   <div id="qIntro" hidden>
     <div class="card intro">
       <div style="font-size:40px">📋</div>
-      <h2>Probeprüfung<span class="en">Mock exam</span></h2>
+      <h2>Probeprüfung</h2>
       <div class="facts">
         <div><b>50</b><span>Fragen</span></div>
         <div><b>~20</b><span>Minuten</span></div>
         <div><b>30</b><span>zum Bestehen*</span></div>
         <div><b>0</b><span>Hilfe bis zum Schluss</span></div>
       </div>
-      <button class="btn" id="qIntroGo" style="width:100%">Prüfung starten<span class="en">Start exam</span></button>
+      <button class="btn" id="qIntroGo" style="width:100%">Prüfung starten</button>
       <button class="back" id="qIntroBack" style="margin-top:8px">Zurück</button>
-      <p class="muted" style="margin:10px 0 0">* laut Drittquellen, bei der Gemeinde bestätigen<span class="en">per third-party sources</span></p>
+      <p class="muted" style="margin:10px 0 0">* laut Drittquellen, bei der Gemeinde bestätigen</p>
     </div>
   </div>
   <div id="qRes" hidden></div>
@@ -790,9 +763,10 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 
 <!-- STUDY LIST -->
 <section class="view" id="v-list">
-  <input type="search" id="slQ" placeholder="Suchen, z. B. Ständerat, AHV, 1848" aria-label="Suchen">
-  <div style="margin-top:10px"><select id="slTopic" aria-label="Thema"></select></div>
-  <details class="gl-d" id="glAll"><summary>Wörterbuch<span class="en">Glossary – all terms</span></summary><div id="glList"></div></details>
+  <h2 class="big-t">Suchen</h2>
+  <input type="search" id="slQ" placeholder="z. B. Ständerat, AHV, 1848" aria-label="Suchen">
+  <div class="seg" role="group" aria-label="Was suchen"><button data-sm="q" aria-pressed="true">Fragen</button><button data-sm="g" aria-pressed="false">Begriffe</button></div>
+  <select id="slTopic" aria-label="Thema"></select>
   <div id="glHits"></div>
   <p class="muted" id="slCount"></p>
   <div id="sl"></div>
@@ -801,9 +775,8 @@ nav.tabs button{font-size:min(calc(11px*var(--fs)),12px)}
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Start</button>
-  <button role="tab" data-v="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Entdecken</button>
-  <button role="tab" data-v="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Karten</button>
-  <button role="tab" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Quiz</button>
+  <button role="tab" data-v="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 2h12v-4"/></svg>Lernen</button>
+  <button role="tab" data-v="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Üben</button>
   <button role="tab" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suchen</button>
 </nav>
 

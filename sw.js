@@ -1,5 +1,5 @@
 // Offline support: cache the app shell, serve cache-first, refresh in background.
-const CACHE = 'gkt-v19';
+const CACHE = 'gkt-v20';
 const FILES = ['./', 'index.html', 'app.js', 'questions.js', 'questions-en.js', 'lessons.js', 'videos.js', 'manifest.webmanifest',
   'icons/icon.svg?v=3', 'icons/favicon.ico?v=3', 'icons/favicon-32.png?v=3', 'icons/icon-192.png?v=3', 'icons/icon-512.png?v=3', 'icons/apple-touch-icon.png?v=3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
