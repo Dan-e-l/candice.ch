@@ -202,8 +202,11 @@ function renderVideos() {
   if (!vs.length) { $('#vList').innerHTML = `<div class="empty"><b>Noch keine Videos</b>Bald gibt es hier Videos zur Schweizer Geschichte.<span class="en">No videos yet – coming soon.</span></div>`; return; }
   const off = !navigator.onLine;
   $('#vList').innerHTML = (off ? `<div class="card" style="background:var(--sand-soft)">📡 Du bist offline. Videos brauchen Internet.<span class="en">You're offline – videos need internet.</span></div>` : '')
-    + vs.map(v => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
-      <div class="vinfo"><span><b>${esc(v.t)}</b>${v.e ? `<span class="en">${esc(v.e)}</span>` : ''}</span><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`).join('');
+    + vs.map((v, i) => `<div class="vid"><button class="vframe" data-yt="${v.id}" aria-label="Abspielen: ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span>${v.len ? `<span class="vlen">${esc(v.len)}</span>` : ''}</button>
+      <div class="vinfo"><span><b${v.t ? '' : ` data-ytt="${v.id}"`}>${esc(v.t || 'Video ' + (i + 1))}</b>${v.e ? `<span class="en">${esc(v.e)}</span>` : ''}</span><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div></div>`).join('');
+  // fill empty titles from YouTube (only the video link is sent)
+  document.querySelectorAll('#vList [data-ytt]').forEach(el => fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + el.dataset.ytt)}`)
+    .then(r => r.ok ? r.json() : null).then(j => { if (j && j.title) el.textContent = j.title; }).catch(() => {}));
 }
 $('#vList').onclick = e => {
   const b = e.target.closest('[data-yt]'); if (!b) return;
