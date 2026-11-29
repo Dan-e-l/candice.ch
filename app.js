@@ -106,11 +106,46 @@ function renderExplore() {
   $('#heroTxt').innerHTML = learned || missed.size
     ? `${learned} von ${Q.length} Fragen sitzen.${missed.size ? ` ${missed.size} zum Wiederholen.` : ''}<span class="en">${learned} of ${Q.length} questions learned.</span>`
     : `350 Fragen. Fang mit den Karten an.<span class="en">350 questions. Start with the cards.</span>`;
+  renderLessons();
   $('#topicList').innerHTML = Object.entries(TOPICS).map(([k, t]) => {
     const ids = byTopic(k), kn = ids.filter(isLearned).length;
     return `<button class="trow" data-t="${k}" aria-label="${t.de}: Karten lernen"><div class="ic">${t.ic}</div><div><b>${t.de}</b><span class="en">${t.en}</span></div><div class="ct">${kn}/${ids.length} <span class="go-ar">›</span></div><div class="bar"><i style="width:${kn / ids.length * 100}%"></i></div></button>`;
   }).join('');
 }
+/* ---------- lessons ---------- */
+let lessonsDone = new Set(store.get('gkt-lessons', []));
+let LS = null;
+function renderLessons() {
+  $('#lessonList').innerHTML = LESSONS.map(l => `<button class="lesson" data-l="${l.id}"><span><b>${TOPICS[l.topic].ic} ${l.title[0]}</b><span class="en">${l.title[1]}</span></span><span class="st">${lessonsDone.has(l.id) ? '✓ gelesen' : `${l.cards.length} Karten`}</span><small>${TOPICS[l.topic].de} · ca. ${Math.ceil(l.cards.length * .6)} Min</small></button>`).join('')
+    + LESSON_SOON.map(([k, n]) => `<div class="lesson soon"><span><b>${TOPICS[k].ic} ${n}</b></span><span class="st">bald</span></div>`).join('');
+}
+function lessonOpen(id) { LS = { l: LESSONS.find(x => x.id === id), i: 0 }; openPage('lesson'); lessonRender(); }
+function lessonRender() {
+  const { l, i } = LS, n = l.cards.length, end = i === n;
+  $('#lDots').innerHTML = Array.from({ length: n + 1 }, (_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
+  if (end) {
+    lessonsDone.add(l.id); store.set('gkt-lessons', [...lessonsDone]);
+    $('#lCard').innerHTML = `<div class="ldone"><div class="lic">🎉</div><h3>Gelesen!<span class="en">Done reading!</span></h3><p>Jetzt prüfen, ob es sitzt: 5 echte Prüfungsfragen zu dieser Lektion.<span class="en">Now check it: 5 real exam questions on this lesson.</span></p></div>`;
+    $('#lNext').innerHTML = 'Jetzt prüfen<span class="en">Check it</span>';
+  } else {
+    const c = l.cards[i];
+    $('#lCard').innerHTML = `<div class="lic">${c.ic}</div><h3>${c.t[0]}<span class="en">${c.t[1]}</span></h3><p>${c.p[0]}<span class="en">${c.p[1]}</span></p>${c.v || ''}`;
+    $('#lNext').textContent = 'Weiter';
+  }
+  $('#lPrev').textContent = i ? 'Zurück' : 'Übersicht';
+  window.scrollTo(0, 0);
+}
+$('#lessonList').onclick = e => { const b = e.target.closest('[data-l]'); if (b) lessonOpen(b.dataset.l); };
+$('#lNext').onclick = () => {
+  if (LS.i < LS.l.cards.length) { LS.i++; return lessonRender(); }
+  const ids = shuffle(LS.l.q).slice(0, 5); show('quiz'); startQuiz('normal', ids);
+};
+$('#lPrev').onclick = () => { if (LS.i) { LS.i--; lessonRender(); } else $('#pgBack').click(); };
+(() => { let x0 = null; const el = $('#lCard');
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -50) $('#lNext').click(); else if (dx > 50 && LS.i) $('#lPrev').click(); }, { passive: true }); })();
+
 function openPage(id, fromHistory) {
   if (id && !fromHistory) history.pushState({ p: id }, '');
   $('#home').hidden = !!id; $('#pages').hidden = !id;
